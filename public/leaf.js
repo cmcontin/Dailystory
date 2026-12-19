@@ -180,9 +180,18 @@ html+='<form id="matrix"><p>Enter your current levels. Use 0 for locked abilitie
 const levels=[...a.l]
 let count=0,available=[sum('e'),sum('f')]
 for(let step=next;step<pathForClass.length&&count<2;step++){
-const [i,target]=pathForClass[step],start=levels[i],date=plan.dates[step]
-if(start>=target)continue
-levels[i]=target
+const i=pathForClass[step][0],start=levels[i]
+if(start>=pathForClass[step][1])continue
+const milestones=[]
+for(let cursor=step;cursor<pathForClass.length;cursor++){
+const [id,goal]=pathForClass[cursor]
+if(levels[id]>=goal)continue
+if(id!==i)break
+milestones.push({goal,when:plan.dates[cursor],ready:plan.immediate[cursor]})
+levels[i]=goal
+step=cursor
+}
+const target=levels[i],date=plan.dates[step]
 let e=0,f=0
 for(let l=start;l<target;l++){const [u,v]=price(i,l);e+=u;f+=v}
 const left=plan.leftovers[step]
@@ -192,6 +201,7 @@ const timing=!a.calculatorReady?'Finish fragment setup for an estimate':!date?'M
 html+='<section class="focusBox '+(count?'after':'')+'"><div class="nodehead">'+art(i)+'<div><small>'+(count?'Focus after':'Focus next')+'</small><h2>'+nodeName(i)+'</h2><small>Level '+start+' → '+target+' · '+(target-start)+' level'+(target-start===1?'':'s')+(target===cap(i)?' to max':'')+'</small></div></div><strong>'+timing+'</strong><div>'+(i>=14?'Estimated cost':'Upgrade cost')+amount(e,f)+'</div>'
 if(a.calculatorReady){
 html+='<div>Still needed'+(available?amount(de,df):'<p>Waiting for the first upgrade estimate.</p>')+'</div><p class="leftover">'+(left?'After reaching level '+target+', you’ll have <b>'+left[0]+' Sol Erda</b> and <b>'+left[1].toLocaleString()+' fragments</b> left.':'Remaining balance depends on when you earn the missing materials.')+'</p>'
+if(milestones.length>1)html+='<small>'+milestones.map(({goal,when,ready})=>!when?'Level '+goal+' needs more income.':ready?'You can reach level '+goal+' now.':'You can reach level '+goal+' by '+fmt(when)+'.').join('<br>')+'</small>'
 if(maxIndex>step&&plan.dates[maxIndex])html+='<small>Max level following the guide · '+fmt(plan.dates[maxIndex])+'</small>'
 }
 html+='</section>'
