@@ -20,7 +20,7 @@ Plan HEXA upgrades around bossing and weekly activities without assuming hours o
 4. Use **Add income** to record event rewards, grinding drops or other dated income. Future entries affect projections on the selected date. Use **Income history** to correct entries.
 5. Choose a projection date. After spending materials in game, update both the skill level and inventory.
 
-6. Download a PNG of your character name, class and skill levels to share. The image excludes your account details and income history.
+6. Confirming a ranking lookup automatically downloads one PNG with the current saved skill levels. Manual entry and searches alone do not trigger downloads. The image excludes your account details and income history.
 
 The header shows time remaining to daily reset, Wednesday event reset and Thursday boss reset (all at 00:00 UTC). Individual event schedules may vary. The activity planner uses separate calendar windows.
 
