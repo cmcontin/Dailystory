@@ -14,6 +14,11 @@ function balance(rows,max=limit()){return rows.reduce((v,x)=>Math.max(0,Math.min
 function claimed(n){return data.roster.find(x=>x.over[n+'_0']?.state==='Completed')}
 function events(n){
 return [0,1].map(i=>a.over[n+'_'+i]||{name:i?dungeons[a.d]:'5,000 mob quest',e:i?a.e:9,f:i?a.f:90,state:(i?a.d:a.q&&!claimed(n))&&n>=a.start?'Planned':'Off',date:n+4,i,n})}
+function markIncluded(i){
+if(!i&&(!a.q||claimed(week)))return
+if(i&&!a.d)return
+a.over[week+'_'+i]={...events(week)[i],state:'Completed',included:true,date:t,e:0,f:0}
+}
 function ledger(){
 let list=[...a.log]
 for(let n=Math.min(a.start,week);n<=t+7300;n+=7)for(let x of events(n))if(x.state==='Completed'||(x.state==='Planned'&&n>=week))list.push({...x,date:x.state==='Planned'?Math.max(t,x.date):x.date})
@@ -43,18 +48,18 @@ return [l?0:[5,10,15][i-14],14+(l?0:[10,200,350][i-14])]
 
 let editingMatrix=null
 function forecast(list,plan){
-let e=0,f=0,l=[...a.l],by,dates=[],k=0
-for(let x of [{date:t,e:balance(list.filter(x=>x.date<=t)),f:list.filter(x=>x.date<=t).reduce((s,x)=>s+x.f,0)},...list.filter(x=>x.date>t),{date:h,state:'check',e:0,f:0}].sort((x,y)=>x.date-y.date)){
+let e=0,f=0,l=[...a.l],by,dates=[],leftovers=[],immediate=[],k=0
+for(let x of [{initial:true,date:t,e:balance(list.filter(x=>x.date<=t&&x.state!=="Planned")),f:list.filter(x=>x.date<=t&&x.state!=="Planned").reduce((s,x)=>s+x.f,0)},...list.filter(x=>x.date>t||x.state==="Planned"),{date:h,state:'check',e:0,f:0}].sort((x,y)=>x.date-y.date)){
 if(x.state==='check'){by=[...l];continue}
 e=Math.min(limit(),e+x.e);f+=x.f
 while(k<plan.length){
 let [i,g]=plan[k]
-if(l[i]>=g){dates.push(Math.max(t,x.date));k++;continue}
+if(l[i]>=g){leftovers.push([e,f]);immediate.push(!!x.initial);dates.push(Math.max(t,x.date));k++;continue}
 let [u,v]=price(i,l[i])
 if(e<u||f<v)break
 e-=u;f-=v;l[i]++
 }}
-return {by,dates}}
+return {by,dates,leftovers,immediate}}
 const btn=(s,act,cl='')=>'<button class="'+cl+'" onclick="leaf('+act+')" type="button">'+s+'</button>',sel=(arr,v,act)=>'<select aria-label="Selection" onchange="'+act+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(v==i?'selected':'')+'>'+x+'</option>').join('')+'</select>',field=(s,k,v,type='number',max=999999)=>'<label>'+s+'<input required name="'+k+'" type="'+type+'" value="'+esc(v)+'" '+(type==='number'?'min="0" max="'+max+'"':'')+'></label>'
 function modal(title,html,fn){
 let d=document.querySelector('dialog');d.innerHTML='<form><h2>'+title+'</h2>'+html+'<button class="cta">Save</button><button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button></form>';d.querySelector('form').onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.target)))};if(d.querySelector("[name=name]")?.value==="Balance adjustment")d.querySelectorAll("input[type=number]").forEach(x=>x.min=-999999);d.showModal()}
@@ -131,20 +136,37 @@ const item=(fragment,label)=>'<span class="currency"><img alt="" referrerpolicy=
 const amount=(e,f)=>'<div class="yield">'+item(false,e+' Sol Erda')+item(true,f+' fragments')+'</div>'
 html+='<div class="dash"><div class="rail"><article class="profile">'+avatar(a)+'<div><small>GMS · HEROIC</small><h1>'+esc(a.name)+'</h1>'+names[a.job]+' '+summary(a.ranking)+'</div></article>'
 setupFields=(a.ranking?.level?'<small>Level '+Number(a.ranking.level)+' · Sol Erda cap '+limit()+'</small>':'<label>Character level<select name="limit" onchange="this.form.elements.e.max=this.value">'+[20,25,30].map((n,index)=>'<option value="'+n+'" '+(limit()===n?'selected':'')+'>'+['260–274','275–289','290+'][index]+' · cap '+n+'</option>').join('')+'</select></label>')+field(item(false,'Current Sol Erda'),'e',sum('e'),'number',limit())+field(item(true,'Current fragments'),'f',Math.max(0,sum('f')))+'<label>Weekly dungeon<select name="d">'+dungeons.map((label,index)=>'<option value="'+index+'" '+(index===a.d?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="quest"><input type="checkbox" name="q" '+(locked?"disabled ":"")+(a.q?'checked':'')+'>5K monster quest</label>'+questNote
+const already=events(week)
+setupFields+='<fieldset><legend>Already in this week’s balance</legend>'+['5K monster quest','Selected weekly dungeon'].map((label,i)=>'<label class="quest"><input type="checkbox" name="inc'+i+'" '+(already[i].state==='Completed'?'checked ':'')+((already[i].state==='Completed'&&!already[i].included)||(!i&&(locked||claimed(week)&&claimed(week)!==a))?'disabled':'')+'>'+label+'</label>').join('')+'</fieldset>'
 finishSetup=v=>{
+if((v.inc0&&!v.q&&!already[0].included)||(v.inc1&&!+v.d&&!already[1].included))return alert('Enable the matching weekly activity first.')
 if(!a.ranking?.level&&[20,25,30].includes(+v.limit))a.limit=+v.limit
 if(+v.e>limit())return alert('Sol Erda cap: '+limit())
 const changeE=Number(v.e)-balance(actual),changeF=Number(v.f)-sum('f')
 if(changeE||changeF)a.log.push({name:'Balance adjustment',date:t,order:Date.now(),e:changeE,f:changeF,adjust:true})
 if(a.d!==+v.d){a.d=+v.d;[a.e,a.f]=settings.rewards[a.d]}
-a.q=!locked&&!!v.q;a.calculatorReady=true;save()
+a.q=!locked&&!!v.q;a.calculatorReady=true
+for(let i of [0,1]){
+const key=week+'_'+i
+if(already[i].included&&!v['inc'+i])delete a.over[key]
+else if(v['inc'+i]&&already[i].state!=='Completed')markIncluded(i)
+}
+save()
 }
 html+='<article class="calc"><div class="nodehead"><h2 class="grow">Fragment calculator</h2>'+(a.calculatorReady?'<button type="button" class="gear" title="Restart calculator setup" aria-label="Restart calculator setup" onclick="leaf(4)">⚙</button>':'')+'</div>'
 if(!a.calculatorReady)html+='<form id="setup"><p>Set up '+esc(a.name)+'’s inventory and weekly rewards. Include any rewards already recorded in your totals.</p>'+setupFields+'<button class="cta">Save setup</button></form></article>'
 else{
-html+='<div class="stock"><div>'+item(false,'Sol Erda')+'<b>'+sum('e').toLocaleString()+' / '+limit()+'</b></div><div>'+item(true,'Fragments')+'<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('Additional frags',3,'cta')+'</div><hr><label>Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+'<hr><label class="quest"><input type="checkbox" '+(locked?"disabled ":"")+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+questNote+amount(a.q?9:0,a.q?90:0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)+'</article>'
-html+='<article><h2>Weekly activities</h2><p>Sol Erda above your cap is discarded. Fragments still count. Skipping applies only to the selected week.</p><section>'+btn('Previous','10,-7')+'<b class="grow">'+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'+events(w).map((x,i)=>'<div class="line"><div class="grow">'+x.name+' · '+x.state+'<br><small>'+x.e+' Erda · '+x.f+' fragments</small></div>'+(!i&&claimed(w)&&claimed(w)!==a?'<small>Claimed by '+esc(claimed(w).name)+'</small>':!i&&!a.q&&x.state==='Off'?'':x.name==='None'?'':(w<=t?btn('Complete','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')+btn('Reset','11,'+i+',0'))+'</div>').join('')+'</article>'
-html+='<article><h2>Income history</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned').reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
+html+='<div class="stock"><div>'+item(false,'Sol Erda')+'<b>'+sum('e').toLocaleString()+' / '+limit()+'</b></div><div>'+item(true,'Fragments')+'<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('Additional frags',3,'cta')+'</div><hr><label>Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+'<hr><label class="quest"><input type="checkbox" '+(locked?"disabled ":"")+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+questNote+amount(a.q?9:0,a.q?90:0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)
+html+='<hr><h2>Weekly activities</h2><section>'+btn('Previous','10,-7')+'<b class="grow">'+(w===week?'This week · ':'')+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'
+if(w===week)html+='<p>If your balance already includes a reward, mark it included. Otherwise, add it when you claim it.</p>'
+html+=events(w).map((x,i)=>{
+let controls=''
+if(!i&&claimed(w)&&claimed(w)!==a)controls='<small>Claimed by '+esc(claimed(w).name)+'</small>'
+else if(x.state==='Completed'||x.state==='Skipped')controls=btn('Reset','11,'+i+',0')
+else if(x.name!=='None'&&(i||a.q))controls=(w===week?btn('Already included','11,'+i+',3'):'')+(w<=t?btn('Add reward','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')
+return '<div class="line"><div class="grow">'+esc(x.name)+' · '+(x.included?'Included in balance':x.state)+'</div>'+controls+'</div>'
+}).join('')+'</article>'
+html+='<article><h2>Income history</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned'&&!x.included).reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
 }
 html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update levels',40):'')+'</div>'
 const editingLevels=!a.matrixReady||editingMatrix===a
@@ -155,12 +177,26 @@ const focus=pathForClass[next]?.[0]
 if(editingLevels){
 html+='<form id="matrix"><p>Enter your current levels. Use 0 for locked abilities. Skills in the same node share a level.</p>'
 }else if(next>=0){
-const [i,target]=pathForClass[next],date=plan.dates[next]
+const levels=[...a.l]
+let count=0,available=[sum('e'),sum('f')]
+for(let step=next;step<pathForClass.length&&count<2;step++){
+const [i,target]=pathForClass[step],start=levels[i],date=plan.dates[step]
+if(start>=target)continue
+levels[i]=target
 let e=0,f=0
-for(let l=a.l[i];l<target;l++){let [u,v]=price(i,l);e+=u;f+=v}
-let de=Math.max(0,e-sum('e')),df=Math.max(0,f-sum('f'))
+for(let l=start;l<target;l++){const [u,v]=price(i,l);e+=u;f+=v}
+const left=plan.leftovers[step]
+const de=available?Math.max(0,e-available[0]):null,df=available?Math.max(0,f-available[1]):null
 const maxIndex=pathForClass.findIndex(([id,g])=>id===i&&g===cap(i))
-html+='<section class="focusBox"><div class="nodehead">'+art(i)+'<div><small>Focus next · Bossing</small><h2>'+nodeName(i)+'</h2></div></div><b>Level '+a.l[i]+' → '+target+(target===cap(i)?' (max)':'')+'</b><strong>'+( !a.calculatorReady?'Finish fragment setup to see your date':!de&&!df?'Ready now':date===t?'Expected today after planned rewards':date?'Estimated level '+target+' · '+fmt(date):'Add more income to estimate a date')+'</strong>'+(a.calculatorReady&&(de||df)?'<div>Still needed'+amount(de,df)+'</div>':'')+(a.calculatorReady&&maxIndex>next&&plan.dates[maxIndex]?'<small>Max level following the guide · '+fmt(plan.dates[maxIndex])+'</small>':'')+'</section>'
+const timing=!a.calculatorReady?'Finish fragment setup for an estimate':!date?'More income needed to estimate a date':date===t?(plan.immediate[step]?'Ready now':'Expected today after planned rewards'):'Estimated level '+target+' · '+fmt(date)
+html+='<section class="focusBox '+(count?'after':'')+'"><div class="nodehead">'+art(i)+'<div><small>'+(count?'Focus after':'Focus next')+'</small><h2>'+nodeName(i)+'</h2><small>Level '+start+' → '+target+' · '+(target-start)+' level'+(target-start===1?'':'s')+(target===cap(i)?' to max':'')+'</small></div></div><strong>'+timing+'</strong><div>'+(i>=14?'Estimated cost':'Upgrade cost')+amount(e,f)+'</div>'
+if(a.calculatorReady){
+html+='<div>Still needed'+(available?amount(de,df):'<p>Waiting for the first upgrade estimate.</p>')+'</div><p class="leftover">'+(left?'After reaching level '+target+', you’ll have <b>'+left[0]+' Sol Erda</b> and <b>'+left[1].toLocaleString()+' fragments</b> left.':'Remaining balance depends on when you earn the missing materials.')+'</p>'
+if(maxIndex>step&&plan.dates[maxIndex])html+='<small>Max level following the guide · '+fmt(plan.dates[maxIndex])+'</small>'
+}
+html+='</section>'
+available=left;count++
+}
 }else html+='<p>'+(pathForClass.length?'All milestones reached.':'No bossing guide has been added for this class yet.')+'</p>'
 if(!editingLevels){
 html+='<p>'+(a.custom?'Your custom order':a.job===2&&!paths[2]?'PLUMBOT · GMS v.273 · Heroic 270+ · ~12s Silent Void lead-in':'Bossing guide')+'</p>'
@@ -262,7 +298,7 @@ if(k===7)a.q=!locked&&!!i
 if(k===8){a.d=i;[a.e,a.f]=settings.rewards[i]}
 if(k===9)return modal('Weekly dungeon rewards',field('Sol Erda','e',a.e)+field('Fragments','f',a.f),v=>{a.e=+v.e;a.f=+v.f;save()})
 if(k===10)w+=i
-if(k===11){if(!i&&j&&(!a.q||claimed(w)&&claimed(w)!==a))return;let key=w+'_'+i;if(j)a.over[key]={...events(w)[i],order:Date.now(),date:Math.min(t,w+6),state:j===1?'Completed':'Skipped'};else delete a.over[key];a.start=Math.min(a.start,w)}
+if(k===11){if(!i&&j&&(!a.q||claimed(w)&&claimed(w)!==a))return;let key=w+'_'+i;if(j&&a.over[key]?.state==='Completed')return;if(j===3&&w===week)markIncluded(i);else if(j)a.over[key]={...events(w)[i],order:Date.now(),date:Math.min(t,w+6),state:j===1?'Completed':'Skipped'};else delete a.over[key];a.start=Math.min(a.start,w)}
 if(k===13&&confirm('Remove this entry?'))a.log.splice(i,1)
 if(k===14&&i&&admin&&!playerView){let id=editing;
 let rows=(await i.text()).trim().split(/\r?\n/);if(rows[0].toLowerCase()==='skill,level')rows.shift()
