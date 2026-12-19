@@ -88,6 +88,7 @@ let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="vi
 if(p===5)html+=library()
 let job=catalog[settings.jobs[a.job].name.replace(/^BowMaster$/i,'Bow Master')]
 let groups=job?[...job.skill.slice(0,2),...job.mastery,...job.boost,...job.common.slice(0,2)]:[]
+let setupFields,finishSetup
 if(!p){
 const amount=(e,f)=>'<div class="yield"><span>◆ '+e+' Sol Erda</span><span>✦ '+f+' fragments</span></div>'
 const meters=(label,value,total)=>'<div class="meter"><b>'+label+'</b><span>'+value.toLocaleString()+' / '+total.toLocaleString()+'</span><progress value="'+value+'" max="'+(total||1)+'"></progress></div>'
@@ -100,9 +101,20 @@ const name=esc(groups[i]?.[0]?.name||s)
 return '<div class="node"><div class="nodehead">'+wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i])+'<div class="grow"><b>'+name+'</b><small>Lv. '+a.l[i]+' → '+a.g[i]+'</small></div>'+btn('Edit','6,'+i)+'</div><progress value="'+a.l[i]+'" max="30"></progress>'+amount(...remaining)+'<div class="dates"><span>Projected<b>Lv. '+r.by[i]+'</b></span><span>Target<b>'+fmt(r.dates[0]??(a.l[i]>=a.g[i]?t:null))+'</b></span><span>Max level<b>'+fmt(r.dates[1]??(a.l[i]===30?t:null))+'</b></span></div></div>'
 })
 html+='<div class="dash"><div class="rail"><article class="profile">'+avatar(a)+'<div><small>GMS · HEROIC</small><h1>'+esc(a.name)+'</h1>'+names[a.job]+' '+summary(a.ranking)+'</div></article>'
-html+='<article class="calc"><h2>Fragment calculator</h2><div class="stock"><div>Sol Erda<b>'+sum('e').toLocaleString()+'</b></div><div>Fragments<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('+ Add income',3,'cta')+btn('Set balance',4)+'</div><hr><label>Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+'<hr><label class="quest"><input type="checkbox" '+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+amount(a.q?9:0,a.q?90:0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)+'</article>'
+setupFields=field('Current Sol Erda','e',Math.max(0,sum('e')))+field('Current fragments','f',Math.max(0,sum('f')))+'<label>Weekly dungeon<select name="d">'+dungeons.map((label,index)=>'<option value="'+index+'" '+(index===a.d?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="quest"><input type="checkbox" name="q" '+(a.q?'checked':'')+'>5K monster quest</label>'
+finishSetup=v=>{
+const changeE=Number(v.e)-sum('e'),changeF=Number(v.f)-sum('f')
+if(changeE||changeF)a.log.push({name:'Balance adjustment',date:t,e:changeE,f:changeF,adjust:true})
+if(a.d!==+v.d){a.d=+v.d;[a.e,a.f]=settings.rewards[a.d]}
+a.q=!!v.q;a.calculatorReady=true;save()
+}
+html+='<article class="calc"><div class="nodehead"><h2 class="grow">Fragment calculator</h2>'+(a.calculatorReady?'<button type="button" class="gear" title="Restart calculator setup" aria-label="Restart calculator setup" onclick="leaf(4)">⚙</button>':'')+'</div>'
+if(!a.calculatorReady)html+='<form id="setup"><p>Set up '+esc(a.name)+'’s inventory and weekly rewards. Include any rewards already recorded in your totals.</p>'+setupFields+'<button class="cta">Save setup</button></form></article>'
+else{
+html+='<div class="stock"><div>Sol Erda<b>'+sum('e').toLocaleString()+'</b></div><div>Fragments<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('Additional frags',3,'cta')+'</div><hr><label>Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+'<hr><label class="quest"><input type="checkbox" '+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+amount(a.q?9:0,a.q?90:0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)+'</article>'
 html+='<article><h2>Weekly activities</h2><p>Confirm a reward to credit your balance. Skipping applies only to the selected week.</p><section>'+btn('Previous','10,-7')+'<b class="grow">'+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'+events(w).map((x,i)=>'<div class="line"><div class="grow">'+x.name+' · '+x.state+'<br><small>'+x.e+' Erda · '+x.f+' fragments</small></div>'+(x.name==='None'?'':(w<=t?btn('Complete','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')+btn('Reset','11,'+i+',0'))+'</div>').join('')+'</article>'
 html+='<article><h2>Income history</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned').reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
+}
 html+='<article><h2>Class plan</h2><small>'+names[a.job]+' · '+(a.custom?'Custom order':'Bossing plan')+'</small><section>'+btn('Add milestone',20)+btn('Restore default',21)+'</section><p>Milestones use your shared material balance in order.</p>'+(pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+(j+1)+'. '+skills[i]+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':fmt(plan.dates[j]))+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')||'Awaiting class priorities.')+'</article>'
 html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA progress</h2><strong>'+(full[1]?100*invested[1]/full[1]:0).toFixed(1)+'% by fragments</strong></div>'+meters('Fragments',invested[1],full[1])+meters('Sol Erda',invested[0],full[0])+'</article>'
 html+='<article><div class="nodehead"><h2 class="grow">Skill forecasts</h2><label>Project to<input type="date" min="'+iso(t)+'" max="'+iso(t+7300)+'" value="'+iso(h)+'" onchange="if(this.value&&this.validity.valid)leaf(5,this.value)"></label></div><p>Costs show materials from current level to target. Each forecast assumes this skill gets all available income.</p>'+[['Skill',0,2],['Mastery',2,6],['Boost',6,10],['Common',10,12]].map(([label,start,end])=>'<h3>'+label+' nodes</h3><div class="nodes">'+nodes.slice(start,end).join('')+'</div>').join('')+'</article><p>Progress covers tracked nodes only. Estimates exclude caps and unlock requirements. A dash means the target is outside the 20-year forecast.</p></div></div>'
@@ -110,6 +122,8 @@ html+='<article><div class="nodehead"><h2 class="grow">Skill forecasts</h2><labe
 if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add manually',15)+btn('Find character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start your roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
 if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Owner only · Uploading replaces the shared plan for every character of this class.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade costs',27)+'</section><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
 root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
+const setupForm=root.querySelector('#setup')
+if(setupForm)setupForm.onsubmit=event=>{event.preventDefault();finishSetup(Object.fromEntries(new FormData(setupForm)))}
 window.leaf=async(k,i,j)=>{
 
 if(k===20)return modal('Add milestone','<label>Skill<select name="skill">'+skills.map((x,b)=>'<option value="'+b+'">'+x+'</option>').join('')+'</select></label>'+field('Target level','goal',10,'number',30),v=>{if(+v.goal<1)return alert('Use levels 1–30.');a.custom=[...pathForClass,[+v.skill,+v.goal]];save()})
@@ -172,12 +186,12 @@ if(cloud){cloud=false;data=JSON.parse(localStorage.hexaleaf||'{}')}
 else{try{let v=await (await fetch('/save')).json();if(v===false){location.href='/signin-with-chatgpt?return_to=/';return}
 if(v)data=JSON.parse(v)
 cloud=true;save();return}catch{return alert('Unable to load account')}}}
-if(k===3||k===4||k===12){
-let x=k===12?events(i)[j]:a.log[i]||{name:k===4?'Balance adjustment':'Event',date:t,e:0,f:0}
-let adj=x.adjust||k===4
-return modal(k===4?'Current inventory':'Income entry',(k===4?'':(k===12?'':field('Source','name',x.name,'text'))+field('Date','date',iso(x.date),'date'))+field('Sol Erda','e',k===4?sum('e'):x.e)+field('Fragments','f',k===4?sum('f'):x.f),v=>{
+if(k===4)return modal('Restart calculator setup','<p>Enter current totals. Saving records only the difference and keeps your history and skill levels.</p>'+setupFields,finishSetup)
+if(k===3||k===12){
+let x=k===12?events(i)[j]:a.log[i]||{name:'Event',date:t,e:0,f:0}
+return modal(k===3&&i==null?'Additional frags':'Edit income',(k===12?'':field('Source','name',x.name,'text'))+field('Date','date',iso(x.date),'date')+field('Sol Erda','e',x.e)+field('Fragments','f',x.f),v=>{
 let y={...x,name:v.name||x.name,date:v.date?num(v.date):t,e:+v.e,f:+v.f}
-if(k===4){y.e-=sum('e');y.f-=sum('f');y.adjust=true}
+
 if(k===12){if(y.date<i||y.date>Math.min(i+6,t))return alert('Choose a past or current day within this week.');a.over[i+'_'+j]=y}
 else a.log[i??a.log.length]=y
 save()})}
@@ -199,6 +213,6 @@ if([0,1,2,5,10].includes(k))render();else save()
 }
 }
 render()
-fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=v;if(!root.querySelector('dialog[open]'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
-fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open]'))render()}).catch(()=>{problem='<p>Shared plans unavailable. Refresh to retry.</p>';render()})
+fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=v;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
+fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{problem='<p>Shared plans unavailable. Refresh to retry.</p>';render()})
 })()
