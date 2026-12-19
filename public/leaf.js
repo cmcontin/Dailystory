@@ -52,11 +52,11 @@ return {name:i?dungeons[r?.d||0]:'5K Monster Quest',e:i?r?.e||0:9,f:i?r?.f||0:90
 function markIncluded(i){
 if(!i&&(!a.q||claimed(week)))return
 if(i&&!a.d)return
-a.over[week+'_'+i]={...events(week)[i],state:'Completed',included:true,date:t,e:0,f:0}
+a.over[week+'_'+i]={...events(week)[i],state:'Completed',included:true,reward:i?[a.e,a.f]:[9,90],date:t,e:0,f:0}
 }
 function ledger(){
 let list=[...a.log]
-for(let n=Math.min(a.start,week);n<=t+7300;n+=7)for(let x of events(n))if(x.state==='Completed'||x.state==='Automatic'||(x.state==='Planned'&&n>=week))list.push({...x,date:x.state==='Planned'?Math.max(t,x.date):x.date})
+for(let n=Math.min(a.start,week);n<=t+7300;n+=7)for(let x of events(n))if(x.included||x.state==='Completed'||x.state==='Automatic'||(x.state==='Planned'&&n>=week))list.push({...x,date:x.state==='Planned'?Math.max(t,x.date):x.date})
 return list.sort((x,y)=>x.date-y.date||(x.order||0)-(y.order||0))}
 // PLUMBOT GMS v.273, Heroic 270+, Silent Void ~12s. Farming tiles excluded.
 const shadowerGuide=`H1 S1 M1 A1 M2 A2 M3 A3 M4 W1 E1 A4 C1 M5 A5
@@ -165,14 +165,18 @@ const chart=(key,label)=>{
  return '<div class="trend '+key+'"><b>'+label+'</b><div class="bars">'+periods.map(x=>'<div class="bar '+(x.day>=week&&future?'projected':'')+'" title="'+fmt(x.day)+' · '+x[key].toLocaleString()+'"><small>'+x[key].toLocaleString()+'</small><div><i style="height:'+Math.max(0,x[key]/max*100)+'%"></i></div><small>'+short(x.day)+'</small></div>').join('')+'</div></div>'
 }
 const opening=snapshot(w-1),end=snapshot(w+6)
-return '<article class="history"><h2>Income History</h2><p>'+(future?'Striped bars show projected closing balances before spending, including scheduled income.':'Weekly closing balances. This week shows your balance so far.')+'</p>'+chart('e','Sol Erda')+chart('f','Fragments')+'<hr><div class="weeknav">'+(w>first?btn('Previous','10,-7'):'<button disabled>Previous</button>')+'<b>'+(future?'Projection':w===week?'This Week':'Week Details')+'</b>'+(w<week+7280?btn('Next','10,7'):'<button disabled>Next</button>')+'</div><p>'+fmt(w)+' – '+fmt(w+6)+'</p><table><thead><tr><th>Balance</th><th>Sol Erda</th><th>Fragments</th></tr></thead><tbody>'+[['Opening',opening.e,opening.f],[future?'Expected':'Earned',total('e'),total('f')],[future?'Projected':w===week?'Current':'Closing',end.e,end.f]].map(([label,e,f])=>'<tr><td>'+label+'</td><td>'+e.toLocaleString()+'</td><td>'+f.toLocaleString()+'</td></tr>').join('')+'</tbody></table><p>Rewards are shown before the cap. Setup and corrections only affect balances.</p>'+(saved.slice().reverse().map(x=>'<div class="entry"><b>'+esc(x===initial?'Starting Balance':x.i===0?'5K Monster Quest':x.name)+'</b><small>'+short(x.date)+' · '+(x.included?'In starting balance':x.e+' Sol Erda · '+x.f+' fragments')+'</small></div>').join('')||'<p>No changes recorded this week.</p>')+(w===week&&scheduled.length?'<h3>Scheduled Income</h3>'+scheduled.map(x=>'<div class="entry">'+esc(x.name)+'<small>'+fmt(x.date)+' · '+x.e+' Sol Erda · '+x.f+' fragments</small></div>').join(''):'')+'</article>'
+return '<article class="history"><h2>Income History</h2><p>'+(future?'Striped bars show projected closing balances before spending, including scheduled income.':'Weekly closing balances. This week shows your balance so far.')+'</p>'+chart('e','Sol Erda')+chart('f','Fragments')+'<hr><div class="weeknav">'+(w>first?btn('Previous','10,-7'):'<button disabled>Previous</button>')+'<b>'+(future?'Projection':w===week?'This Week':'Week Details')+'</b>'+(w<week+7280?btn('Next','10,7'):'<button disabled>Next</button>')+'</div><p>'+fmt(w)+' – '+fmt(w+6)+'</p><table><thead><tr><th>Balance</th><th>Sol Erda</th><th>Fragments</th></tr></thead><tbody>'+[['Opening',opening.e,opening.f],[future?'Expected':'Earned',total('e'),total('f')],[future?'Projected':w===week?'Current':'Closing',end.e,end.f]].map(([label,e,f])=>'<tr><td>'+label+'</td><td>'+e.toLocaleString()+'</td><td>'+f.toLocaleString()+'</td></tr>').join('')+'</tbody></table><p>Rewards are shown before the cap. Setup and corrections only affect balances.</p>'+(saved.slice().reverse().map(x=>'<div class="entry"><b>'+esc(x===initial?'Starting Balance':x.i===0?'5K Monster Quest':x.name)+'</b><small>'+short(x.date)+' · '+(x.included&&!x.e&&!x.f?'In starting balance':x.e+' Sol Erda · '+x.f+' fragments')+'</small></div>').join('')||'<p>No changes recorded this week.</p>')+(w===week&&scheduled.length?'<h3>Scheduled Income</h3>'+scheduled.map(x=>'<div class="entry">'+esc(x.name)+'<small>'+fmt(x.date)+' · '+x.e+' Sol Erda · '+x.f+' fragments</small></div>').join(''):'')+'</article>'
+}
+function weeklyReward(x,i){
+if(!x.included)return [x.e,x.f]
+return x.reward??(i?settings.rewards[dungeons.indexOf(x.name)]||[a.e,a.f]:[9,90])
 }
 function weeklyAction(i){
 const x=events(week)[i]
 if(!i&&claimed(week)&&claimed(week)!==a)return '<small>Claimed by '+esc(claimed(week).name)+'</small>'
-if(x.state==='Completed')return '<small>✓ '+(x.included?'Included in your starting balance':'Recorded')+'</small>'
+const note=x.state==='Completed'?'<small>✓ '+(x.included?(x.e||x.f?'Balance adjusted':'Included in your starting balance'):'Recorded')+'</small>':''
 if(x.state==='Skipped')return '<div class="actions weekly">Excluded this week '+btn('Undo Exclusion','11,'+i+',0')+'</div>'
-return '<div class="actions weekly">'+(x.state==='Off'?'':btn('Don’t Count This Week','11,'+i+',2'))+(i?btn('Change Dungeon',8):'')+'</div>'
+return note+'<div class="actions weekly">'+(x.state==='Off'?'':btn('Don’t Count This Week','11,'+i+',2'))+(i?btn('Change Dungeon',8):'')+'</div>'
 }
 
 function render(){
@@ -238,10 +242,11 @@ const current=events(week)
 let weeklyE=0,weeklyF=0
 for(const i of [1,0]){
 const x=current[i],enabled=x.state!=='Off'&&x.state!=='Skipped'
-if(enabled){weeklyE+=x.e;weeklyF+=x.f}
-html+='<hr><b>'+esc(!i?'5K Monster Quest':i&&x.name==='None'?'No Dungeon':x.name)+'</b><small class="autoStatus">'+({Automatic:'Counted',Planned:'Expected',Off:'Off',Skipped:'Excluded'}[x.state]||'')+'</small>'+ (enabled&&!x.included?amount(x.e,x.f):'')+weeklyAction(i)
+const [re,rf]=weeklyReward(x,i)
+if(enabled){weeklyE+=re;weeklyF+=rf}
+html+='<hr><b>'+esc(!i?'5K Monster Quest':i&&x.name==='None'?'No Dungeon':x.name)+'</b><small class="autoStatus">'+({Automatic:'Counted',Planned:'Expected',Off:'Off',Skipped:'Excluded'}[x.state]||'')+'</small>'+ (enabled?amount(re,rf):'')+weeklyAction(i)
 }
-html+='<hr><b>Rewards Added This Week</b>'+amount(weeklyE,weeklyF)
+html+='<hr><b>This Week’s Rewards</b>'+amount(weeklyE,weeklyF)
 html+='</article>'+historyPanel(list)
 }
 html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update Levels',40):'')+'</div>'
@@ -377,16 +382,26 @@ if(k===5)h=num(i)
 if(k===6)return modal(skills[i],field('Current Level','l',a.l[i],'number',30)+field('Target Level','g',a.g[i],'number',30),v=>{a.l[i]=+v.l;a.g[i]=+v.g;save()})
 if(k===8){
 const key=week+'_1'
-if(a.over[key]?.state==='Completed')return
-return modal('This Week’s Epic Dungeon','<label>Epic Dungeon<select name="d">'+dungeons.map((name,id)=>'<option value="'+id+'" '+(id===(a.over[key]?.d??a.d)?'selected':'')+'>'+name+'</option>').join('')+'</select></label><p>Next week, your dungeon will revert to '+esc(dungeons[a.d])+'.</p>',v=>{
+const prior=a.over[key]
+return modal('This Week’s Epic Dungeon','<label>Epic Dungeon<select name="d">'+dungeons.map((name,id)=>'<option value="'+id+'" '+(id===(prior?.d??(prior?.state==='Completed'?dungeons.indexOf(prior.name):a.d))?'selected':'')+'>'+name+'</option>').join('')+'</select></label><p>Next week, your dungeon will revert to '+esc(dungeons[a.d])+'.</p>',v=>{
 const d=+v.d
-if(d===a.d)delete a.over[key]
+if(prior?.state==='Completed'){
+const base=prior.base??weeklyReward(prior,1)
+const reward=settings.rewards[d]
+const [e,f]=reward.map((v,i)=>v-(prior.included?base[i]:0))
+a.over[key]={...prior,d,name:dungeons[d],base,reward,e,f,...(prior.included?{date:t,order:Date.now()}: {})}
+}
+else if(d===a.d)delete a.over[key]
 else a.over[key]={once:true,d,e:settings.rewards[d][0],f:settings.rewards[d][1]}
 save()})}
 if(k===10){w=Math.min(week+7280,w+i);render();return}
 if(k===11){
 const key=week+'_'+i,previous=a.over[key]
-if(previous?.state==='Completed')return
+if(previous?.included&&previous.state==='Completed'&&j===2){
+const [e,f]=previous.base??weeklyReward(previous,i)
+a.over[key]={...previous,state:'Skipped',previous,date:t,order:Date.now(),e:-e,f:-f}
+save();return
+}
 if(j===2&&previous?.state!=='Skipped')a.over[key]={...events(week)[i],state:'Skipped',previous}
 else if(!j&&previous?.state==='Skipped'){if(previous.previous)a.over[key]=previous.previous;else delete a.over[key]}
 save();return}
