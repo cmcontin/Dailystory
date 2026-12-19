@@ -1,6 +1,6 @@
 const costs=[[0,0],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[5,100],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[7,140],[1,21],[1,26],[1,30],[1,34],[2,38],[2,43],[2,47],[2,51],[8,142],[2,62],[2,69],[3,77],[3,83],[3,91],[3,98],[3,105],[3,112],[3,120],[12,252],[4,128],[4,136],[4,145],[4,152],[4,161],[4,168],[5,177],[5,184],[5,193],[14,357],[3,50],[1,15],[1,18],[1,20],[1,23],[1,25],[1,28],[2,30],[2,33],[5,100],[2,40],[2,45],[2,50],[2,55],[2,60],[2,65],[2,70],[2,75],[3,80],[8,175],[3,85],[3,90],[3,95],[3,100],[3,105],[3,110],[3,115],[3,120],[4,125],[10,250],[4,75],[1,23],[1,27],[1,30],[2,34],[2,38],[2,42],[3,45],[3,49],[8,150],[3,60],[3,68],[3,75],[3,83],[3,90],[3,98],[3,105],[3,113],[4,120],[12,263],[4,128],[4,135],[4,143],[4,150],[4,158],[5,165],[5,173],[5,180],[6,188],[15,375],[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750],[4,90],[1,25],[1,30],[1,35],[2,40],[2,45],[2,50],[3,55],[3,60],[9,180],[3,73],[3,81],[3,90],[3,98],[4,107],[4,115],[4,124],[4,132],[4,141],[14,315],[4,151],[5,160],[5,170],[5,179],[5,189],[5,198],[5,208],[5,217],[6,227],[18,450]]
 ;(()=>{
-const day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate'],types=[0,1,3,3,3,3,4,4,4,4,5,5],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','Weekly activities','Income history','Class plan','Characters','Skill library'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate','Skill III','Common III','HEXA Stat I','HEXA Stat II','HEXA Stat III'],types=[0,1,3,3,3,3,4,4,4,4,5,5,2,6],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','Weekly activities','Income history','Class plan','Characters','Skill library'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let data=JSON.parse(localStorage.hexaleaf||'{}'),c=0,p=4,w=week,h=t+90,a,cloud=false,pending=Promise.resolve()
 function save(){
 if(!cloud)localStorage.hexaleaf=JSON.stringify(data)
@@ -12,6 +12,30 @@ function ledger(){
 let list=[...a.log]
 for(let n=Math.min(a.start,week);n<=t+7300;n+=7)for(let x of events(n))if(x.state==='Completed'||(x.state==='Planned'&&n>=week))list.push({...x,date:x.state==='Planned'?Math.max(t,x.date):x.date})
 return list.sort((x,y)=>x.date-y.date)}
+// PLUMBOT GMS v.273, Heroic 270+, Silent Void ~12s. Farming tiles excluded.
+const shadowerGuide=`H1 S1 M1 A1 M2 A2 M3 A3 M4 W1 E1 A4 C1 M5 A5
+M6 A6 M7 A7 C2 M8 A8 M9 A9 C3 T1 I20 C4 B1 C6
+F1 S2 C8 J20 S3 C9 S5 K20 S6 D1 S7 E2 M19 S8 A19
+E3 S9 T2 E4 B2 T3 E5 T4 E6 B3 D2 F2 E7 W2 H2
+M29 T5 A29 B4 V5 E8 D3 C19 V6 T6 F3 H3 B5 E10 W3
+V7 T7 F4 D4 M30 B6 H4 T8 V8 W4 E11 D5 F5 A30 B7
+V9 T10 H5 B8 D6 W5 F6 E12 H6 B10 D7 F7 E13 T11 W6
+H7 F8 D8 S19 C29 E14 W7 H8 T12 D9 F10 B11 E15 H10 W8
+T13 E16 V14 B12 W9 V15 T14 H11 E17 F11 B13 V16 E18 T15 C30
+H12 V17 E21 F12 B14 E22 T16 V18 E23 H13 B15 T17 V19 F13 E25
+T18 D14 S29 B16 H14 F14 E26 T20 D15 B17 E27 H15 F15 T21 E28
+D16 B18 E30 T22 H16 V25 F16 B20 D17 V26 T23 H17 F17 V27 B21
+T24 D18 V28 H18 B22 T25 F18 D20 V29 D21 S30 T26 B23 H20 F20
+H21 D22 T27 B24 T28 H22 D23 F21 B25 T30 D24 H23 F22 B26 D25
+H24 B27 F23 D26 B28 H25 F24 D27 B30 H26 F25 D28 H27 F26 D30
+H28 W19 F27 H30 F30 V30 W30 R30`.split(/\s+/).map(x=>['HDAMCSRTBF_EVW IJK'.replace(' ','').indexOf(x[0]),Number(x.slice(1))])
+const cap=i=>i>=14?20:30
+function price(i,l){
+if(i<14)return settings.costs[30*types[i]+l]
+return [l?0:[5,10,15][i-14],14+(l?0:[10,200,350][i-14])]
+}
+
+let editingMatrix=null
 function forecast(list,plan){
 let e=0,f=0,l=[...a.l],by,dates=[],k=0
 for(let x of [{date:t,e:list.filter(x=>x.date<=t).reduce((s,x)=>s+x.e,0),f:list.filter(x=>x.date<=t).reduce((s,x)=>s+x.f,0)},...list.filter(x=>x.date>t),{date:h,state:'check',e:0,f:0}].sort((x,y)=>x.date-y.date)){
@@ -20,7 +44,7 @@ e+=x.e;f+=x.f
 while(k<plan.length){
 let [i,g]=plan[k]
 if(l[i]>=g){dates.push(Math.max(t,x.date));k++;continue}
-let [u,v]=settings.costs[30*types[i]+l[i]]
+let [u,v]=price(i,l[i])
 if(e<u||f<v)break
 e-=u;f-=v;l[i]++
 }}
@@ -44,7 +68,7 @@ bg.addColorStop(0,'#30244f');bg.addColorStop(1,'#10121b');ctx.fillStyle=bg;ctx.f
 function label(s,x,y,size,col='#ffffff',width=1040){ctx.font='bold '+size+'px system-ui';ctx.fillStyle=col;ctx.fillText(s,x,y,width)}
 label('✦  Dailystory     /     GMS HEROIC',60,80,29,'#cdb7ff')
 label(a.name,60,170,66);label(settings.jobs[a.job].name+'    ·    HEXA progression    ·    '+iso(t),60,230,32,'#77e4de')
-skills.forEach((s,i)=>{let x=60+i%2*560,y=320+Math.floor(i/2)*98;label(s,x,y,28);label(a.l[i]+' / 30',x+360,y,26,'#d6c5ff');ctx.fillStyle='#494563';ctx.fillRect(x,y+22,470,12);ctx.fillStyle='#bb9eff';ctx.fillRect(x,y+22,470*a.l[i]/30,12)})
+skills.filter(x=>x!=='Sol Janus').forEach((s,index)=>{let i=skills.indexOf(s);let x=60+index%2*560,y=289+Math.floor(index/2)*74;label(s,x,y,28);label(a.l[i]+' / '+cap(i),x+360,y,26,'#d6c5ff');ctx.fillStyle='#494563';ctx.fillRect(x,y+22,470,12);ctx.fillStyle='#bb9eff';ctx.fillRect(x,y+22,470*a.l[i]/cap(i),12)})
 label('Dailystory by Vermili0n',60,910,24,'#b8b4d8')
 let link=document.createElement('a');link.download='Dailystory-'+iso(t)+'.png';link.href=cv.toDataURL();link.click()
 }
@@ -70,6 +94,8 @@ const image=portrait(character.ranking)
 return image?image.replace('<img ','<img style="object-fit:contain" onerror="this.nextElementSibling.hidden=false;this.remove()" ')+'<span hidden>'+fallback+'</span>':fallback
 }
 function render(){
+const draft=root.querySelector('#matrix')
+const prior=draft?.dataset.character===String(c)&&p===0?new FormData(draft):null
 if(!data.roster){
 let roster=[]
 for(let job of [0,1]){
@@ -82,24 +108,16 @@ if((p===5&&(!admin||playerView))||(p>0&&p<4))p=0
 if(!roster[c]){c=0;if(p!==5)p=4}
 a=roster[c]||fresh('',0)
 let names=settings.jobs.map(x=>esc(x.name))
-let pathForClass=a.custom??paths[a.job]??[]
+while(a.l.length<skills.length)a.l.push(0)
+let pathForClass=(a.custom??paths[a.job]??(a.job===2?shadowerGuide:[])).filter(([id])=>id!==10)
 let list=ledger(),actual=list.filter(x=>x.date<=t&&x.state!=='Planned'),sum=k=>actual.reduce((s,x)=>s+x[k],0),plan=forecast(list,pathForClass)
 let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="views" role="group" aria-label="Site view">'+btn('Owner view','18,0',playerView?'':'on')+btn('Player view','18,1',playerView?'on':'')+'</div>':'')+(roster.length?sel(roster.map(x=>esc(x.name)),c,'leaf(1,+this.value)'):'')+btn(cloud?'Cloud · switch to local':'Local · use account',2)+'</header><div id="resets"></div><nav>'+tabs.map((x,i)=>!(i===4||(i===0&&roster.length)||(i===5&&admin&&!playerView))?'':btn(x,'0,'+i,p===i?'on':'')).join('')+'</nav>'+problem
 if(p===5)html+=library()
 let job=catalog[settings.jobs[a.job].name.replace(/^BowMaster$/i,'Bow Master')]
-let groups=job?[...job.skill.slice(0,2),...job.mastery,...job.boost,...job.common.slice(0,2)]:[]
+let groups=job?[...job.skill.slice(0,2),...job.mastery,...job.boost,...job.common.slice(0,2),job.skill[2],job.common[2]]:[]
 let setupFields,finishSetup
 if(!p){
 const amount=(e,f)=>'<div class="yield"><span>◆ '+e+' Sol Erda</span><span>✦ '+f+' fragments</span></div>'
-const meters=(label,value,total)=>'<div class="meter"><b>'+label+'</b><span>'+value.toLocaleString()+' / '+total.toLocaleString()+'</span><progress value="'+value+'" max="'+(total||1)+'"></progress></div>'
-const invested=[0,0],full=[0,0]
-const nodes=skills.map((s,i)=>{
-const remaining=[0,0]
-settings.costs.slice(types[i]*30,types[i]*30+30).forEach((pair,l)=>pair.forEach((v,k)=>{full[k]+=v;if(l<a.l[i])invested[k]+=v;else if(l<a.g[i])remaining[k]+=v}))
-const r=forecast(list,[[i,a.g[i]],[i,30]])
-const name=esc(groups[i]?.[0]?.name||s)
-return '<div class="node"><div class="nodehead">'+wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i])+'<div class="grow"><b>'+name+'</b><small>Lv. '+a.l[i]+' → '+a.g[i]+'</small></div>'+btn('Edit','6,'+i)+'</div><progress value="'+a.l[i]+'" max="30"></progress>'+amount(...remaining)+'<div class="dates"><span>Projected<b>Lv. '+r.by[i]+'</b></span><span>Target<b>'+fmt(r.dates[0]??(a.l[i]>=a.g[i]?t:null))+'</b></span><span>Max level<b>'+fmt(r.dates[1]??(a.l[i]===30?t:null))+'</b></span></div></div>'
-})
 html+='<div class="dash"><div class="rail"><article class="profile">'+avatar(a)+'<div><small>GMS · HEROIC</small><h1>'+esc(a.name)+'</h1>'+names[a.job]+' '+summary(a.ranking)+'</div></article>'
 setupFields=field('Current Sol Erda','e',Math.max(0,sum('e')))+field('Current fragments','f',Math.max(0,sum('f')))+'<label>Weekly dungeon<select name="d">'+dungeons.map((label,index)=>'<option value="'+index+'" '+(index===a.d?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="quest"><input type="checkbox" name="q" '+(a.q?'checked':'')+'>5K monster quest</label>'
 finishSetup=v=>{
@@ -115,24 +133,54 @@ html+='<div class="stock"><div>Sol Erda<b>'+sum('e').toLocaleString()+'</b></div
 html+='<article><h2>Weekly activities</h2><p>Confirm a reward to credit your balance. Skipping applies only to the selected week.</p><section>'+btn('Previous','10,-7')+'<b class="grow">'+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'+events(w).map((x,i)=>'<div class="line"><div class="grow">'+x.name+' · '+x.state+'<br><small>'+x.e+' Erda · '+x.f+' fragments</small></div>'+(x.name==='None'?'':(w<=t?btn('Complete','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')+btn('Reset','11,'+i+',0'))+'</div>').join('')+'</article>'
 html+='<article><h2>Income history</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned').reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
 }
-html+='<article><h2>Class plan</h2><small>'+names[a.job]+' · '+(a.custom?'Custom order':'Bossing plan')+'</small><section>'+btn('Add milestone',20)+btn('Restore default',21)+'</section><p>Milestones use your shared material balance in order.</p>'+(pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+(j+1)+'. '+skills[i]+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':fmt(plan.dates[j]))+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')||'Awaiting class priorities.')+'</article>'
-html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA progress</h2><strong>'+(full[1]?100*invested[1]/full[1]:0).toFixed(1)+'% by fragments</strong></div>'+meters('Fragments',invested[1],full[1])+meters('Sol Erda',invested[0],full[0])+'</article>'
-html+='<article><div class="nodehead"><h2 class="grow">Skill forecasts</h2><label>Project to<input type="date" min="'+iso(t)+'" max="'+iso(t+7300)+'" value="'+iso(h)+'" onchange="if(this.value&&this.validity.valid)leaf(5,this.value)"></label></div><p>Costs show materials from current level to target. Each forecast assumes this skill gets all available income.</p>'+[['Skill',0,2],['Mastery',2,6],['Boost',6,10],['Common',10,12]].map(([label,start,end])=>'<h3>'+label+' nodes</h3><div class="nodes">'+nodes.slice(start,end).join('')+'</div>').join('')+'</article><p>Progress covers tracked nodes only. Estimates exclude caps and unlock requirements. A dash means the target is outside the 20-year forecast.</p></div></div>'
+html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update levels',40):'')+'</div>'
+const editingLevels=!a.matrixReady||editingMatrix===a
+const nodeName=i=>esc(groups[i]?.[0]?.name||skills[i])
+const art=i=>wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i]||'◇')
+const next=pathForClass.findIndex(([i,target])=>a.l[i]<target)
+const focus=pathForClass[next]?.[0]
+if(editingLevels){
+html+='<form id="matrix"><p>Enter your current levels. Use 0 for locked abilities. Skills in the same node share a level.</p>'
+}else if(next>=0){
+const [i,target]=pathForClass[next],date=plan.dates[next]
+let e=0,f=0
+for(let l=a.l[i];l<target;l++){let [u,v]=price(i,l);e+=u;f+=v}
+let de=Math.max(0,e-sum('e')),df=Math.max(0,f-sum('f'))
+const maxIndex=pathForClass.findIndex(([id,g])=>id===i&&g===cap(i))
+html+='<section class="focusBox"><div class="nodehead">'+art(i)+'<div><small>Focus next · Bossing</small><h2>'+nodeName(i)+'</h2></div></div><b>Level '+a.l[i]+' → '+target+(target===cap(i)?' (max)':'')+'</b><strong>'+( !a.calculatorReady?'Finish fragment setup to see your date':!de&&!df?'Ready now':date===t?'Expected today after planned rewards':date?'Estimated level '+target+' · '+fmt(date):'Add more income to estimate a date')+'</strong>'+(a.calculatorReady&&(de||df)?'<div>Still needed'+amount(de,df)+'</div>':'')+(a.calculatorReady&&maxIndex>next&&plan.dates[maxIndex]?'<small>Max level following the guide · '+fmt(plan.dates[maxIndex])+'</small>':'')+'</section>'
+}else html+='<p>'+(pathForClass.length?'All milestones reached.':'No bossing guide has been added for this class yet.')+'</p>'
+if(!editingLevels){
+html+='<p>'+(a.custom?'Your custom order':a.job===2&&!paths[2]?'PLUMBOT · GMS v.273 · Heroic 270+ · ~12s Silent Void lead-in':'Bossing guide')+'</p>'
+}
+for(const [title,ids] of [['Skill',[0,1,12]],['Mastery',[2,3,4,5]],['Boost',[6,7,8,9]],['Common',[11,13]],['HEXA Stat',[14,15,16]]]){
+html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(1).map(x=>esc(x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
+}
+if(editingLevels)html+='<div class="actions"><button class="cta">Save levels</button>'+(a.matrixReady?btn('Cancel',41):'')+'</div></form>'
+else html+='<details><summary>Customize upgrade order</summary><section>'+btn('Add milestone',20)+btn('Restore default',21)+'</section>'+pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+nodeName(i)+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':a.calculatorReady?fmt(plan.dates[j]):'')+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')+'</details>'
+html+='<p>Dates assume you spend your balance and weekly rewards in order. Update your balance after spending. Stat costs assume 14 fragments per level plus unlock costs at level 0. Caps and prerequisites are excluded.</p></article></div></div>'
 }
 if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add manually',15)+btn('Find character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start your roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
 if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Owner only · Uploading replaces the shared plan for every character of this class.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade costs',27)+'</section><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
 root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
+const matrixForm=root.querySelector('#matrix')
+if(matrixForm){matrixForm.dataset.character=String(c);if(prior)for(let [k,v] of prior)matrixForm.elements[k].value=v}
+if(matrixForm)matrixForm.onsubmit=event=>{
+event.preventDefault()
+const values=new FormData(matrixForm)
+a.l=a.l.map((l,i)=>values.has('level'+i)?Number(values.get('level'+i)):l)
+a.matrixReady=true;editingMatrix=null;save()}
 const setupForm=root.querySelector('#setup')
 if(setupForm)setupForm.onsubmit=event=>{event.preventDefault();finishSetup(Object.fromEntries(new FormData(setupForm)))}
 window.leaf=async(k,i,j)=>{
+if(k===40||k===41){editingMatrix=k===40?a:null;render();return}
 
-if(k===20)return modal('Add milestone','<label>Skill<select name="skill">'+skills.map((x,b)=>'<option value="'+b+'">'+x+'</option>').join('')+'</select></label>'+field('Target level','goal',10,'number',30),v=>{if(+v.goal<1)return alert('Use levels 1–30.');a.custom=[...pathForClass,[+v.skill,+v.goal]];save()})
+if(k===20)return modal('Add milestone','<label>Skill<select name="skill">'+skills.map((x,b)=>b===10?'':'<option value="'+b+'">'+esc(groups[b]?.[0]?.name||x)+'</option>').join('')+'</select></label>'+field('Target level','goal',10,'number',30),v=>{if(+v.goal<1||+v.goal>cap(+v.skill))return alert('Check the maximum level for this node.');a.custom=[...pathForClass,[+v.skill,+v.goal]];save()})
 if(k===21){delete a.custom;save();return}
 if(k===22||k===23){let q=[...pathForClass];let item=q.splice(i,1)[0];if(k===22)q.splice(i-1,0,item);a.custom=q;save();return}
 if(k>=24&&admin&&!playerView){
 let next=structuredClone(settings),job=next.jobs[editing]
-if(k===24||k===25)return modal(k===25?'Add class':'Class settings',field('Name','name',k===25?'':job.name,'text')+field('Class symbol or emoji','icon',k===25?'✦':job.icon,'text')+'<label><input name="enabled" type="checkbox" '+(job.enabled||k===25?'checked':'')+'> Available to new characters</label>'+skills.map((x,b)=>field(x+' symbol','s'+b,job.icons[b],'text')).join(''),v=>{
-let newJob={name:v.name.trim(),icon:v.icon,enabled:!!v.enabled,icons:skills.map((_,b)=>v['s'+b])}
+if(k===24||k===25)return modal(k===25?'Add class':'Class settings',field('Name','name',k===25?'':job.name,'text')+field('Class symbol or emoji','icon',k===25?'✦':job.icon,'text')+'<label><input name="enabled" type="checkbox" '+(job.enabled||k===25?'checked':'')+'> Available to new characters</label>'+skills.slice(0,12).map((x,b)=>field(x+' symbol','s'+b,job.icons[b],'text')).join(''),v=>{
+let newJob={name:v.name.trim(),icon:v.icon,enabled:!!v.enabled,icons:skills.slice(0,12).map((_,b)=>v['s'+b])}
 if(!newJob.name||next.jobs.some((x,b)=>(k===25||b!==editing)&&x.name.toLowerCase()===newJob.name.toLowerCase()))return alert('Enter a unique class name.')
 next.jobs[k===25?next.jobs.length:editing]=newJob;publish(next)})
 if(k===26)return modal('New dungeon selections',dungeons.slice(1).map((x,b)=>'<b>'+x+'</b>'+field('Erda','e'+b,next.rewards[b+1][0])+field('Fragments','f'+b,next.rewards[b+1][1])).join(''),v=>{for(let b=0;b<3;b++)next.rewards[b+1]=[+v['e'+b],+v['f'+b]];publish(next)})
@@ -206,7 +254,7 @@ if(k===13&&confirm('Remove this entry?'))a.log.splice(i,1)
 if(k===14&&i&&admin&&!playerView){let id=editing;
 let rows=(await i.text()).trim().split(/\r?\n/);if(rows[0].toLowerCase()==='skill,level')rows.shift()
 let path=rows.map(s=>{let [name,g]=s.split(',');return [skills.indexOf(name.trim()),Number(g)]})
-if(!path.length||path.some(([id,g])=>id<0||!Number.isInteger(g)||g<1||g>30))return alert('Use an accepted skill name and a level from 1 to 30 per row.')
+if(!path.length||path.some(([id,g])=>id<0||!Number.isInteger(g)||g<1||g>cap(id)))return alert('Use an accepted skill name and a level from 1 to 30 per row.')
 if(playerView||!confirm('Publish this plan for all '+settings.jobs[id].name+' characters?'))return
 try{if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error();paths[id]=path;render();return}catch{return alert('Plan could not be saved.')}}
 if([0,1,2,5,10].includes(k))render();else save()
