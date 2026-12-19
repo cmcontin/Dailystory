@@ -1,18 +1,28 @@
 # Dailystory
 
+Created by **Vermili0n** · Private development build
+
 **Dailystory** is a progression planner for Global MapleStory players on Heroic worlds. It helps players answer three questions about their sixth-job HEXA skills.
 
 - When can I reach a target skill level?
 - What level could I reach by a date I choose?
 - When could I max the skill?
 
+## Why Dailystory?
+
+Plan HEXA upgrades around bossing and weekly activities without assuming hours of farming. The current release prioritizes HEXA. Other progression systems are possible future additions.
+
 ## Getting started
 
-1. Open **Characters**, add a character and choose **Night Lord** or **Hero**. Each character has its own roster entry, even if several share a class.
+1. Open **Characters**, add a character and choose **Shadower, Kanna, Ren, BowMaster, Hero or Paladin**. Each character has its own roster entry, even if several share a class.
 2. Set your current Sol Erda and fragment balances. Edit skill levels and targets on **Overview**.
 3. In **Weekly activities**, enable the 5,000-monster quest for the character receiving it and select an Epic Dungeon. Adjust rewards as needed. Mark each week complete or skipped.
 4. Use **Add income** to record event rewards, grinding drops or other dated income. Future entries affect projections on the selected date. Use **Income history** to correct entries.
 5. Choose a projection date. After spending materials in game, update both the skill level and inventory.
+
+6. Download a PNG of your character name, class and skill levels to share. The image excludes your account details and income history.
+
+The header shows time remaining to midnight UTC and the Thursday weekly boss reset. The activity planner uses separate calendar windows.
 
 ## Reading the forecast
 
@@ -23,6 +33,10 @@ Planned rewards affect projections. Only completed activities and dated income t
 These estimates use pooled resources. They do not enforce storage caps, skill prerequisites or account-wide reward limits across characters. Check reward settings after game updates. Skill costs are based on the [MapleStory Wiki HEXA Matrix tables](https://maplestorywiki.net/w/Hexa_Matrix).
 
 ## Class plans
+
+Players can add, move or remove milestones for a character. **Restore default** returns to the latest owner plan without changing recorded progress. Each class has one bossing recommendation.
+
+Owner settings include class availability, emoji and symbol icons, skill costs by node group and default dungeon rewards. Updated dungeon defaults apply when a dungeon is selected again.
 
 The owner can publish a CSV from **Characters** in **Owner view**. Choose the class before uploading. Each row gives a skill name and target level. Use the in-app list of accepted names. This example demonstrates the format only.
 
@@ -43,6 +57,8 @@ Use Node.js 22.13 or later. From the repository root run `npm ci`, then `npm run
 - `db` and `drizzle` contain the Cloudflare D1 schema and migrations.
 
 Guest progress stays in browser storage. Hosted account features require trusted Sites identity headers and a migrated D1 binding named `DB`. The current backend uses D1. Supabase migration and automatic deployment from GitHub are not configured.
+
+Google, Discord and email login are planned. The repository remains private while in development. A future public release is under consideration.
 
 This is an unofficial community project unaffiliated with Nexon.
 

@@ -15,7 +15,11 @@ export async function GET(){
 export async function POST(r:Request){
  if(!await owner()||r.headers.get('content-type')!=='application/json')return new Response(null,{status:403})
  const {id,path}=await r.json()
- if(![0,1].includes(id)||!Array.isArray(path)||!path.length||path.length>360||path.some(x=>!Array.isArray(x)||x.length!==2||!x.every(Number.isInteger)||x[0]<0||x[0]>11||x[1]<1||x[1]>30))return new Response(null,{status:400})
+ if(id==='settings'){
+ const valid=(v:unknown)=>typeof v==='string'&&v.length<=32
+ const pair=(v:any)=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=99999)
+ if(!path||!Array.isArray(path.jobs)||path.jobs.length<7||path.jobs.length>100||!path.jobs.every((j:any)=>j&&valid(j.name)&&j.name.trim()&&valid(j.icon)&&typeof j.enabled==='boolean'&&Array.isArray(j.icons)&&j.icons.length===12&&j.icons.every(valid))||!Array.isArray(path.rewards)||path.rewards.length!==4||!path.rewards.every(pair)||!Array.isArray(path.costs)||path.costs.length!==210||!path.costs.every(pair))return new Response(null,{status:400})
+}else if(!Number.isInteger(id)||id<0||id>=100||!Array.isArray(path)||!path.length||path.length>360||path.some(x=>!Array.isArray(x)||x.length!==2||!x.every(Number.isInteger)||x[0]<0||x[0]>11||x[1]<1||x[1]>30))return new Response(null,{status:400})
  const data=JSON.stringify(path)
  await getDb().insert(plans).values({id:String(id),data}).onConflictDoUpdate({target:plans.id,set:{data}})
  return Response.json(true)
