@@ -64,6 +64,11 @@ return '<section class="banner"><h1 class="grow">HEXA skill library</h1><label>C
 
 function summary(m){return m?esc(m.region)+' · '+esc(m.world)+' · Lv. '+esc(m.level):''}
 function portrait(m){return m?.image&&/^https:\/\/msavatar\d*\.nexon\.net\/Character\//.test(m.image)?'<img width="94" height="94" referrerpolicy="no-referrer" alt="" src="'+esc(m.image)+'">':''}
+function avatar(character){
+const fallback='<em>'+esc(settings.jobs[character.job].icon)+'</em>'
+const image=portrait(character.ranking)
+return image?image.replace('<img ','<img style="object-fit:contain" onerror="this.nextElementSibling.hidden=false;this.remove()" ')+'<span hidden>'+fallback+'</span>':fallback
+}
 function render(){
 if(!data.roster){
 let roster=[]
@@ -82,18 +87,18 @@ let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="vi
 if(p===5)html+=library()
 let job=catalog[settings.jobs[a.job].name.replace(/^BowMaster$/i,'Bow Master')]
 let groups=job?[...job.skill.slice(0,2),...job.mastery,...job.boost,...job.common.slice(0,2)]:[]
-if(p<4)html+='<section class="banner"><em>'+esc(settings.jobs[a.job].icon)+'</em><div class="grow"><small>GMS &nbsp; / &nbsp; HEROIC · '+names[a.job]+' '+summary(a.ranking)+'</small><h1>'+esc(a.name)+'</h1></div>'+btn('Download progress PNG',19)+btn('+ Add income',3,'cta')+'</section>'
+if(p<4)html+='<section class="banner">'+avatar(a)+'<div class="grow"><small>GMS &nbsp; / &nbsp; HEROIC · '+names[a.job]+' '+summary(a.ranking)+'</small><h1>'+esc(a.name)+'</h1></div>'+btn('+ Add income',3,'cta')+'</section>'
 if(!p)html+='<section>'+['Sol Erda','Fragments','Weekly Erda','Weekly fragments'].map((s,i)=>'<aside><small>'+s+'</small><b>'+[sum('e'),sum('f'),9*a.q+(a.d?a.e:0),90*a.q+(a.d?a.f:0)][i]+'</b></aside>').join('')+'</section>'+btn('Set current balance',4)+'<article><section><h2 class="grow">Skill forecasts</h2><label>Project to<input type="date" min="'+iso(t)+'" max="'+iso(t+7300)+'" value="'+iso(h)+'" onchange="if(this.value&&this.validity.valid)leaf(5,this.value)"></label></section><p>Each row assumes all available materials go to that skill. Open Class plan for a shared budget.</p>'+skills.map((s,i)=>{
 let r=forecast(list,[[i,a.g[i]],[i,30]])
 return '<div class="line"><em>'+wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i])+'</em><div class="grow"><b>'+esc(groups[i]?.[0]?.name||s)+'</b><br><small>'+s+' · Lv. '+a.l[i]+' / 30</small><progress max="30" value="'+a.l[i]+'"></progress></div><div><small>By selected date</small><br>Lv. '+r.by[i]+'</div><div><small>Lv. '+a.g[i]+' target</small><br>'+fmt(r.dates[0]??(a.l[i]>=a.g[i]?t:null))+'</div><div><small>Max level</small><br>'+fmt(r.dates[1]??(a.l[i]===30?t:null))+'</div>'+btn('Edit','6,'+i)+'</div>'}).join('')+'</article><p>Estimates use pooled materials without caps or unlock requirements. A dash means the goal is outside the 20-year forecast. After spending, update your level and balance.</p>'
 if(p===1)html+='<article><h2>Weekly routine</h2><section>'+sel(['Quest off','Quest enabled'],+a.q,'leaf(7,+this.value)')+sel(dungeons,a.d,'leaf(8,+this.value)')+btn('Dungeon rewards',9)+'</section><p>Weeks start Sunday UTC. Planned rewards fall on Thursday or today if overdue. Mark completed to credit the balance. Past unconfirmed weeks expire.</p></article><article><section>'+btn('Previous','10,-7')+'<b class="grow">'+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'+events(w).map((x,i)=>'<div class="line"><div class="grow">'+x.name+' · '+x.state+'<br><small>'+x.e+' Erda · '+x.f+' fragments</small></div>'+(x.name==='None'?'':(w<=t?btn('Complete','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')+btn('Reset','11,'+i+',0'))+'</div>').join('')+'</article>'
 if(p===2)html+='<article><h2>Material ledger</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned').reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
-if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add manually',15)+btn('Find character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+portrait(x.ranking)+'<em>'+esc(settings.jobs[x.job].icon)+'</em><div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start your roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
+if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add manually',15)+btn('Find character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start your roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
 if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Owner only · Uploading replaces the shared plan for every character of this class.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade costs',27)+'</section><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
 if(p===3)html+='<article><h2>'+names[a.job]+' · '+(a.custom?'Custom order':'Bossing plan')+'</h2><section>'+btn('Add milestone',20)+btn('Restore default',21)+'</section><p>Milestones use your shared material balance in order.</p>'+(pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+(j+1)+'. '+skills[i]+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':fmt(plan.dates[j]))+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')||'Awaiting class priorities.')+'</article>'
 root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
 window.leaf=async(k,i,j)=>{
-if(k===19)return card(a)
+
 if(k===20)return modal('Add milestone','<label>Skill<select name="skill">'+skills.map((x,b)=>'<option value="'+b+'">'+x+'</option>').join('')+'</select></label>'+field('Target level','goal',10,'number',30),v=>{if(+v.goal<1)return alert('Use levels 1–30.');a.custom=[...pathForClass,[+v.skill,+v.goal]];save()})
 if(k===21){delete a.custom;save();return}
 if(k===22||k===23){let q=[...pathForClass];let item=q.splice(i,1)[0];if(k===22)q.splice(i-1,0,item);a.custom=q;save();return}
@@ -126,13 +131,13 @@ const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')
 const job=settings.jobs.findIndex(x=>x.enabled&&norm(x.name)===norm(match.job))
 const existing=roster.findIndex(x=>x.name.toLowerCase()===match.name.toLowerCase())
 const row=document.createElement('article')
-row.innerHTML=portrait(match)+'<h2>'+esc(match.name)+'</h2><p>'+summary(match)+' · '+esc(match.job)+'<br>'+Number(match.exp).toLocaleString('en-US')+' EXP</p>'
+row.innerHTML='<div class="line">'+portrait(match)+'<h2>'+esc(match.name)+'</h2></div><p>'+summary(match)+' · '+esc(match.job)+'<br>'+Number(match.exp).toLocaleString('en-US')+' EXP</p>'
 status.append(row)
 if(job<0||!match.heroic){row.append('This class or world is not currently supported.');continue}
 if(existing>=0&&roster[existing].job!==job){row.append('Existing character has a different class.');continue}
 const button=document.createElement('button');button.type='button';button.className='cta';button.textContent=existing>=0?'Update existing character':'Add to roster'
-button.onclick=()=>{if(existing<0)c=roster.push(fresh(match.name,job))-1;else c=existing
-roster[c].ranking=match;p=0;w=week;save()}
+button.onclick=()=>{if(button.disabled)return;button.disabled=true;if(existing<0)c=roster.push(fresh(match.name,job))-1;else c=existing
+roster[c].ranking=match;p=0;w=week;save();card(roster[c])}
 row.append(button)
 }
 }catch{status.textContent='Rankings unavailable. Retry or add manually.'}finally{submit.disabled=false}}
