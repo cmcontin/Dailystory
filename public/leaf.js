@@ -1,6 +1,6 @@
 const costs=[[0,0],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[5,100],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[7,140],[1,21],[1,26],[1,30],[1,34],[2,38],[2,43],[2,47],[2,51],[8,142],[2,62],[2,69],[3,77],[3,83],[3,91],[3,98],[3,105],[3,112],[3,120],[12,252],[4,128],[4,136],[4,145],[4,152],[4,161],[4,168],[5,177],[5,184],[5,193],[14,357],[3,50],[1,15],[1,18],[1,20],[1,23],[1,25],[1,28],[2,30],[2,33],[5,100],[2,40],[2,45],[2,50],[2,55],[2,60],[2,65],[2,70],[2,75],[3,80],[8,175],[3,85],[3,90],[3,95],[3,100],[3,105],[3,110],[3,115],[3,120],[4,125],[10,250],[4,75],[1,23],[1,27],[1,30],[2,34],[2,38],[2,42],[3,45],[3,49],[8,150],[3,60],[3,68],[3,75],[3,83],[3,90],[3,98],[3,105],[3,113],[4,120],[12,263],[4,128],[4,135],[4,143],[4,150],[4,158],[5,165],[5,173],[5,180],[6,188],[15,375],[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750],[4,90],[1,25],[1,30],[1,35],[2,40],[2,45],[2,50],[3,55],[3,60],[9,180],[3,73],[3,81],[3,90],[3,98],[4,107],[4,115],[4,124],[4,132],[4,141],[14,315],[4,151],[5,160],[5,170],[5,179],[5,189],[5,198],[5,208],[5,217],[6,227],[18,450]]
 ;(()=>{
-const day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate','Skill III','Common III','HEXA Stat I','HEXA Stat II','HEXA Stat III'],types=[0,1,3,3,3,3,4,4,4,4,5,5,2,6],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','Weekly activities','Income history','Class plan','Characters','Skill library'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate','Skill III','Common III','HEXA Stat I','HEXA Stat II','HEXA Stat III'],types=[0,1,3,3,3,3,4,4,4,4,5,5,2,6],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','','','','Characters','Skill library'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let data=JSON.parse(localStorage.hexaleaf||'{}'),c=0,p=4,w=week,h=t+90,a,cloud=false,pending=Promise.resolve()
 function save(){
 if(!cloud)localStorage.hexaleaf=JSON.stringify(data)
@@ -104,6 +104,39 @@ const fallback='<em>'+esc(settings.jobs[character.job].icon)+'</em>'
 const image=portrait(character.ranking)
 return image?image.replace('<img ','<img style="object-fit:contain" onerror="this.nextElementSibling.hidden=false;this.remove()" ')+'<span hidden>'+fallback+'</span>':fallback
 }
+function historyPanel(rows){
+const initial=rows.find(x=>x.initial)||(rows[0]?.adjust?rows[0]:null)
+const scheduled=a.log.filter(x=>x.date>t).sort((x,y)=>x.date-y.date)
+const start=Math.min(a.start,rows.length?rows[0].date:t,t)
+const first=start-(start+4)%7
+w=Math.min(week,Math.max(first,w))
+const saved=rows.filter(x=>x.date>=w&&x.date<w+7)
+const earned=saved.filter(x=>!x.adjust&&!x.included&&x!==initial)
+const total=k=>earned.reduce((n,x)=>n+x[k],0)
+const snapshot=end=>{
+ const records=rows.filter(x=>x.date<=end)
+ return {e:balance(records),f:records.reduce((n,x)=>n+x.f,0)}
+}
+const short=d=>new Date(d*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'})
+const from=Math.max(first,w-35)
+const periods=[]
+for(let d=from;d<=w;d+=7)periods.push({day:d,...snapshot(d+6)})
+const chart=(key,label)=>{
+ const max=Math.max(1,...periods.map(x=>x[key]))
+ return '<div class="trend '+key+'"><b>'+label+'</b><div class="bars">'+periods.map(x=>'<div class="bar" title="'+fmt(x.day)+' · '+x[key].toLocaleString()+'"><small>'+x[key].toLocaleString()+'</small><div><i style="height:'+Math.max(0,x[key]/max*100)+'%"></i></div><small>'+short(x.day)+'</small></div>').join('')+'</div></div>'
+}
+const opening=snapshot(w-1),end=snapshot(w+6)
+return '<article class="history"><h2>Income history</h2><p>Weekly balances by week starting date. This week shows your current balance.</p>'+chart('e','Sol Erda')+chart('f','Fragments')+'<hr><div class="weeknav">'+(w>first?btn('Previous','10,-7'):'<button disabled>Previous</button>')+'<b>'+(w===week?'This week':'Week details')+'</b>'+(w<week?btn('Next','10,7'):'<button disabled>Next</button>')+'</div><p>'+fmt(w)+' – '+fmt(w+6)+'</p><table><thead><tr><th>Balance</th><th>Sol Erda</th><th>Fragments</th></tr></thead><tbody>'+[['Opening',opening.e,opening.f],['Earned',total('e'),total('f')],[w===week?'Current':'Closing',end.e,end.f]].map(([label,e,f])=>'<tr><td>'+label+'</td><td>'+e.toLocaleString()+'</td><td>'+f.toLocaleString()+'</td></tr>').join('')+'</tbody></table><p>Earned shows rewards before the cap. Setup and corrections only affect balances.</p>'+(saved.slice().reverse().map(x=>'<div class="entry"><b>'+esc(x===initial?'Starting balance':x.name)+'</b><small>'+short(x.date)+' · '+(x.included?'Already included':x.e+' Sol Erda · '+x.f+' fragments')+'</small></div>').join('')||'<p>No changes recorded this week.</p>')+(w===week&&scheduled.length?'<h3>Scheduled income</h3>'+scheduled.map(x=>'<div class="entry">'+esc(x.name)+'<small>'+fmt(x.date)+' · '+x.e+' Sol Erda · '+x.f+' fragments</small></div>').join(''):'')+'</article>'
+}
+function weeklyAction(i){
+const x=events(week)[i]
+if(!i&&claimed(week)&&claimed(week)!==a)return '<small>Claimed by '+esc(claimed(week).name)+'</small>'
+if(x.state==='Completed')return '<p class="done">✓ '+esc(x.name)+' · '+(x.included?'Included in balance':'Reward added')+'</p>'
+if(i?!a.d:!a.q)return ''
+if(x.state==='Skipped')return '<div class="actions">Skipped this week '+btn('Undo skip','11,'+i+',0')+'</div>'
+return '<div class="actions weekly">'+btn('Add reward','11,'+i+',1')+btn('Already included','11,'+i+',3')+btn('Skip','11,'+i+',2')+'</div>'
+}
+
 function render(){
 const draft=root.querySelector('#matrix')
 const prior=draft?.dataset.character===String(c)&&p===0?new FormData(draft):null
@@ -137,36 +170,26 @@ const amount=(e,f)=>'<div class="yield">'+item(false,e+' Sol Erda')+item(true,f+
 html+='<div class="dash"><div class="rail"><article class="profile">'+avatar(a)+'<div><small>GMS · HEROIC</small><h1>'+esc(a.name)+'</h1>'+names[a.job]+' '+summary(a.ranking)+'</div></article>'
 setupFields=(a.ranking?.level?'<small>Level '+Number(a.ranking.level)+' · Sol Erda cap '+limit()+'</small>':'<label>Character level<select name="limit" onchange="this.form.elements.e.max=this.value">'+[20,25,30].map((n,index)=>'<option value="'+n+'" '+(limit()===n?'selected':'')+'>'+['260–274','275–289','290+'][index]+' · cap '+n+'</option>').join('')+'</select></label>')+field(item(false,'Current Sol Erda'),'e',sum('e'),'number',limit())+field(item(true,'Current fragments'),'f',Math.max(0,sum('f')))+'<label>Weekly dungeon<select name="d">'+dungeons.map((label,index)=>'<option value="'+index+'" '+(index===a.d?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="quest"><input type="checkbox" name="q" '+(locked?"disabled ":"")+(a.q?'checked':'')+'>5K monster quest</label>'+questNote
 const already=events(week)
-setupFields+='<fieldset><legend>Already in this week’s balance</legend>'+['5K monster quest','Selected weekly dungeon'].map((label,i)=>'<label class="quest"><input type="checkbox" name="inc'+i+'" '+(already[i].state==='Completed'?'checked ':'')+((already[i].state==='Completed'&&!already[i].included)||(!i&&(locked||claimed(week)&&claimed(week)!==a))?'disabled':'')+'>'+label+'</label>').join('')+'</fieldset>'
+setupFields+='<fieldset><legend>Already in this week’s balance</legend>'+['5K monster quest','Selected weekly dungeon'].map((label,i)=>'<label class="quest"><input type="checkbox" name="inc'+i+'" '+(already[i].state==='Completed'?'checked ':'')+((already[i].state==='Completed')||(!i&&(locked||claimed(week)&&claimed(week)!==a))?'disabled':'')+'>'+label+'</label>').join('')+'</fieldset>'
 finishSetup=v=>{
 if((v.inc0&&!v.q&&!already[0].included)||(v.inc1&&!+v.d&&!already[1].included))return alert('Enable the matching weekly activity first.')
 if(!a.ranking?.level&&[20,25,30].includes(+v.limit))a.limit=+v.limit
 if(+v.e>limit())return alert('Sol Erda cap: '+limit())
 const changeE=Number(v.e)-balance(actual),changeF=Number(v.f)-sum('f')
-if(changeE||changeF)a.log.push({name:'Balance adjustment',date:t,order:Date.now(),e:changeE,f:changeF,adjust:true})
+if(!a.calculatorReady||changeE||changeF)a.log.push({initial:!a.calculatorReady,name:'Balance adjustment',date:t,order:Date.now(),e:changeE,f:changeF,adjust:true})
 if(a.d!==+v.d){a.d=+v.d;[a.e,a.f]=settings.rewards[a.d]}
 a.q=!locked&&!!v.q;a.calculatorReady=true
 for(let i of [0,1]){
 const key=week+'_'+i
-if(already[i].included&&!v['inc'+i])delete a.over[key]
-else if(v['inc'+i]&&already[i].state!=='Completed')markIncluded(i)
+if(v['inc'+i]&&already[i].state!=='Completed')markIncluded(i)
 }
 save()
 }
 html+='<article class="calc"><div class="nodehead"><h2 class="grow">Fragment calculator</h2>'+(a.calculatorReady?'<button type="button" class="gear" title="Restart calculator setup" aria-label="Restart calculator setup" onclick="leaf(4)">⚙</button>':'')+'</div>'
 if(!a.calculatorReady)html+='<form id="setup"><p>Set up '+esc(a.name)+'’s inventory and weekly rewards. Include any rewards already recorded in your totals.</p>'+setupFields+'<button class="cta">Save setup</button></form></article>'
 else{
-html+='<div class="stock"><div>'+item(false,'Sol Erda')+'<b>'+sum('e').toLocaleString()+' / '+limit()+'</b></div><div>'+item(true,'Fragments')+'<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('Additional frags',3,'cta')+'</div><hr><label>Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+'<hr><label class="quest"><input type="checkbox" '+(locked?"disabled ":"")+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+questNote+amount(a.q?9:0,a.q?90:0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)
-html+='<hr><h2>Weekly activities</h2><section>'+btn('Previous','10,-7')+'<b class="grow">'+(w===week?'This week · ':'')+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'
-if(w===week)html+='<p>If your balance already includes a reward, mark it included. Otherwise, add it when you claim it.</p>'
-html+=events(w).map((x,i)=>{
-let controls=''
-if(!i&&claimed(w)&&claimed(w)!==a)controls='<small>Claimed by '+esc(claimed(w).name)+'</small>'
-else if(x.state==='Completed'||x.state==='Skipped')controls=btn('Reset','11,'+i+',0')
-else if(x.name!=='None'&&(i||a.q))controls=(w===week?btn('Already included','11,'+i+',3'):'')+(w<=t?btn('Add reward','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')
-return '<div class="line"><div class="grow">'+esc(x.name)+' · '+(x.included?'Included in balance':x.state)+'</div>'+controls+'</div>'
-}).join('')+'</article>'
-html+='<article><h2>Income history</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned'&&!x.included).reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
+html+='<div class="stock"><div>'+item(false,'Sol Erda')+'<b>'+sum('e').toLocaleString()+' / '+limit()+'</b></div><div>'+item(true,'Fragments')+'<b>'+sum('f').toLocaleString()+'</b></div></div><div class="actions">'+btn('Additional frags',3,'cta')+'</div><hr><b>This week</b><p>'+fmt(week)+' – '+fmt(week+6)+'</p><small>Use Already included if your balance contains the reward. Recorded rewards are final.</small><label class="dungeon">Weekly dungeon'+sel(dungeons,a.d,'leaf(8,+this.value)').replace('aria-label="Selection"','aria-label="Weekly dungeon"')+'</label>'+amount(a.d?a.e:0,a.d?a.f:0)+(a.d?btn('Adjust rewards',9,'linkbtn'):'')+weeklyAction(1)+'<hr><label class="quest"><input type="checkbox" '+(locked?"disabled ":"")+(a.q?'checked':'')+' onchange="leaf(7,+this.checked)">5K monster quest <small>'+(a.q?'Enabled':'Off')+'</small></label>'+questNote+amount(a.q?9:0,a.q?90:0)+weeklyAction(0)+'<hr><b>Expected per week</b>'+amount((a.d?a.e:0)+9*a.q,(a.d?a.f:0)+90*a.q)
+html+='</article>'+historyPanel(actual)
 }
 html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update levels',40):'')+'</div>'
 const editingLevels=!a.matrixReady||editingMatrix===a
@@ -294,22 +317,22 @@ else{try{let v=await (await fetch('/save')).json();if(v===false){location.href='
 if(v)data=JSON.parse(v)
 cloud=true;save();return}catch{return alert('Unable to load account')}}}
 if(k===4)return modal('Restart calculator setup','<p>Enter current totals. Saving records only the difference and keeps your history and skill levels.</p>'+setupFields,finishSetup)
-if(k===3||k===12){
-let x=k===12?events(i)[j]:a.log[i]||{name:'Event',date:t,e:0,f:0}
-return modal(k===3&&i==null?'Additional frags':'Edit income',(k===12?'':field('Source','name',x.name,'text'))+field('Date','date',iso(x.date),'date')+field('Sol Erda','e',x.e,'number',30)+field('Fragments','f',x.f),v=>{
-let y={...x,order:x.order??(k===3&&i==null?Date.now():0),name:v.name||x.name,date:v.date?num(v.date):t,e:+v.e,f:+v.f}
-
-if(k===12){if(y.date<i||y.date>Math.min(i+6,t))return alert('Choose a past or current day within this week.');a.over[i+'_'+j]=y}
-else a.log[i??a.log.length]=y
-save()})}
+if(k===3&&i==null)return modal('Additional frags',field('Source','name','Event','text')+field('Date','date',iso(t),'date')+field('Sol Erda','e',0,'number',30)+field('Fragments','f',0)+'<small>Saved entries cannot be edited or deleted.</small>',v=>{
+a.log.push({order:Date.now(),name:v.name,date:num(v.date),e:+v.e,f:+v.f})
+save()})
 if(k===5)h=num(i)
 if(k===6)return modal(skills[i],field('Current level','l',a.l[i],'number',30)+field('Target level','g',a.g[i],'number',30),v=>{a.l[i]=+v.l;a.g[i]=+v.g;save()})
 if(k===7)a.q=!locked&&!!i
 if(k===8){a.d=i;[a.e,a.f]=settings.rewards[i]}
 if(k===9)return modal('Weekly dungeon rewards',field('Sol Erda','e',a.e)+field('Fragments','f',a.f),v=>{a.e=+v.e;a.f=+v.f;save()})
-if(k===10)w+=i
-if(k===11){if(!i&&j&&(!a.q||claimed(w)&&claimed(w)!==a))return;let key=w+'_'+i;if(j&&a.over[key]?.state==='Completed')return;if(j===3&&w===week)markIncluded(i);else if(j)a.over[key]={...events(w)[i],order:Date.now(),date:Math.min(t,w+6),state:j===1?'Completed':'Skipped'};else delete a.over[key];a.start=Math.min(a.start,w)}
-if(k===13&&confirm('Remove this entry?'))a.log.splice(i,1)
+if(k===10){w=Math.min(week,w+i);render();return}
+if(k===11){
+const key=week+'_'+i
+if(a.over[key]?.state==='Completed'||(!i&&(!a.q||claimed(week)))||(i&&!a.d))return
+if(j===3)markIncluded(i)
+else if(j)a.over[key]={...events(week)[i],order:Date.now(),date:t,state:j===1?'Completed':'Skipped'}
+else if(a.over[key]?.state==='Skipped')delete a.over[key]
+save();return}
 if(k===14&&i&&admin&&!playerView){let id=editing;
 let rows=(await i.text()).trim().split(/\r?\n/);if(rows[0].toLowerCase()==='skill,level')rows.shift()
 let path=rows.map(s=>{let [name,g]=s.split(',');return [skills.indexOf(name.trim()),Number(g)]})
