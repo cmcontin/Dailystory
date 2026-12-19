@@ -2,3 +2,4 @@
 .views{display:flex;padding:3px;background:#191b29;border:1px solid #393b50;border-radius:12px}.views button{border:0;background:transparent;padding:8px 12px}.views button.on{background:#b79aff}
 #resets,footer{color:#bbb6d5;font-size:14px;padding:16px 0;text-align:center;font-variant-numeric:tabular-nums;white-space:pre-wrap}nav{margin:3px 0 22px}em{overflow:hidden}dialog{max-height:85vh;overflow:auto}
 #resets{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;white-space:normal}#resets span{display:grid;gap:2px;color:#e1d5ff;font-size:16px}#resets b,#resets small{font-size:13px;color:#b5bad2}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}.twins div{display:flex;gap:12px;align-items:center}.twins img{flex-shrink:0}.line .grow{min-width:min(220px,100%);overflow-wrap:anywhere}

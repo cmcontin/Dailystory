@@ -62,3 +62,9 @@ Google, Discord and email login are planned. The repository remains private whil
 
 This is an unofficial community project unaffiliated with Nexon.
 
+
+## HEXA skill library
+
+The read-only library covers 53 class pages from [MapleStory Wiki](https://maplestorywiki.net/w/Category:HEXA_Skills), independently of which classes are enabled for tracking. The snapshot includes regional content. Names and remote icon links are grouped by node. Images load from the wiki, with fallback symbols. Game artwork belongs to its respective rights holders.
+
+Refresh with `python3 scripts/hexa_catalog.py /tmp/dailystory-wiki` using Python 3.10+, curl and a fresh cache directory. Review missing groups, page structure changes and GMS eligibility before publishing. This snapshot has TBA Mastery III and IV for Erel Light and Sia Astelle. Existing tracker slots use the first skill in each group. Additional nodes are reference-only.
