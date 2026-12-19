@@ -1,6 +1,6 @@
 # Dailystory
 
-**HexaLeaf** is a progression planner for Global MapleStory players on Heroic worlds. It helps players answer three questions about their sixth-job HEXA skills.
+**Dailystory** is a progression planner for Global MapleStory players on Heroic worlds. It helps players answer three questions about their sixth-job HEXA skills.
 
 - When can I reach a target skill level?
 - What level could I reach by a date I choose?
@@ -45,3 +45,4 @@ Use Node.js 22.13 or later. From the repository root run `npm ci`, then `npm run
 Guest progress stays in browser storage. Hosted account features require trusted Sites identity headers and a migrated D1 binding named `DB`. The current backend uses D1. Supabase migration and automatic deployment from GitHub are not configured.
 
 This is an unofficial community project unaffiliated with Nexon.
+

@@ -1,0 +1,101 @@
+const costs=[[0,0],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[5,100],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[7,140],[1,21],[1,26],[1,30],[1,34],[2,38],[2,43],[2,47],[2,51],[8,142],[2,62],[2,69],[3,77],[3,83],[3,91],[3,98],[3,105],[3,112],[3,120],[12,252],[4,128],[4,136],[4,145],[4,152],[4,161],[4,168],[5,177],[5,184],[5,193],[14,357],[3,50],[1,15],[1,18],[1,20],[1,23],[1,25],[1,28],[2,30],[2,33],[5,100],[2,40],[2,45],[2,50],[2,55],[2,60],[2,65],[2,70],[2,75],[3,80],[8,175],[3,85],[3,90],[3,95],[3,100],[3,105],[3,110],[3,115],[3,120],[4,125],[10,250],[4,75],[1,23],[1,27],[1,30],[2,34],[2,38],[2,42],[3,45],[3,49],[8,150],[3,60],[3,68],[3,75],[3,83],[3,90],[3,98],[3,105],[3,113],[4,120],[12,263],[4,128],[4,135],[4,143],[4,150],[4,158],[5,165],[5,173],[5,180],[6,188],[15,375],[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750],[4,90],[1,25],[1,30],[1,35],[2,40],[2,45],[2,50],[3,55],[3,60],[9,180],[3,73],[3,81],[3,90],[3,98],[4,107],[4,115],[4,124],[4,132],[4,141],[14,315],[4,151],[5,160],[5,170],[5,179],[5,189],[5,198],[5,208],[5,217],[6,227],[18,450]]
+;(()=>{
+const day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate'],types=[0,1,3,3,3,3,4,4,4,4,5,5],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','Weekly activities','Income history','Class plan','Characters'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let data=JSON.parse(localStorage.hexaleaf||'{}'),c=0,p=4,w=week,h=t+90,a,cloud=false,pending=Promise.resolve()
+function save(){
+if(!cloud)localStorage.hexaleaf=JSON.stringify(data)
+else{let body=JSON.stringify(data);pending=pending.then(async()=>{if(!(await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body})).ok)throw Error()}).catch(()=>alert('Cloud save failed. Retry before closing.'))}
+render()}
+function events(n){
+return [0,1].map(i=>a.over[n+'_'+i]||{name:i?dungeons[a.d]:'5,000 mob quest',e:i?a.e:9,f:i?a.f:90,state:(i?a.d:a.q)&&n>=a.start?'Planned':'Off',date:n+4,i,n})}
+function ledger(){
+let list=[...a.log]
+for(let n=Math.min(a.start,week);n<=t+7300;n+=7)for(let x of events(n))if(x.state==='Completed'||(x.state==='Planned'&&n>=week))list.push({...x,date:x.state==='Planned'?Math.max(t,x.date):x.date})
+return list.sort((x,y)=>x.date-y.date)}
+function forecast(list,plan){
+let e=0,f=0,l=[...a.l],by,dates=[],k=0
+for(let x of [{date:t,e:list.filter(x=>x.date<=t).reduce((s,x)=>s+x.e,0),f:list.filter(x=>x.date<=t).reduce((s,x)=>s+x.f,0)},...list.filter(x=>x.date>t),{date:h,state:'check',e:0,f:0}].sort((x,y)=>x.date-y.date)){
+if(x.state==='check'){by=[...l];continue}
+e+=x.e;f+=x.f
+while(k<plan.length){
+let [i,g]=plan[k]
+if(l[i]>=g){dates.push(Math.max(t,x.date));k++;continue}
+let [u,v]=costs[30*types[i]+l[i]]
+if(e<u||f<v)break
+e-=u;f-=v;l[i]++
+}}
+return {by,dates}}
+const btn=(s,act,cl='')=>'<button class="'+cl+'" onclick="leaf('+act+')" type="button">'+s+'</button>',sel=(arr,v,act)=>'<select aria-label="Selection" onchange="'+act+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(v==i?'selected':'')+'>'+x+'</option>').join('')+'</select>',field=(s,k,v,type='number',max=999999)=>'<label>'+s+'<input required name="'+k+'" type="'+type+'" value="'+esc(v)+'" '+(type==='number'?'min="0" max="'+max+'"':'')+'></label>'
+function modal(title,html,fn){
+let d=document.querySelector('dialog');d.innerHTML='<form><h2>'+title+'</h2>'+html+'<button class="cta">Save</button><button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button></form>';d.querySelector('form').onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.target)))};if(d.querySelector("[name=name]")?.value==="Balance adjustment")d.querySelectorAll("input[type=number]").forEach(x=>x.min=-999999);d.showModal()}
+let playerView=localStorage.leafView==="player",admin=false,paths={},editing=0,problem=''
+function fresh(name,job){return {name,job,l:skills.map((_,i)=>i?0:1),g:skills.map(()=>10),q:false,d:0,e:0,f:0,start:week,over:{},log:[]}}
+function render(){
+if(!data.roster){
+let roster=[]
+for(let job of [0,1]){
+let old=data[job]
+if(old&&(old.log.length||Object.keys(old.over).length||old.l.some((v,i)=>v!==Number(!i))||old.g.some(v=>v!==10)||!old.q||old.d!==1||old.e!==1||old.f!==50))roster.push({...old,name:classes[job],job})
+}
+data={roster}}
+let roster=data.roster
+if(!roster[c]){c=0;p=4}
+a=roster[c]||fresh('',0)
+let pathForClass=paths[a.job]||[]
+let list=ledger(),actual=list.filter(x=>x.date<=t&&x.state!=='Planned'),sum=k=>actual.reduce((s,x)=>s+x[k],0),plan=forecast(list,pathForClass)
+let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="views" role="group" aria-label="Site view">'+btn('Owner view','18,0',playerView?'':'on')+btn('Player view','18,1',playerView?'on':'')+'</div>':'')+(roster.length?sel(roster.map(x=>esc(x.name)),c,'leaf(1,+this.value)'):'')+btn(cloud?'Cloud · switch to local':'Local · use account',2)+'</header><nav>'+tabs.map((x,i)=>!roster.length&&i!==4?'':btn(x,'0,'+i,p===i?'on':'')).join('')+'</nav>'+problem
+if(p<4)html+='<section class="banner"><em>'+(a.job?'⚔':'✧')+'</em><div class="grow"><small>GMS &nbsp; / &nbsp; HEROIC · '+classes[a.job]+'</small><h1>'+esc(a.name)+'</h1></div>'+btn('+ Add income',3,'cta')+'</section>'
+if(!p)html+='<section>'+['Sol Erda','Fragments','Weekly Erda','Weekly fragments'].map((s,i)=>'<aside><small>'+s+'</small><b>'+[sum('e'),sum('f'),9*a.q+(a.d?a.e:0),90*a.q+(a.d?a.f:0)][i]+'</b></aside>').join('')+'</section>'+btn('Set current balance',4)+'<article><section><h2 class="grow">Skill forecasts</h2><label>Project to<input type="date" min="'+iso(t)+'" max="'+iso(t+7300)+'" value="'+iso(h)+'" onchange="if(this.value&&this.validity.valid)leaf(5,this.value)"></label></section><p>Each row assumes all available materials go to that skill. Open Class plan for a shared budget.</p>'+skills.map((s,i)=>{
+let r=forecast(list,[[i,a.g[i]],[i,30]])
+return '<div class="line"><em>'+['✦','✧','❖','◈','✥','✤','⚡','☄','✺','✷','☀','☾'][i]+'</em><div class="grow"><b>'+s+'</b><br><small>Lv. '+a.l[i]+' / 30</small><progress max="30" value="'+a.l[i]+'"></progress></div><div><small>By selected date</small><br>Lv. '+r.by[i]+'</div><div><small>Lv. '+a.g[i]+' target</small><br>'+fmt(r.dates[0]??(a.l[i]>=a.g[i]?t:null))+'</div><div><small>Max level</small><br>'+fmt(r.dates[1]??(a.l[i]===30?t:null))+'</div>'+btn('Edit','6,'+i)+'</div>'}).join('')+'</article><p>Estimates use pooled materials without caps or unlock requirements. A dash means the goal is outside the 20-year forecast. After spending, update your level and balance.</p>'
+if(p===1)html+='<article><h2>Weekly routine</h2><section>'+sel(['Quest off','Quest enabled'],+a.q,'leaf(7,+this.value)')+sel(dungeons,a.d,'leaf(8,+this.value)')+btn('Dungeon rewards',9)+'</section><p>Weeks start Sunday UTC. Planned rewards fall on Thursday or today if overdue. Mark completed to credit the balance. Past unconfirmed weeks expire.</p></article><article><section>'+btn('Previous','10,-7')+'<b class="grow">'+fmt(w)+' – '+fmt(w+6)+'</b>'+btn('Next','10,7')+'</section>'+events(w).map((x,i)=>'<div class="line"><div class="grow">'+x.name+' · '+x.state+'<br><small>'+x.e+' Erda · '+x.f+' fragments</small></div>'+(x.name==='None'?'':(w<=t?btn('Complete','11,'+i+',1'):'')+btn('Skip','11,'+i+',2')+btn('Reset','11,'+i+',0'))+'</div>').join('')+'</article>'
+if(p===2)html+='<article><h2>Material ledger</h2><p>Confirmed rewards, dated income and balance adjustments. Future entries count on their reward date.</p>'+(list.filter(x=>x.state!=='Planned').reverse().map(x=>'<div class="line"><div class="grow">'+esc(x.name)+'<br><small>'+fmt(x.date)+(x.date>t?' · Scheduled':'')+'</small></div>'+x.e+' Erda · '+x.f+' fragments '+(x.state?btn('Edit','12,'+x.n+','+x.i):btn('Edit','3,'+a.log.indexOf(x))+btn('Delete','13,'+a.log.indexOf(x)))+'</div>').join('')||'No income recorded yet.')+'</article>'
+if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('+ Add character',15,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line"><em>'+(x.job?'⚔':'✧')+'</em><div class="grow"><b>'+esc(x.name)+'</b><br><small>'+classes[x.job]+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start your roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
+if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Owner only · Uploading replaces the shared plan for every character of this class.</p>'+sel(classes,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
+if(p===3)html+='<article><h2>'+classes[a.job]+' · Suggested progression</h2><p>Milestones use your shared material balance in order.</p>'+(pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+(j+1)+'. '+skills[i]+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':fmt(plan.dates[j]))+'</div>').join('')||'Awaiting class priorities.')+'</article>'
+root.innerHTML=html+'<dialog></dialog>'
+window.leaf=async(k,i,j)=>{
+if(k===18&&admin){playerView=!!i;localStorage.leafView=i?'player':'owner';render();return}
+if(k===0)p=i
+if(k===1){c=i;p=0;w=week}
+if(k===17){editing=i;render();return}
+if(k===15||k===16)return modal(k===15?'Add character':'Rename character',field('Character name','nickname',roster[i]?.name||'','text')+(k===15?'<label>Class<select name="job" required><option value="">Choose a class</option>'+classes.map((x,n)=>'<option value="'+n+'">'+x+'</option>').join('')+'</select></label>':''),v=>{
+let name=v.nickname.trim()
+if(!name||name.length>32||roster.some((x,n)=>n!==i&&x.name.toLowerCase()===name.toLowerCase()))return alert('Choose a unique name up to 32 characters.')
+if(k===15){c=roster.push(fresh(name,+v.job))-1;p=0;w=week}else roster[i].name=name
+save()})
+if(k===2){
+await pending
+if(cloud){cloud=false;data=JSON.parse(localStorage.hexaleaf||'{}')}
+else{try{let v=await (await fetch('/save')).json();if(v===false){location.href='/signin-with-chatgpt?return_to=/';return}
+if(v)data=JSON.parse(v)
+cloud=true;save();return}catch{return alert('Unable to load account')}}}
+if(k===3||k===4||k===12){
+let x=k===12?events(i)[j]:a.log[i]||{name:k===4?'Balance adjustment':'Event',date:t,e:0,f:0}
+let adj=x.adjust||k===4
+return modal(k===4?'Current inventory':'Income entry',(k===4?'':(k===12?'':field('Source','name',x.name,'text'))+field('Date','date',iso(x.date),'date'))+field('Sol Erda','e',k===4?sum('e'):x.e)+field('Fragments','f',k===4?sum('f'):x.f),v=>{
+let y={...x,name:v.name||x.name,date:v.date?num(v.date):t,e:+v.e,f:+v.f}
+if(k===4){y.e-=sum('e');y.f-=sum('f');y.adjust=true}
+if(k===12){if(y.date<i||y.date>Math.min(i+6,t))return alert('Choose a past or current day within this week.');a.over[i+'_'+j]=y}
+else a.log[i??a.log.length]=y
+save()})}
+if(k===5)h=num(i)
+if(k===6)return modal(skills[i],field('Current level','l',a.l[i],'number',30)+field('Target level','g',a.g[i],'number',30),v=>{a.l[i]=+v.l;a.g[i]=+v.g;save()})
+if(k===7)a.q=!!i
+if(k===8){a.d=i;a.e=[0,1,1,2][i];a.f=[0,50,65,80][i]}
+if(k===9)return modal('Weekly dungeon rewards',field('Sol Erda','e',a.e)+field('Fragments','f',a.f),v=>{a.e=+v.e;a.f=+v.f;save()})
+if(k===10)w+=i
+if(k===11){let key=w+'_'+i;if(j)a.over[key]={...events(w)[i],date:Math.min(t,w+6),state:j===1?'Completed':'Skipped'};else delete a.over[key];a.start=Math.min(a.start,w)}
+if(k===13&&confirm('Remove this entry?'))a.log.splice(i,1)
+if(k===14&&i&&admin&&!playerView){let id=editing;
+let rows=(await i.text()).trim().split(/\r?\n/);if(rows[0].toLowerCase()==='skill,level')rows.shift()
+let path=rows.map(s=>{let [name,g]=s.split(',');return [skills.indexOf(name.trim()),Number(g)]})
+if(!path.length||path.some(([id,g])=>id<0||!Number.isInteger(g)||g<1||g>30))return alert('Use an accepted skill name and a level from 1 to 30 per row.')
+if(playerView||!confirm('Publish this plan for all '+classes[id]+' characters?'))return
+try{if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error();paths[id]=path;render();return}catch{return alert('Plan could not be saved.')}}
+if([0,1,2,5,10].includes(k))render();else save()
+}
+}
+render()
+fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin;paths=v.paths;if(!root.querySelector('dialog[open]'))render()}).catch(()=>{problem='<p>Shared plans unavailable. Refresh to retry.</p>';render()})
+})()
