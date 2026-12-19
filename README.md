@@ -22,7 +22,7 @@ Plan HEXA upgrades around bossing and weekly activities without assuming hours o
 
 6. Download a PNG of your character name, class and skill levels to share. The image excludes your account details and income history.
 
-The header shows time remaining to midnight UTC and the Thursday weekly boss reset. The activity planner uses separate calendar windows.
+The header shows time remaining to daily reset, Wednesday event reset and Thursday boss reset (all at 00:00 UTC). Individual event schedules may vary. The activity planner uses separate calendar windows.
 
 ## Reading the forecast
 

@@ -34,7 +34,7 @@ function tick(){
 const x=document.querySelector('#resets');if(!x)return
 let now=Date.now(),next=Math.floor(now/day)+1
 const left=end=>{let s=Math.ceil((end*day-now)/1000);return (s>=86400?Math.floor(s/86400)+'d ':'')+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
-x.textContent='Daily reset  '+left(next)+'     ·     Weekly bosses  '+left(next+(7-next%7)%7)
+x.innerHTML=[['Daily reset',next,'Every day'],['Event weekly',next+(13-next%7)%7,'Wed'],['Weekly bosses',next+(7-next%7)%7,'Thu']].map(([name,end,when])=>'<span><b>'+name+'</b> '+left(end)+'<small>'+when+' · 00:00 UTC</small></span>').join('')
 }
 setInterval(tick,1000)
 function card(a){
