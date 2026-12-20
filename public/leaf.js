@@ -124,13 +124,28 @@ try{if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'applicatio
 settings=next;render()}catch{alert('Settings could not be published. Check your entries and try again.')}}
 
 function fresh(name,job){return {name,job,l:skills.map((_,i)=>i?0:1),g:skills.map(()=>10),q:false,d:0,e:0,f:0,start:week,over:{},log:[]}}
+// GMS Kanna artwork differs from the first wiki image in several node groups.
+const kannaArt={"https://media.maplestorywiki.net/yetidb/Skill_Summon_Oni.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ2SURBVFhHvZcNkYQwDIWxcBbWAhbOwlrAwlrAAhawUAtYwAIWevNyeSFNu/zM3N6bydB2gfe1TcNd15XK/xRN5bxt7ViWnOe5GdswHEZ6PKpoQexGiHHMr677WESIyvyJsQ8qQuwA3jylvIxTnobhN7ouby7Q92Pst8YHjW99dxsgzjylt+aMVa9LMKWxBzsFiMtusw8vzsPDzCFccY/0kZQNUIIA4jIAZx/NEd4ckdQcVw8Z24C4BsDlD7MQo/QtIW2FYFuE46mg3lxgxlFuAcDW9w5gWQqA1vLTxCCkk3KephJCVyKaC8A2vAGY5yL735mL1rXsT5NCpX0MQj/kBHUMwP3nQ7qU3GeRzlLG1tWeq5RSZQ6dAsgWeICw77bM1DzbNviI5myfAsRt8BDMfMq3RSmV5tj3bT9N0C0AP6NobP2wNfIKB8FAwYKOAZA8ClAllsrDEKRaiW2oIHwdKADw2YynQMpmALDE03ExdYVJJMavKg9YrqFDACTgq+8FAOG3AEdOguaaE7sx7ns1l57fhFsAuDIRubcQ29HcEq3/suDSXwbA8sIYwePoa8HvFrgjSSCtfGLMUkwQ/e0yAALmCHuZqwVmrqWVUIV5eM4ATwEcBGJ9Pss8UOM4ZhBqFmvHPQAIJdaBmNTczNx2+C0qfsNKEar1OW4CtERzzqZVph2ImbMMvwNApwTw5z9ZObXZhT84OOYhCjVK8QkABIjdHLnAlzCjDcCtiJ+1yMHfBNA8CLlA8+qL6UAk6dQ4msOH/7CcA0CEiEm5rgLhV4Rg6Ps8aJlfB/gjRXMPUEB8Ko7MC4g7gWJyFPF+Rsuc4o+fDtMP7AGTyfA1cKAAAAAASUVORK5CYII=", "https://media.maplestorywiki.net/yetidb/Skill_Summon_Orochi.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHsSURBVFhHvZeBkYJADEVpwRZs4VqgBVqwBVugBVugBVvYFmzBFvYmK3/5GxIIznGZySgH7nvJBvS6ro38T2lGfuds5iM/3RzyuJndq1+nIVFAU04lb/LB8XpeKok1fLjkM0NLVAGG36exZn8f8s+tr9m9j+Vl+qSwXAEPboFlMfytLKyhaS0KCVcgAkcV5TgZYEtCICQRFvDgZsVeGhIhgSicu4VcSaBjswQErvm2CMj9DAEeOA8u10hiQBGmhGwVHkARgT04zkMCYATEdBewziEBC46WMpwFIKEF5DNhAVRfRd59Tq/UAFApgkX+RICrn9LUCHDIObwK+PlKi8B8q6KrIQFUX07Ok4495MoFJK8ChgSfr+uQgAiFBPQcsAAC7YYEBHgAWaC89wTK16YSqK8E1wMn7yGF82g/4JglHB8S4OoZJhVbcB5aq/1fC3B1svcYtD04ZonPhQTqvW+0H4MWhUvW9aICWkILMBx7HoF/JYAKv4U3AvSDxBWw2qnhXFEYrgSar+OmA2pothKQCtuBuwLlgDswX+yJaHAULuuFBFhCEu3XUA2GnAeXrdwVwNBZIl5Cpiy+Bx8uyz8snoCWQD6en2e+Fxq8CfcEzooVnAQaibNyC95KHEh5mGylvr6mAUc0+3di1vgF21Ce0hh4OQEAAAAASUVORK5CYII=", "https://media.maplestorywiki.net/yetidb/Skill_Summon_Tengu.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJWSURBVFhHvZdRccMwEERNIRRKoRRKwRRCQRRCwRRKIRRCIRREQZ2V/eL1RXbVD/dmdqLIkvfpTrKTYdhG+Sc1o5Rc2nqUUqYdjcd6Ds83tSBWo8XsNtxO0xQg3szHQfjnxedwK9fLCrFJM+bPx7PK43q9vuqodryec659+SOXnOa2B9/bAI2V/wZRzbImm3nKFYC5zAdM0QTwlcfwPrUdIMpXX/Vt/T0A0dD7XJRAmsb7CrCYk5ForjgE8IHcgLYbublCn9JjytVcn7W9lINPAKaxGMBjCwDEnlHsYyzXX+Zpvo/alE3xDhB2fwvCzVjtfdLRWc0Zd0+5SiHzdEl/A6gQy272Pl+9zBF9hENgLAipG8BBYgYYF0MwLXPuNX7NHocAcRIQAHjaWb0HADolSr9HF4AGAeFHjSzEutP2kvge8OgCcMO6+jwfKwAYE/eAB1nwDGjMPsAYToE9RPx7TD/fvQ9zmUkO0Q0gUQb2Q1w94RnwDeibEJA+gDSnys0jQMyAQwGhPn8AkZFuAImVtdJP+PF0COaycild1pfRLgDPbACiIW3qvUm/AXjtyUQ3QIRorRIARGAOgOZj3gWgEgDhpWCFMSNEzAjZc/Pv3d8D8RguABHCb+4ZACzKzdVm/huAfipvAJYjxAsECAeJ8mtqR3P0KwADMY+ZcGmct12Y1/2U1udKFwDmNRtWDhTNXLquWktsZsqh+BjGugF3Afy9reAGEYIfGQ7l17Vq5lF7N98FOCuiuQNUCP1d0qCzdGT+gvABPdJNjxTHo5Y5sdlQJ+oVP56y0YgrqsymAAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ0SURBVFhHvZXNShxREIV9EJ8gb+FGyDvkKeLPQoIblwniNm8QEOJCF1kkGAhINiEbcTEwgslKRHERRHDwhtPyTZ+uru7pSXAuFJfuunXOd6tvdy8tNUdZUKSjfPl5vpDIIKpEHJ//lLI3LmVle1TNup5neL1rvP3wtQERzB+r6Com3xfUUr9xeNvahEMYQFskF2ibZsaKk9FjUj8QYGdUA0ioDyJ2TOtzc60fABBFEWyLNdf9KpMZ5nMAZOIuSHieoBNt84EAiPdBIB4BYv6fAVwgA3ixOZ4axZzXtbswAABRHUQHwGD51WHZvZtUs+ccgPv/BYCA5q2DqwbA6o/bBoDnY/1cAE6//70WjwaYOwBrvHYuAMz1CkUIxOgQETumV5Aa6aBVQ/QAYK4DxXssMYn6IdPuCcx5C/heoINWDdEB4LuP7zQAmH68LNOWc8/Xe30GkQJ0mbvx+vubytwBFC/XvzVAeByDAbLduwC7FoCuz948lNdrv6sAgG5kG4gQLYAuc2+9ZgHIvNyXaj49KhVEBOB/ECE4QykACzlAHKYIIHMHwNwBODf+U7q4HgiAQARxiMnpE4BCAHo8ymOMKaE6AQAxEyCCAMA5ePj0BIC5A0RjN58J4Au1C83eVoeg9W7O43IdD7rZC4CxZjfXGgUQ/tzJOQSPgrNA9AJQpK9fNKetQBB+HSEAYOYT3QKIP6Bs9wB6NzDX/QjAJqjRdScAX0JfmAG8O66fo5vrfhcAnfO/YwrgXcg64BC0PJpnAK7ZCxAhVCyRCIHxUHPuo6HhAJ0QmHnrNGOMuWbPcwB1LS3Xy8ynEEosIjJzBsnnjun4C8XN2rZcZEawAAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Twilight_Bloom.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKYSURBVFhHvZdhkeswDIRD4WEphaPwKJRCKByFUiiFUCiFUAgF33w6r7tWnaR/rjujudSWpbUsyb5p6lE+JEOUx2P9iIxIxMSncLsvHYnmfDZZNlvB9FrKtrwn0hew5baBk+gITLcthO/7Usp6fRoCy2WLsZEw52AMG9kuGBJAAX+IlK8zWyrlPtmWtMO1lBWltGPpslbO47d97xIAl0fPGAr/p1/uHgEnwLgco8saOcceckrAF+RI3G6v59gIpPyRbt756RE4a5AjIXKx6bkXxqS/t3PGfw90h0CEsmbsKBJuKBxzHEgl4Dog7zwqq7raJUAZfc/PXYDsPDJ7unfi2T4ijM1WonsEUFAiZYOAv5evRzjMYIw515VzcgJgO0gcEVAt592A5XstWzU2AnPogBwBgO1TAiqvUVKxS/QF/xZCZ5C0UTHX2inPCCipJDrzuqBzOILnhCSS9l0CudOR6U7gjAS6qo7O1jsEOhwQyOJ4IWB4i0C7gESAIzkh4CSCQF0nAlstnLcIqO/LALvJeeBO9U0V6PxZo7C7zUMCUlYvEAElVNT5v/mFhEv0iZq4TqDZrL+HBEKxXr+qhtyQqPNRJBhjzms/SGCr9g6ioEgMCWBESsg8r51zQT3BRc0KOAlsdDZrFx0SiBfMtIb4ffDiXK+lehl5lAQngS3ZPT0Czs1vxF3n6To+I+E3IRgS4MgibAfOmyElWP2OZK0tfI9ErK/jQwIoqP+PnMdLhzLz92HNcIS5/BoCItHuhSMCTkLCWHefy7/9ZS4a0LV/T0jk/JBAGDEiLWzb862Ag9aorMYZUxKjm/8XkBw2IiYlnjDaNeNOQEeh8m2XjUepru9sJwKvlfDHyM4bCSY+ISPngib/Whp+AO2xxkxRXP74AAAAAElFTkSuQmCC"}
+function normalizeCatalog(db){
+ const k=db.Kanna
+ if(!k)return db
+ const icons=Object.keys(kannaArt)
+ for(const [index,name] of ['Oni','Orochi','Tengu'].entries()){
+  const entry=k.mastery.flat().find(s=>s.name==='HEXA Summon '+name)
+  if(entry)entry.icon=icons[index]
+ }
+ for(const [index,group] of [[3,k.common[1]],[4,k.common[2]]]){
+  if(group?.length&&!group.some(s=>s.icon===icons[index]))group.push({...group[0],icon:icons[index],alternate:true})
+ }
+ return db
+}
 let catalog={},browse='Hero',loadFailed=false
 function wikiIcon(item,fallback='✦'){
 return item?'<img width="32" height="32" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(item.icon)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(fallback)+'</span>':esc(fallback)}
 function library(){
 const keys=Object.keys(catalog),job=catalog[browse]
 if(!job)return '<article>'+(loadFailed?'Skill library unavailable. Reload to retry.':'Loading skills…')+'</article>'
-return '<section class="banner"><h1 class="grow">HEXA skill library</h1><label>Class · '+keys.length+' available'+sel(keys.map(esc),keys.indexOf(browse),'leaf(30,+this.value)')+'</label></section><p>Skills grouped in the same node level together. Wiki coverage includes other regions and may differ from GMS.</p>'+[['skill','Skill'],['mastery','Mastery'],['boost','Boost'],['common','Common']].map(([key,title])=>'<article><h2>'+title+' nodes</h2>'+job[key].map((group,index)=>'<div class="line"><small>'+(['Origin','Ascent','Skill 3'][index]&&key==='skill'?['Origin','Ascent','Skill 3'][index]:title+' '+(index+1))+'</small><div class="grow twins">'+(group.map(x=>'<div>'+wikiIcon(x)+esc(x.name)+'</div>').join('')||'TBA')+'</div></div>').join('')+'</article>').join('')+'<a target="_blank" rel="noopener" href="'+esc(job.source)+'">MapleStory Wiki · '+esc(browse)+' skills and icons</a>'
+return '<section class="banner"><h1 class="grow">HEXA skill library</h1><label>Class · '+keys.length+' available'+sel(keys.map(esc),keys.indexOf(browse),'leaf(30,+this.value)')+'</label></section><p>Skills grouped in the same node level together. Wiki coverage includes other regions and may differ from GMS.</p>'+[['skill','Skill'],['mastery','Mastery'],['boost','Boost'],['common','Common']].map(([key,title])=>'<article><h2>'+title+' nodes</h2>'+job[key].map((group,index)=>'<div class="line"><small>'+(['Origin','Ascent','Skill 3'][index]&&key==='skill'?['Origin','Ascent','Skill 3'][index]:title+' '+(index+1))+'</small><div class="grow twins">'+(group.filter(x=>!x.alternate).map(x=>'<div>'+wikiIcon(x)+esc(x.name)+'</div>').join('')||'TBA')+'</div></div>').join('')+'</article>').join('')+'<a target="_blank" rel="noopener" href="'+esc(job.source)+'">MapleStory Wiki · '+esc(browse)+' skills and icons</a>'
 }
 
 function summary(m){return m?esc(m.region)+' · '+esc(m.world)+' · Lv. '+esc(m.level):''}
@@ -230,6 +245,28 @@ function detectTiles({width:w,height:h,data:p}){
   if(!row||o.y-row[0].y>side*.42){row=[];rows.push(row)}
   row.push(o)
  }
+ // Background art can join adjacent tiles. Recover aligned cells only where
+ // a complete reference row exists and the interior contains strong edges.
+ const reference=rows.reduce((a,b)=>b.length>a.length?b:a,[]).sort((a,b)=>a.x-b.x)
+ const pitch=reference[1]?.x-reference[0]?.x
+ if(rows.length>=3&&reference.length>=4&&pitch>side&&reference.every((o,i)=>Math.abs(o.x-reference[0].x-i*pitch)<side*.18)){
+  const median=arr=>arr.sort((a,b)=>a-b)[Math.floor(arr.length/2)]
+  for(const row of rows){
+   if(row.length<2||row.some(o=>!reference.some(c=>Math.abs(o.x-c.x)<side*.25)))continue
+   const y=median(row.map(o=>o.y))
+   const recovered=[]
+   for(const {x} of reference){
+    let edges=0,total=0
+    for(let v=Math.round(y-side*.38);v<y+side*.38;v+=2)for(let u=Math.round(x-side*.38);u<x+side*.38;u+=2){
+     const i=4*(v*w+u)
+     if(contrast(i,i-8)||contrast(i,i-8*w))edges++
+     total++
+    }
+    if(edges>total*.19||row.some(o=>Math.abs(o.x-x)<side*.25))recovered.push({x,y})
+   }
+   row.splice(0,row.length,...recovered)
+  }
+ }
  return rows.flatMap(row=>row.sort((a,b)=>a.x-b.x).map(o=>[o.x-side/2,o.y-side/2,side,side]))
 }
 function fillLevels(tiles){
@@ -296,9 +333,10 @@ async function wikiSamples(groups){
  const samples=[]
  await Promise.allSettled(groups.flatMap((group,id)=>(group||[]).map(async item=>{
   let image
-  if(local[item.icon]){
+  const source=kannaArt[item.icon]||local[item.icon]
+  if(source){
    try{
-    const bytes=Uint8Array.from(atob(local[item.icon].split(',')[1]),c=>c.charCodeAt(0))
+    const bytes=Uint8Array.from(atob(source.split(',')[1]),c=>c.charCodeAt(0))
     image=await createImageBitmap(new Blob([bytes],{type:'image/png'}))
    }catch{}
   }
@@ -365,13 +403,13 @@ async function imageGuide(file,initial){
  picker.onchange=()=>{review.replaceChildren();draw();if(picker.value)read.onclick()}
  read.onclick=async()=>{
  if(!Object.keys(catalog).length){
-  try{catalog=await (await fetch('/hexa.json')).json()}catch{status.textContent='Could not load the class catalog. Try scanning again.';return}
+  try{catalog=normalizeCatalog(await (await fetch('/hexa.json')).json())}catch{status.textContent='Could not load the class catalog. Try scanning again.';return}
  }
  if(!picker.value){status.textContent='Select a class to confirm the guide destination.';picker.focus();return}
  const id=Number(picker.value),job=settings.jobs[id]
  const data=catalog[job.name.replace(/^BowMaster$/i,'Bow Master')]
  const groups=data?[...data.skill.slice(0,2),...data.mastery,...data.boost,...data.common.slice(0,2),data.skill[2],data.common[2]]:[]
- const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc(groups[i]?.map(g=>g.name).join(' / ')||s)+'</option>').join('')
+ const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc([...new Set(groups[i]?.map(g=>g.name))].join(' / ')||s)+'</option>').join('')
   draw()
   const positions=detectTiles(ctx.getImageData(0,0,preview.width,preview.height)),count=positions.length
   if(!count||count>360){status.textContent='Could not isolate a guide of up to 360 tiles. Try a tighter crop with visible gaps between icons.';return}
@@ -585,7 +623,7 @@ if(!editingLevels){
 if(!showVersion)html+='<p>'+(a.custom?'Your Custom Order':'Bossing Guide')+'</p>'
 }
 for(const [title,ids] of [['Skill',[0,1,12]],['Mastery',[2,3,4,5]],['Boost',[6,7,8,9]],['Common',[11,13]],['HEXA Stat',[14,15,16]]]){
-html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(1).map(x=>esc(x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
+html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(1).filter(x=>!x.alternate).map(x=>esc(x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
 }
 if(editingLevels)html+='<div class="actions"><button class="cta">Save Levels</button>'+(a.matrixReady?btn('Cancel',41):'')+'</div></form>'
 else html+='<details><summary>Customize Upgrade Order</summary><section>'+btn('Add Milestone',20)+btn('Restore Default',21)+'</section>'+pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+nodeName(i)+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':a.calculatorReady?fmt(plan.dates[j]):'')+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')+'</details>'
@@ -708,6 +746,6 @@ if([0,1,2,5,10].includes(k))render();else save()
 }
 }
 render()
-fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=v;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
+fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=normalizeCatalog(v);if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
 fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{problem='<p>Shared plans are unavailable. Refresh the page to try again.</p>';render()})
 })()
