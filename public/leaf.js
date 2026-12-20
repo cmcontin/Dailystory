@@ -261,11 +261,12 @@ function fillLevels(tiles){
   const key=t.skill.value||t.group
   t.level.disabled=key==='-1'
   if(t.level.disabled)continue
-  if(t.skill.value)t.level.max=cap(+key)
+  const ceiling=t.skill.value?cap(+key):30
+  t.level.max=ceiling
   const count=(seen.get(key)||0)+1
   seen.set(key,count)
-  if(!t.manual)t.level.value=t.badge==='MAX'?(t.skill.value?cap(+key):''):t.badge||count
-  t.note.textContent=t.manual?'Edited':t.badge==='MAX'?'MAX':t.badge?'Target level':'Estimated from repeats'
+  if(!t.manual)t.level.value=t.badge==='MAX'?ceiling:t.badge||count
+  t.note.textContent=t.manual?'Edited':t.badge==='MAX'?'MAX · Level '+ceiling:t.badge?'Target level':'Estimated from repeats'
  }
 }
 // Match the white digits on dark lower-left labels independently of the icon.
@@ -581,7 +582,7 @@ async function imageGuide(file,initial){
    for(let k=0;k<a.length;k++)diff+=Math.abs(a[k]-b[k])
    return diff/a.length
   }
-  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Use each dropdown to correct one tile. You can select the same skill more than once. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
+  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. MAX means level 30 for skills and level 20 for HEXA Stat. Use each dropdown to correct one tile. You can select the same skill more than once. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
   status.textContent=count+' tiles · '+job.name
   const readStats=manualStatPanel(review,count)
   const grid=document.createElement('div')
