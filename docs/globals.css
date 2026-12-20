@@ -43,3 +43,9 @@ main{max-width:1480px}article,.banner,dialog{background:#0b1223;border-color:#23
 .bossLine div{grid-column:1/-1;background:#263047;border-radius:8px;height:6px}.bossLine i{display:block;border-radius:8px;height:100%;background:var(--tone)}
 .bossLine.state1{--tone:#ffd176}.bossLine.state2{--tone:#ff97a7}
 @media(max-width:760px){.bossGrid{display:block}.bossLine span{font-size:12px}.bossLine{grid-template-columns:1fr 1fr}#bossResult h1{font-size:24px}}
+#statForm label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;font-size:14px}
+#statForm input[type=number],#statForm select{width:120px;min-width:0;padding:9px;background:#080f20;border:1px solid #344565;border-radius:8px;color:white}
+#statForm h3{margin:22px 0 4px;font-size:16px}#statForm button{width:100%;margin-top:12px}
+#statForm .statBonus{justify-content:flex-start;align-items:flex-start;gap:10px;color:#aabbd4}.statBonus input{flex:none;width:auto;margin:3px 0 0}.statBonus b,.statBonus small{display:block}.statBonus b{color:#e7edfa}.statBonus small{margin-top:3px}
+#statResult .bossLine span{grid-column:1/-1;text-align:left}
+#statForm .statLink{align-items:flex-start;color:#aabbd4}#statForm .statLink select{flex:none;width:96px}.statLink b{display:block;color:white}.statLink small{display:block;margin-top:2px}

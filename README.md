@@ -53,6 +53,7 @@ Publishing replaces the shared plan for that class. Player view hides management
 Use Node.js 22.13 or later. From the repository root run `npm ci`, then `npm run dev`. Run `npm run build` for a production build.
 
 - `public/leaf.js` contains the interface, cost tables and projection logic.
+- `docs/stat-values.js` contains the stat value calculator, its class bonus table and its link skill table. It is only in the GitHub Pages edition. Class bonuses come from MapleStory Wiki skill pages and need checking after balance patches.
 - `app/save` and `app/plans` handle account saves and shared plans.
 - `db` and `drizzle` contain the Cloudflare D1 schema and migrations.
 
