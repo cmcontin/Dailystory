@@ -19,6 +19,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -69,6 +77,10 @@
       [
         {
           "name": "HEXA Cleave",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Cleave.png"
+        },
+        {
+          "name": "HEXA Cleave – Enhanced Cleave",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Enhanced_Cleave.png"
         },
         {
@@ -170,6 +182,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -297,6 +317,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -319,6 +347,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Aran%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -339,6 +371,14 @@
       [
         {
           "name": "Maha Unleashed",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Maha_Unleashed.png"
+        },
+        {
+          "name": "Maha Unleashed – Beyond Blade Absolute",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Beyond_Blade_Absolute.png"
+        },
+        {
+          "name": "Maha Unleashed – Final Beyond Blade Absolute",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Final_Beyond_Blade_Absolute.png"
         }
       ]
@@ -347,6 +387,10 @@
       [
         {
           "name": "HEXA Beyond Blade",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beyond_Blade.png"
+        },
+        {
+          "name": "HEXA Beyond Blade – Maha",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beyond_Blade_%28Maha%29.png"
         }
       ],
@@ -369,6 +413,18 @@
         },
         {
           "name": "HEXA Adrenaline Overload",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Adrenaline_Overload.png"
+        },
+        {
+          "name": "HEXA Adrenaline Overload – Ice Explosion",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Adrenaline_Overload_%28Ice_Explosion%29.png"
+        },
+        {
+          "name": "HEXA Adrenaline Overload – Iceflow",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Adrenaline_Overload_%28Iceflow%29.png"
+        },
+        {
+          "name": "HEXA Adrenaline Overload – Golden Burst",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Adrenaline_Overload_%28Golden_Burst%29.png"
         },
         {
@@ -424,6 +480,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -474,6 +538,10 @@
       [
         {
           "name": "HEXA Flame Sweep",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Flame_Sweep.png"
+        },
+        {
+          "name": "HEXA Flame Sweep – Giant Flame",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Flame_Sweep_%28Giant_Flame%29.png"
         }
       ],
@@ -563,6 +631,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -694,6 +770,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -744,18 +828,34 @@
       [
         {
           "name": "HEXA Basic Charge Drive",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Basic_Charge_Drive.png"
+        },
+        {
+          "name": "HEXA Basic Charge Drive – Basic Buff",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Basic_Buff.png"
         },
         {
           "name": "HEXA Scarlet Charge Drive",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Scarlet_Charge_Drive.png"
+        },
+        {
+          "name": "HEXA Scarlet Charge Drive – Scarlet Buff",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Scarlet_Buff.png"
         },
         {
           "name": "HEXA Gust Charge Drive",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Gust_Charge_Drive.png"
+        },
+        {
+          "name": "HEXA Gust Charge Drive – Gust Buff",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Gust_Buff.png"
         },
         {
           "name": "HEXA Abyssal Charge Drive",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Abyssal_Charge_Drive.png"
+        },
+        {
+          "name": "HEXA Abyssal Charge Drive – Abyssal Buff",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Abyssal_Buff.png"
         },
         {
@@ -818,6 +918,10 @@
       [
         {
           "name": "Devious Nightmare/Devious Dream Boost",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Devious_Nightmare.png"
+        },
+        {
+          "name": "Devious Nightmare/Devious Dream Boost – Devious Dream",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Devious_Dream.png"
         }
       ],
@@ -849,6 +953,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -891,6 +1003,10 @@
       [
         {
           "name": "Mortis Edge",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Mortis_Edge.png"
+        },
+        {
+          "name": "Mortis Edge – Chaos Edge",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Mortis_Edge_%28Chaos_Edge%29.png"
         }
       ]
@@ -921,6 +1037,10 @@
       [
         {
           "name": "HEXA Dark Genesis",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Dark_Genesis.png"
+        },
+        {
+          "name": "HEXA Dark Genesis – Death Whip",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Dark_Genesis_Death_Whip.png"
         }
       ]
@@ -972,6 +1092,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1002,6 +1130,10 @@
       [
         {
           "name": "Holy Advent",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Holy_Advent.png"
+        },
+        {
+          "name": "Holy Advent – Archangel",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Holy_Advent_Archangel.png"
         }
       ],
@@ -1028,6 +1160,10 @@
       [
         {
           "name": "HEXA Big Bang",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Big_Bang.png"
+        },
+        {
+          "name": "HEXA Big Bang – Holy Explosion",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Big_Bang_%28Holy_Explosion%29.png"
         },
         {
@@ -1107,6 +1243,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1186,6 +1330,10 @@
         {
           "name": "HEXA Shotgun Punch",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Shotgun_Punch.png"
+        },
+        {
+          "name": "HEXA Hammer Smash Blast",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Hammer_Smash_Blast.png"
         }
       ],
       [
@@ -1246,6 +1394,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1296,6 +1452,10 @@
       [
         {
           "name": "HEXA Orbital Flame [Normal]",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Orbital_Flame.png"
+        },
+        {
+          "name": "HEXA Orbital Flame [Normal] – Giant Flame",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Orbital_Flame_%28Giant_Flame%29.png"
         },
         {
@@ -1304,7 +1464,7 @@
         },
         {
           "name": "HEXA Orbital Flame [Normal, Flame Fox]",
-          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Orbital_Flame_%28Giant_Flame%29.png"
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Orbital_Flame_%28Flame_Fox%29.png"
         },
         {
           "name": "HEXA Orbital Flame [Enhanced, Flame Fox]",
@@ -1328,14 +1488,6 @@
         },
         {
           "name": "HEXA Phoenix Drive",
-          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Phoenix_Drive.png"
-        },
-        {
-          "name": "HEXA Phoenix Drive [Blazing Lion]",
-          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Phoenix_Drive.png"
-        },
-        {
-          "name": "HEXA Phoenix Drive [Flame Fox]",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Phoenix_Drive.png"
         }
       ],
@@ -1397,6 +1549,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1447,12 +1607,20 @@
       [
         {
           "name": "HEXA Hurricane",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Hurricane.png"
+        },
+        {
+          "name": "HEXA Hurricane – Shootout Mode",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Hurricane_Shootout_Mode.png"
         }
       ],
       [
         {
           "name": "HEXA Arrow Stream",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Arrow_Stream.png"
+        },
+        {
+          "name": "HEXA Arrow Stream – Enhanced Arrow Stream",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Enhanced_Arrow_Stream.png"
         },
         {
@@ -1532,6 +1700,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1582,12 +1758,24 @@
       [
         {
           "name": "HEXA Octopunch",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Octopunch.png"
+        },
+        {
+          "name": "HEXA Octopunch – Super Octopunch",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Super_Octopunch.png"
         }
       ],
       [
         {
           "name": "HEXA Sea Serpent",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Sea_Serpent.png"
+        },
+        {
+          "name": "HEXA Sea Serpent – Burst",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Sea_Serpent_Burst.png"
+        },
+        {
+          "name": "HEXA Sea Serpent – HEXA Sea Serpent's Rage",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Sea_Serpent%27s_Rage.png"
         },
         {
@@ -1598,6 +1786,14 @@
       [
         {
           "name": "HEXA Serpent Scale",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Serpent_Scale.png"
+        },
+        {
+          "name": "HEXA Serpent Scale – HEXA Serpent Assault",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Serpent_Assault.png"
+        },
+        {
+          "name": "HEXA Serpent Scale – HEXA Raging Serpent Assault",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Raging_Serpent_Assault.png"
         }
       ],
@@ -1655,6 +1851,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1697,6 +1901,10 @@
       [
         {
           "name": "Chain Arts: Cyclone",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Chain_Arts_Cyclone.png"
+        },
+        {
+          "name": "Chain Arts: Cyclone – Form 2",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Chain_Arts_Cyclone_%282%29.png"
         }
       ]
@@ -1810,6 +2018,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -1884,6 +2100,10 @@
       [
         {
           "name": "HEXA Rolling Rainbow",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Rolling_Rainbow.png"
+        },
+        {
+          "name": "HEXA Rolling Rainbow – Max Rolling Rainbow",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Rolling_Rainbow_%28Max_Rolling_Rainbow%29.png"
         }
       ],
@@ -1945,6 +2165,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2015,6 +2243,10 @@
       [
         {
           "name": "HEXA Brain Scrambler",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Brain_Scrambler.png"
+        },
+        {
+          "name": "HEXA Brain Scrambler – Corsair",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Condemnation_%28Corsair%29.png"
         },
         {
@@ -2088,6 +2320,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2134,6 +2374,14 @@
       [
         {
           "name": "Darkness's Grace",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Darkness%27s_Grace.png"
+        },
+        {
+          "name": "Darkness's Grace – Evil Eye of Devastation",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Darkness%27s_Grace_Evil_Eye_of_Devastation.png"
+        },
+        {
+          "name": "Darkness's Grace – Evil Eye Shock",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Darkness%27s_Grace_Evil_Eye_Shock.png"
         }
       ]
@@ -2223,6 +2471,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2265,6 +2521,10 @@
       [
         {
           "name": "Celestial Cleave",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Celestial_Cleave.png"
+        },
+        {
+          "name": "Celestial Cleave – Form 2",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Celestial_Cleave_%282%29.png"
         }
       ]
@@ -2354,6 +2614,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2481,6 +2749,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2541,6 +2817,10 @@
       [
         {
           "name": "HEXA Demon Lash",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Demon_Lash.png"
+        },
+        {
+          "name": "HEXA Demon Lash – Demonic Spear",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Demonic_Spear.png"
         },
         {
@@ -2561,6 +2841,10 @@
       [
         {
           "name": "HEXA Cerberus Chomp",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Cerberus_Chomp.png"
+        },
+        {
+          "name": "HEXA Cerberus Chomp – Tartarian Cerberus",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Cerberus_Chomp_Tartarian_Cerberus.png"
         },
         {
@@ -2616,6 +2900,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2688,6 +2980,10 @@
       [
         {
           "name": "HEXA Blade Fury",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Blade_Fury.png"
+        },
+        {
+          "name": "HEXA Blade Fury – Fury Jet",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Blade_Fury_%28Fury_Jet%29.png"
         },
         {
@@ -2743,6 +3039,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2785,6 +3089,14 @@
       [
         {
           "name": "Geis of Lugh",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Geis_of_Lugh.png"
+        },
+        {
+          "name": "Geis of Lugh – Deireadh of Lugh",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Deireadh_of_Lugh.png"
+        },
+        {
+          "name": "Geis of Lugh – Blitz of Lugh",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Blitz_of_Lugh.png"
         }
       ]
@@ -2856,6 +3168,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -2878,6 +3198,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Evan%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -3027,6 +3351,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3097,12 +3429,20 @@
       [
         {
           "name": "HEXA [Battou] Dark Moon Cut",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_%28Battou%29_Dark_Moon_Cut.png"
+        },
+        {
+          "name": "HEXA [Battou] Dark Moon Cut – Shogetsu Form",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_%28Battou%29_Dark_Moon_Cut_%28Shogetsu_Form%29.png"
         }
       ],
       [
         {
           "name": "HEXA [Battou] Full Moon's Rage",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_%28Battou%29_Full_Moon%27s_Rage.png"
+        },
+        {
+          "name": "HEXA [Battou] Full Moon's Rage – Shogetsu Form",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_%28Battou%29_Full_Moon%27s_Rage_%28Shogetsu_Form%29.png"
         }
       ]
@@ -3129,6 +3469,10 @@
       [
         {
           "name": "[Battou] Wailing Heavens Boost",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_%28Battou%29_Wailing_Heavens.png"
+        },
+        {
+          "name": "[Battou] Wailing Heavens Boost – Shogetsu Form",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_%28Battou%29_Wailing_Heavens_%28Shogetsu_Form%29.png"
         }
       ]
@@ -3154,6 +3498,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3220,6 +3572,10 @@
       [
         {
           "name": "HEXA Beam Blade",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beam_Blade.png"
+        },
+        {
+          "name": "HEXA Beam Blade – Final Blade",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beam_Blade_%28Final_Blade%29.png"
         },
         {
@@ -3289,6 +3645,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3311,6 +3675,10 @@
       [
         {
           "name": "HEXA Lotus Flower",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower.png"
+        },
+        {
+          "name": "HEXA Lotus Flower – Red Lotus",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower_%28Red_Lotus%29.png"
         }
       ]
@@ -3472,6 +3840,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3502,6 +3878,14 @@
       [
         {
           "name": "Mytocrystal Expanse",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Mytocrystal_Expanse.png"
+        },
+        {
+          "name": "Mytocrystal Expanse – Reaction",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Mytocrystal_Expanse_%28Reaction%29.png"
+        },
+        {
+          "name": "Mytocrystal Expanse – Reaction 2",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Mytocrystal_Expanse_%28Reaction_2%29.png"
         }
       ],
@@ -3522,10 +3906,18 @@
       [
         {
           "name": "HEXA Radiant Javelin",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Radiant_Javelin.png"
+        },
+        {
+          "name": "HEXA Radiant Javelin – HEXA Radiant Enchanted Javelin",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Radiant_Enchanted_Javelin.png"
         },
         {
           "name": "HEXA Winged Javelin",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Winged_Javelin.png"
+        },
+        {
+          "name": "HEXA Winged Javelin – HEXA Winged Enchanted Javelin",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Winged_Enchanted_Javelin.png"
         }
       ],
@@ -3619,6 +4011,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3655,6 +4055,10 @@
       [
         {
           "name": "[Possess/Execute] Churning Malice",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_%28Possess%29_Churning_Malice.png"
+        },
+        {
+          "name": "[Possess/Execute] Churning Malice – (Execute) Churning Malice",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_%28Execute%29_Churning_Malice.png"
         }
       ],
@@ -3798,6 +4202,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3864,6 +4276,10 @@
       [
         {
           "name": "HEXA Inferno Breath",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Inferno_Breath.png"
+        },
+        {
+          "name": "HEXA Inferno Breath – Ultimate Inferno Breath",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Inferno_Breath_%28Ultimate_Inferno_Breath%29.png"
         }
       ],
@@ -3925,6 +4341,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -3985,6 +4409,18 @@
       [
         {
           "name": "HEXA Summon Oni",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Summon_Oni.png"
+        },
+        {
+          "name": "HEXA Summon Oni – HEXA Celestial Strike",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Celestial_Strike.png"
+        },
+        {
+          "name": "HEXA Summon Oni – HEXA Leaping Strike",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Leaping_Strike.png"
+        },
+        {
+          "name": "HEXA Summon Oni – HEXA Explosive Soul",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Explosive_Soul.png"
         },
         {
@@ -3999,6 +4435,10 @@
       [
         {
           "name": "HEXA Summon Tengu",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Summon_Tengu.png"
+        },
+        {
+          "name": "HEXA Summon Tengu – HEXA Piercing Shot",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Piercing_Shot.png"
         },
         {
@@ -4009,6 +4449,14 @@
       [
         {
           "name": "HEXA Summon Orochi",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Summon_Orochi.png"
+        },
+        {
+          "name": "HEXA Summon Orochi – HEXA Dance of Poison",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Dance_of_Poison.png"
+        },
+        {
+          "name": "HEXA Summon Orochi – HEXA Shadow Cleave",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Shadow_Cleave.png"
         },
         {
@@ -4064,6 +4512,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4207,6 +4663,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4334,6 +4798,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4356,6 +4828,10 @@
       [
         {
           "name": "HEXA Lotus Flower",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower.png"
+        },
+        {
+          "name": "HEXA Lotus Flower – Red Lotus",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower_%28Red_Lotus%29.png"
         }
       ]
@@ -4477,6 +4953,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4499,6 +4983,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Luminous%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -4553,6 +5041,14 @@
       [
         {
           "name": "HEXA Twilight Nova",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Twilight_Nova_%28Sunfire%29.png"
+        },
+        {
+          "name": "HEXA Twilight Nova – Eclipse",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Twilight_Nova_%28Eclipse%29.png"
+        },
+        {
+          "name": "HEXA Twilight Nova – Equilibrium",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Twilight_Nova_%28Equilibrium%29.png"
         }
       ]
@@ -4604,6 +5100,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4735,6 +5239,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4785,12 +5297,28 @@
       [
         {
           "name": "HEXA Snipe",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Snipe.png"
+        },
+        {
+          "name": "HEXA Snipe – HEXA Empowered Snipe",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Empowered_Snipe.png"
+        },
+        {
+          "name": "HEXA Snipe – Ultimate Snipe",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Ultimate_Snipe.png"
         }
       ],
       [
         {
           "name": "HEXA Piercing Arrow",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Piercing_Arrow.png"
+        },
+        {
+          "name": "HEXA Piercing Arrow – HEXA Empowered Piercing Arrow",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Empowered_Piercing_Arrow.png"
+        },
+        {
+          "name": "HEXA Piercing Arrow – HEXA Ultimate Piercing Arrow",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Ultimate_Piercing_Arrow.png"
         }
       ],
@@ -4862,6 +5390,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -4928,6 +5464,10 @@
       [
         {
           "name": "HEXA Distortion Bomb",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Distortion_Bomb.png"
+        },
+        {
+          "name": "HEXA Distortion Bomb – Intense Distortion Bomb",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Intense_Distortion_Bomb.png"
         }
       ],
@@ -4997,6 +5537,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5019,6 +5567,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Mercedes%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -5043,6 +5595,14 @@
         },
         {
           "name": "Glory of Belit",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Glory_of_Belit.png"
+        },
+        {
+          "name": "Glory of Belit – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Glory_of_Belit_%282%29.png"
+        },
+        {
+          "name": "Glory of Belit – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Glory_of_Belit_%283%29.png"
         }
       ]
@@ -5051,6 +5611,10 @@
       [
         {
           "name": "HEXA Ishtar's Ring",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Ishtar%27s_Ring.png"
+        },
+        {
+          "name": "HEXA Ishtar's Ring – Ishtar's Mark",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Ishtar%27s_Ring_Ishtar%27s_Mark.png"
         }
       ],
@@ -5097,6 +5661,18 @@
       [
         {
           "name": "HEXA Elemental Knights",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Elemental_Knights.png"
+        },
+        {
+          "name": "HEXA Elemental Knights – Ice Spirit",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Elemental_Knights_%28Ice_Spirit%29.png"
+        },
+        {
+          "name": "HEXA Elemental Knights – Fire Spirit",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Elemental_Knights_%28Fire_Spirit%29.png"
+        },
+        {
+          "name": "HEXA Elemental Knights – Shadow Spirit",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Elemental_Knights_%28Shadow_Spirit%29.png"
         },
         {
@@ -5152,6 +5728,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5222,6 +5806,10 @@
         },
         {
           "name": "HEXA Charging Light",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Charging_Light.png"
+        },
+        {
+          "name": "HEXA Charging Light – Blade",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Charging_Light_%28Blade%29.png"
         }
       ],
@@ -5287,6 +5875,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5430,6 +6026,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5480,6 +6084,10 @@
       [
         {
           "name": "HEXA Quad Star",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Quad_Star.png"
+        },
+        {
+          "name": "HEXA Quad Star – Enhanced HEXA Quad Star",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Enhanced_HEXA_Quad_Star.png"
         }
       ],
@@ -5510,6 +6118,10 @@
         },
         {
           "name": "HEXA Death Star",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Death_Star.png"
+        },
+        {
+          "name": "HEXA Death Star – Rampant",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Death_Star_Rampant.png"
         }
       ]
@@ -5561,6 +6173,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5631,6 +6251,10 @@
       [
         {
           "name": "HEXA Dark Omen",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Dark_Omen_%28Ravenous_Bat%29.png"
+        },
+        {
+          "name": "HEXA Dark Omen – Shadow Bat",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Dark_Omen_%28Shadow_Bat%29.png"
         }
       ],
@@ -5692,6 +6316,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5831,6 +6463,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -5873,6 +6513,10 @@
       [
         {
           "name": "Quintessence Burst",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Quintessence_Burst.png"
+        },
+        {
+          "name": "Quintessence Burst – Ancient Burst",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Ancient_Burst.png"
         }
       ]
@@ -6002,6 +6646,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6024,6 +6676,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Phantom%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -6072,6 +6728,10 @@
       [
         {
           "name": "HEXA Carte Noir",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Carte_Noir.png"
+        },
+        {
+          "name": "HEXA Carte Noir – - Swerve Card",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Carte_Noir_-_Swerve_Card.png"
         }
       ],
@@ -6133,6 +6793,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6155,6 +6823,10 @@
       [
         {
           "name": "HEXA Lotus Flower",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower.png"
+        },
+        {
+          "name": "HEXA Lotus Flower – Red Lotus",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Lotus_Flower_%28Red_Lotus%29.png"
         }
       ]
@@ -6169,6 +6841,18 @@
       [
         {
           "name": "Rising Azure Dragon: Heartbound Verse",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse.png"
+        },
+        {
+          "name": "Rising Azure Dragon: Heartbound Verse – Falling Flower",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Falling_Flower.png"
+        },
+        {
+          "name": "Rising Azure Dragon: Heartbound Verse – Climbing Serpent",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Climbing_Serpent.png"
+        },
+        {
+          "name": "Rising Azure Dragon: Heartbound Verse – Soaring Dragon",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Soaring_Dragon.png"
         }
       ],
@@ -6215,6 +6899,14 @@
         }
       ],
       [
+        {
+          "name": "HEXA Second Plum Blossom Sword: Raining Blossoms",
+          "icon": "https://media.maplestorywiki.net/yetidb/HEXA_Second_Plum_Blossom_Sword_Raining_Blossoms.png"
+        },
+        {
+          "name": "HEXA Third Plum Blossom Sword: Riotous Heart",
+          "icon": "https://media.maplestorywiki.net/yetidb/HEXA_Third_Plum_Blossom_Sword_Riotous_Heart.png"
+        },
         {
           "name": "HEXA Third Plum Blossom Sword: Hearts United",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Third_Plum_Blossom_Sword_Hearts_United.png"
@@ -6268,6 +6960,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6290,6 +6990,10 @@
       [
         {
           "name": "HEXA Freud's Wisdom",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Shade%29.png"
+        },
+        {
+          "name": "HEXA Freud's Wisdom – Invincibility",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Freud%27s_Wisdom_%28Invincibility%29.png"
         }
       ]
@@ -6395,6 +7099,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6437,6 +7149,14 @@
       [
         {
           "name": "Silent Void",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Silent_Void.png"
+        },
+        {
+          "name": "Silent Void – Assassinate Annihilation",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Assassinate_Annihilation.png"
+        },
+        {
+          "name": "Silent Void – Pulverize Annihilation",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Pulverize_Annihilation.png"
         }
       ]
@@ -6456,6 +7176,10 @@
         {
           "name": "HEXA Meso Explosion",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Meso_Explosion_%28Pick_Pocket%29.png"
+        },
+        {
+          "name": "HEXA Meso Explosion – Blood Money",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Meso_Explosion_%28Blood_Money%29.png"
         }
       ],
       [
@@ -6530,6 +7254,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6651,6 +7383,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6711,6 +7451,10 @@
       [
         {
           "name": "HEXA Thunderbolt",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Thunderbolt.png"
+        },
+        {
+          "name": "HEXA Thunderbolt – Thunder Slash",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Thunderbolt_%28Thunder_Slash%29.png"
         }
       ],
@@ -6782,6 +7526,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -6921,6 +7673,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -7052,6 +7812,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -7134,6 +7902,10 @@
       [
         {
           "name": "HEXA Salvo System",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Salvo_System.png"
+        },
+        {
+          "name": "HEXA Salvo System – Aegis System",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Salvo_System_%28Aegis_System%29.png"
         },
         {
@@ -7144,6 +7916,10 @@
       [
         {
           "name": "HEXA Beam Dance",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beam_Dance.png"
+        },
+        {
+          "name": "HEXA Beam Dance – Memory Dance",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Beam_Dance_%28Memory_Dance%29.png"
         }
       ]
@@ -7195,6 +7971,14 @@
       [
         {
           "name": "Sol Hecate",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png"
+        },
+        {
+          "name": "Sol Hecate – Form 2",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%282%29.png"
+        },
+        {
+          "name": "Sol Hecate – Form 3",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_%283%29.png"
         },
         {
@@ -7217,6 +8001,18 @@
       [
         {
           "name": "HEXA Transcendent",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Transcendent.png"
+        },
+        {
+          "name": "HEXA Transcendent – Light",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Transcendent_Light.png"
+        },
+        {
+          "name": "HEXA Transcendent – Life",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Transcendent_Life.png"
+        },
+        {
+          "name": "HEXA Transcendent – Time",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Transcendent_Time.png"
         }
       ]
@@ -7237,6 +8033,10 @@
       [
         {
           "name": "Time's Dominion",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Time%27s_Dominion.png"
+        },
+        {
+          "name": "Time's Dominion – Form 2",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Time%27s_Dominion_%282%29.png"
         }
       ]
@@ -7356,12 +8156,20 @@
         {
           "name": "Shadow Flash Boost",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Shadow_Flash_%28Alpha%29.png"
+        },
+        {
+          "name": "Shadow Flash Boost – Beta",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Shadow_Flash_%28Beta%29.png"
         }
       ],
       [
         {
           "name": "Ego Weapon Boost",
           "icon": "https://media.maplestorywiki.net/yetidb/Skill_Ego_Weapon_%28Alpha%29.png"
+        },
+        {
+          "name": "Ego Weapon Boost – Beta",
+          "icon": "https://media.maplestorywiki.net/yetidb/Skill_Ego_Weapon_%28Beta%29.png"
         }
       ]
     ]

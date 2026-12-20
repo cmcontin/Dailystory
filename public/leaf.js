@@ -124,38 +124,10 @@ try{if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'applicatio
 settings=next;render()}catch{alert('Settings could not be published. Check your entries and try again.')}}
 
 function fresh(name,job){return {name,job,l:skills.map((_,i)=>i?0:1),g:skills.map(()=>10),q:false,d:0,e:0,f:0,start:week,over:{},log:[]}}
-// GMS Kanna artwork differs from the first wiki image in several node groups.
-const kannaArt={"https://media.maplestorywiki.net/yetidb/Skill_Summon_Oni.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ2SURBVFhHvZcNkYQwDIWxcBbWAhbOwlrAwlrAAhawUAtYwAIWevNyeSFNu/zM3N6bydB2gfe1TcNd15XK/xRN5bxt7ViWnOe5GdswHEZ6PKpoQexGiHHMr677WESIyvyJsQ8qQuwA3jylvIxTnobhN7ouby7Q92Pst8YHjW99dxsgzjylt+aMVa9LMKWxBzsFiMtusw8vzsPDzCFccY/0kZQNUIIA4jIAZx/NEd4ckdQcVw8Z24C4BsDlD7MQo/QtIW2FYFuE46mg3lxgxlFuAcDW9w5gWQqA1vLTxCCkk3KephJCVyKaC8A2vAGY5yL735mL1rXsT5NCpX0MQj/kBHUMwP3nQ7qU3GeRzlLG1tWeq5RSZQ6dAsgWeICw77bM1DzbNviI5myfAsRt8BDMfMq3RSmV5tj3bT9N0C0AP6NobP2wNfIKB8FAwYKOAZA8ClAllsrDEKRaiW2oIHwdKADw2YynQMpmALDE03ExdYVJJMavKg9YrqFDACTgq+8FAOG3AEdOguaaE7sx7ns1l57fhFsAuDIRubcQ29HcEq3/suDSXwbA8sIYwePoa8HvFrgjSSCtfGLMUkwQ/e0yAALmCHuZqwVmrqWVUIV5eM4ATwEcBGJ9Pss8UOM4ZhBqFmvHPQAIJdaBmNTczNx2+C0qfsNKEar1OW4CtERzzqZVph2ImbMMvwNApwTw5z9ZObXZhT84OOYhCjVK8QkABIjdHLnAlzCjDcCtiJ+1yMHfBNA8CLlA8+qL6UAk6dQ4msOH/7CcA0CEiEm5rgLhV4Rg6Ps8aJlfB/gjRXMPUEB8Ko7MC4g7gWJyFPF+Rsuc4o+fDtMP7AGTyfA1cKAAAAAASUVORK5CYII=", "https://media.maplestorywiki.net/yetidb/Skill_Summon_Orochi.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHsSURBVFhHvZeBkYJADEVpwRZs4VqgBVqwBVugBVugBVvYFmzBFvYmK3/5GxIIznGZySgH7nvJBvS6ro38T2lGfuds5iM/3RzyuJndq1+nIVFAU04lb/LB8XpeKok1fLjkM0NLVAGG36exZn8f8s+tr9m9j+Vl+qSwXAEPboFlMfytLKyhaS0KCVcgAkcV5TgZYEtCICQRFvDgZsVeGhIhgSicu4VcSaBjswQErvm2CMj9DAEeOA8u10hiQBGmhGwVHkARgT04zkMCYATEdBewziEBC46WMpwFIKEF5DNhAVRfRd59Tq/UAFApgkX+RICrn9LUCHDIObwK+PlKi8B8q6KrIQFUX07Ok4495MoFJK8ChgSfr+uQgAiFBPQcsAAC7YYEBHgAWaC89wTK16YSqK8E1wMn7yGF82g/4JglHB8S4OoZJhVbcB5aq/1fC3B1svcYtD04ZonPhQTqvW+0H4MWhUvW9aICWkILMBx7HoF/JYAKv4U3AvSDxBWw2qnhXFEYrgSar+OmA2pothKQCtuBuwLlgDswX+yJaHAULuuFBFhCEu3XUA2GnAeXrdwVwNBZIl5Cpiy+Bx8uyz8snoCWQD6en2e+Fxq8CfcEzooVnAQaibNyC95KHEh5mGylvr6mAUc0+3di1vgF21Ce0hh4OQEAAAAASUVORK5CYII=", "https://media.maplestorywiki.net/yetidb/Skill_Summon_Tengu.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJWSURBVFhHvZdRccMwEERNIRRKoRRKwRRCQRRCwRRKIRRCIRREQZ2V/eL1RXbVD/dmdqLIkvfpTrKTYdhG+Sc1o5Rc2nqUUqYdjcd6Ds83tSBWo8XsNtxO0xQg3szHQfjnxedwK9fLCrFJM+bPx7PK43q9vuqodryec659+SOXnOa2B9/bAI2V/wZRzbImm3nKFYC5zAdM0QTwlcfwPrUdIMpXX/Vt/T0A0dD7XJRAmsb7CrCYk5ForjgE8IHcgLYbublCn9JjytVcn7W9lINPAKaxGMBjCwDEnlHsYyzXX+Zpvo/alE3xDhB2fwvCzVjtfdLRWc0Zd0+5SiHzdEl/A6gQy272Pl+9zBF9hENgLAipG8BBYgYYF0MwLXPuNX7NHocAcRIQAHjaWb0HADolSr9HF4AGAeFHjSzEutP2kvge8OgCcMO6+jwfKwAYE/eAB1nwDGjMPsAYToE9RPx7TD/fvQ9zmUkO0Q0gUQb2Q1w94RnwDeibEJA+gDSnys0jQMyAQwGhPn8AkZFuAImVtdJP+PF0COaycild1pfRLgDPbACiIW3qvUm/AXjtyUQ3QIRorRIARGAOgOZj3gWgEgDhpWCFMSNEzAjZc/Pv3d8D8RguABHCb+4ZACzKzdVm/huAfipvAJYjxAsECAeJ8mtqR3P0KwADMY+ZcGmct12Y1/2U1udKFwDmNRtWDhTNXLquWktsZsqh+BjGugF3Afy9reAGEYIfGQ7l17Vq5lF7N98FOCuiuQNUCP1d0qCzdGT+gvABPdJNjxTHo5Y5sdlQJ+oVP56y0YgrqsymAAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ0SURBVFhHvZXNShxREIV9EJ8gb+FGyDvkKeLPQoIblwniNm8QEOJCF1kkGAhINiEbcTEwgslKRHERRHDwhtPyTZ+uru7pSXAuFJfuunXOd6tvdy8tNUdZUKSjfPl5vpDIIKpEHJ//lLI3LmVle1TNup5neL1rvP3wtQERzB+r6Com3xfUUr9xeNvahEMYQFskF2ibZsaKk9FjUj8QYGdUA0ioDyJ2TOtzc60fABBFEWyLNdf9KpMZ5nMAZOIuSHieoBNt84EAiPdBIB4BYv6fAVwgA3ixOZ4axZzXtbswAABRHUQHwGD51WHZvZtUs+ccgPv/BYCA5q2DqwbA6o/bBoDnY/1cAE6//70WjwaYOwBrvHYuAMz1CkUIxOgQETumV5Aa6aBVQ/QAYK4DxXssMYn6IdPuCcx5C/heoINWDdEB4LuP7zQAmH68LNOWc8/Xe30GkQJ0mbvx+vubytwBFC/XvzVAeByDAbLduwC7FoCuz948lNdrv6sAgG5kG4gQLYAuc2+9ZgHIvNyXaj49KhVEBOB/ECE4QykACzlAHKYIIHMHwNwBODf+U7q4HgiAQARxiMnpE4BCAHo8ymOMKaE6AQAxEyCCAMA5ePj0BIC5A0RjN58J4Au1C83eVoeg9W7O43IdD7rZC4CxZjfXGgUQ/tzJOQSPgrNA9AJQpK9fNKetQBB+HSEAYOYT3QKIP6Bs9wB6NzDX/QjAJqjRdScAX0JfmAG8O66fo5vrfhcAnfO/YwrgXcg64BC0PJpnAK7ZCxAhVCyRCIHxUHPuo6HhAJ0QmHnrNGOMuWbPcwB1LS3Xy8ynEEosIjJzBsnnjun4C8XN2rZcZEawAAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Twilight_Bloom.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKYSURBVFhHvZdhkeswDIRD4WEphaPwKJRCKByFUiiFUCiFUAgF33w6r7tWnaR/rjujudSWpbUsyb5p6lE+JEOUx2P9iIxIxMSncLsvHYnmfDZZNlvB9FrKtrwn0hew5baBk+gITLcthO/7Usp6fRoCy2WLsZEw52AMG9kuGBJAAX+IlK8zWyrlPtmWtMO1lBWltGPpslbO47d97xIAl0fPGAr/p1/uHgEnwLgco8saOcceckrAF+RI3G6v59gIpPyRbt756RE4a5AjIXKx6bkXxqS/t3PGfw90h0CEsmbsKBJuKBxzHEgl4Dog7zwqq7raJUAZfc/PXYDsPDJ7unfi2T4ijM1WonsEUFAiZYOAv5evRzjMYIw515VzcgJgO0gcEVAt592A5XstWzU2AnPogBwBgO1TAiqvUVKxS/QF/xZCZ5C0UTHX2inPCCipJDrzuqBzOILnhCSS9l0CudOR6U7gjAS6qo7O1jsEOhwQyOJ4IWB4i0C7gESAIzkh4CSCQF0nAlstnLcIqO/LALvJeeBO9U0V6PxZo7C7zUMCUlYvEAElVNT5v/mFhEv0iZq4TqDZrL+HBEKxXr+qhtyQqPNRJBhjzms/SGCr9g6ioEgMCWBESsg8r51zQT3BRc0KOAlsdDZrFx0SiBfMtIb4ffDiXK+lehl5lAQngS3ZPT0Czs1vxF3n6To+I+E3IRgS4MgibAfOmyElWP2OZK0tfI9ErK/jQwIoqP+PnMdLhzLz92HNcIS5/BoCItHuhSMCTkLCWHefy7/9ZS4a0LV/T0jk/JBAGDEiLWzb862Ag9aorMYZUxKjm/8XkBw2IiYlnjDaNeNOQEeh8m2XjUepru9sJwKvlfDHyM4bCSY+ISPngib/Whp+AO2xxkxRXP74AAAAAElFTkSuQmCC"}
-const renArt={"https://media.maplestorywiki.net/yetidb/Skill_HEXA_Second_Plum_Blossom_Sword_Raining_Blossoms.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPNSURBVFhHvZcNkeQgEIVj4SyMhVjAAhawgAUsYCEWsBALsYCFvnqvuwmTZPb2ruqWqq7MBsL7+o9kl+V9yA/Z45B9P37EniA4EVMZlmKWHLMUszqsvNnxWqTwt67DMzVlaWm+VyRNe9etvUHcxVMmAB7eU5Et5IvhnorLHqX9WqTZHET3lEVKkcOeBSggZo0Z4g5gnkBcN8rSQqKIlMqri0uvIts7BAzie8BzWbZ/BajcyMUTxfeQuDGMECbOuVXv01adb0FTlf4OoGjezQOICgpoTbSeihxrkmPNFMdVtsbrEbL0VEeEvEb+CgDhQi7VA3ijACpqkViTNJhFxoG6eX5Nz7cB1PuzwHAlgIgca5R9jfQWVzf8DRisA0gHGNJi4t8uQrQKFj55AHEMCB5rEGm73rvAMEUo1v0Y6UEdMA1fA5ythyqePdD8m7c+CuCaHK9AII/OYfWCKKhpUaJt5yjcAEbrlc3ybhBz6JHrVxCp2wmCsW1c09H/WB+QikgAtjGjoM55LXwEYOi4gRWcATDsKMRXkP5ah0mt7zD7oRHIdUThHSA/A0DcAbpVdbeQYzMVVog3ABuoG08Ho+Ug5ggPKNSYpfoGgFCViIXeclH6K57hzuUUbfsQxvzcMZ4uQoy9rF33Q8onAH3xKID3PQHgtY88hZse7o8do51iDhgAoorf0HkE8A5AJNhK3CCIwGOI+UDOEY2Y2AUYc8cgXQBg+lAHLy3GXhudg5M85j8BMAUF4TYAF4dwtSMWY2uaEnj7CudZ0TuN68pmAIiIRhcA2P9LgB7zCN8Qt6PZcz0PrB/nAIHO17QXI+4zvcledF8B+KnHgSJEdX/I9dvhZN1wXcfasfau4Q8pwKLulV8RQm8922wczVqso+Dmqp9e054C1AZSoml4ACCVAWAQAr8BUDYWHnJHCFQ00oJr0fucn2yEfw0KwJMUpyyi8AEAh8Xoe1xzNuFN6rLQymR+j4Dwbvk11g4wnBkGjzkc0/xMuwJIa6xsbIzR1iANG+IIhkHEf8MYARV+XhN5nQG1hascId4BtmUZ1kNkCnB4MHStqs2iFFORcR9XW+utx4I2sLYs6lRrnwEkBOYJYeKnGB4O4W47KtvsOufzBjo+67A3NNp+B8CxCsMCREA/PhPDJcdmVs0uUOO+zR2aazji+2BPprmpxg1gj0npDITF44aHr9a3065zFMOzEDxNU7BQ6waAzyV+iMY4FrqxneyI/WiA9qtF8mrYGxr4x2cGGBD+XYhFW0yPMP9is/D1Y2QenPgJexL34ZP/28b4Ddgm40bBGPWSAAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_HEXA_Third_Plum_Blossom_Sword_Riotous_Heart.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAM1SURBVFhHvVcLse0gDKyFY+FYqIVaqIVaqIVawEItYAELWMBC3mw+NFB67tyZd09mMv0A3c0SIJ2m1uhLPjRKKX/FRyS4gWJp/cnQdhaikCm9Vr7ys1kpRBmexUMSPwUjnLEhcYHDZnzwvIC8oc3e5SLg6yZXAAIA4PshfZ3n6U1l26W9I9ES2EML5EnY/amRr1v1SmJT8BiJjlOu+8kOEnndefwzgQ4wTlM7JZDaRd8QOJJIDmAAdSqARJxevyDQP+Me+O+VaAsMzPcgsQV9f5e/8SS5cCfgwTyozStfZe4ZKES5pnx7ZiViorIdVA51KAJwkMgjAmjoSZzycXOOdADYP5sydRxWCYIIkcHT+z0g4M1IFI3W5hrZbbKfSeTGWFzPdPXVfrWvZr59M83zM4F8HJJ4MFXAR4SPfySg7X5cTyAvyzMBgIOEJZxFZPLWj4OAkdD72mbTYkogfzQgTMEzAb/UNOFsTnsSTfR6HYKjDd9BHsQky3CYhBUc923y9V5BME69PiuRuy8CjpVwxAEBt8HwpoJ1jqyFm9wqeSXSRc/vfF84nwOR+9Rvh5ECdrC43a0Bsrm2qHvJjQwHo7nhiXW75o3ACNxLbKANEBwZ/tQnyrzD82smWi6MG4E/UWDdqbwXAf9Jgf+WA0xUT8J5pQJQDiD8kAN++YVrTY+8Ru2k9++R8QBPOH6hgI2zmgEQQwIwvxx/vQ8sohgKkHkhWjbJA6wEB47N7plAT2IAzvc8JbK8uIJSye3cZzK2GeEExWmIhFW7E8AWiQGegDuMKrCRQaTrThkACsyg3dK7pL+O4iEB2yJHx3HNYES74KMLFSwpixjRBUT9cBraWYCpeKoHUK9hi6xVLK4sOZJIl1JX3XDEdgp+qgcQEx9uhWiViulGAMUoF43qPVgD/Fp4zg2wIWAJV6tkCZ4Nz1oV3QmgEfP7BM4llagjUu+XxCz3fs03+t/UdDmwHQMCJpH9RNhAi8gXFSHddk1+tqgxrg+AgzhqfTkmYIbOMP/OTAuVIQFLNhhI+B8U3Nsy/Ph35N1ZLdNg/rfMwFFw9Ga/aO63bAReSaDhGz4CN7PGv/Zq/wANs0RGARQspQAAAABJRU5ErkJggg=="}
-const renAscentArt={"https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Falling_Flower.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAK8SURBVFhHvZdrseswDIRL4VAohVAohVIIhVIIBVMwhVAwhVAwBd9ZxavKsnIeP249s5PWabSfZDlJb7dxtA8pHK2U4yOKIOTEcXuIwlHqqYsh161Jrz+Sk4md8j5AqDkCMEjZ26CaDpU/R4P2ter1+V5VMt8VQYzZ9wBpraKW0q+lEDDqmcv3lAcAzE8AZW3tcX++QXpQgvxFA1ivKs1ZlQkA5oCwOlDeQK0WORZ4BAAeBhkPcaMKKABKF5j+VhaKy4C42yOr8D0EUIjXLuJySFP2OSufLcwrGtbIVxUegJgAeNIuhd8Zuq57FnkgC7Vv9cy0g9k48JgA9mUZKKnvqkAQUYerW27H9oaTPuhNyEa8BugX2JL5tRPlrqACbdsG4fd2F7DCM8BWBYKkuq5uDQcRxAogbs21gn0OXhNAPc4T9q7l1/VKHiysWjeGjnJRAUAQRNWXZlIPeiy5lWX70ZTG0PrcZwB2rgWZYJy0sZ55OudNaQwhqQkAR/wIRxvAwkRicPs5MqWxNrsHeK2FEy1tJwgC+Iz+qmFH2J6KAAgBAEJAFs5nOPUGtqJpYIi7YGheD3C/P9qyvMTs+UgKYaHw7CeIB/I7g5I7aL8H6Fz0MGJAgBCGIBbKvoj4yrQViz6K2ctn3JJLie+ENMcR5lYwj0QIgtilaen9NKTwHiA3pqsKMHPKZ2srQAhWyFaDMHz5GJ4tfFx7AGZPEJhwOXy5seUiCPs7ANAUEKzCj01IMVvO2+BsRgthRQBbft+cE4DN3veAXRKWm43pZc0nU+yAZxZNACw3hXkaWyi7VFfy25J9A2O8L0AhwHq7q3wlPJjP3GZvmxeyT9hLALl4za2+dhEgMOdBIJ+xzXwaMC6gKufnPiyAQmCArm27wCCgN6FRpGn0f0r6StaHN1cInPiEInOOKdv/JB3/AOIdOjFj5Bw/AAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Climbing_Serpent.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALdSURBVFhHvZZtkbQwEISxgIW1gAUsnAUsrAUsYGEtYCEWYuEs5K0eprOdMKm7+/FuV03B5qufmQTYaWpVPhShSkr5IxFBWEfZ97LmUpZSylFK+fIrfqMP8ci5zOdpV42yrNeYZbXxnKtrYO31LOV4nQ3EZY4FPDAIgcmEQRAC90MAh+BcXGnMeOUW4g1wHlcAIseT2dYDoE+TsHE+nm0wRuTvAAAdugB+3wC87bFdWzFtWwNQx3MuoFARJOWVgeIKeAcFSixCagN67tY2z/N1FvyKIHAdyy1jVR2AHiEAjRGQLeJtz303QwIoCKuBNs6vAMxczKEhAGUQcrBgRuM1pQpAiGm99p0iDK+9YgCUSqUHUyrwWwC99roD9OacTAgHWPa9lhtXPQ+RWdQG3QGwZRKNfA+RJYx4+lEJ3qOv7rkYJ49+7RvAWr7fA86jgbBsae5XZl23YNveAPv1tETmtm5KMQCCUlpmoxWYfSsYPBeUmt80AjB1ZwELcL8hrYSFAxx7rkHzUCnFACjjSIBTE9t7B2CbL2aB36wGEqhAMHf9CQBSE7t3c+hqK+VrPWo/1O89EqFPCFAh5DSrOQxgpCbsQ/uyPGsfDVkJmv8IsE7+3sZ/gwmGrTn1eFwVoPlzSw2AmU5HDa4/BLBFcy7bkmpEADDW0OwVAHO5TmPu75QbACmn13lVQTSC6LPvK0BhTUT9tkQAIMUTaAM7/QSAdpj356Axh/hGfZ13AH5zkL1NkLdaBKHmiIQEBxAqAoUAORWrhJnKV5DvAAKg5L25reMQ/P0ngGMLANwcUgBC0IzCffSoUjSHzw2AZwCdLD0/t30FNJg1KxABILl6CEdPAaQQuCcAQgF44rnf75K/AfQcMGv9h3UH8H+sMOZ2IKLs8QT0EAhsSwTQHOhhBdgpIkSfPR/DHoIA+la0df0LyCcKUoBbFVQj8x5AzwUBfmteIdDxiYjMKXb+76j6B11Mk6QjmNe9AAAAAElFTkSuQmCC", "https://media.maplestorywiki.net/yetidb/Skill_Rising_Azure_Dragon_Heartbound_Verse_-_Soaring_Dragon.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKFSURBVFhHvZcBkeswDERLIRRCoRRKIRRC4SiUgimYQiiYQiiUgv+sLnLXayV3f/787ozmmtTWPstymrvdetUPRahayv6RiCDsi04p1zov/T1cp1zLttXnq9Q6rfbXPkP7y+61wDVMn08Lz5fy1kH05pjkcQFhOowMIDAHaMvheealbil1EG+A/VX326OFJT0D8DlcBYKHOa/a58J8K+UawFfRIFRchUMO4avuzL0CKZv5WvcTACiqgkqrcIzpVs3mGHuMh/k1gCfk8EQsrQJyaM8wKOX7GQCKkrE4ua8wKLmba1VHgGd6B6QJFUjv61gx174aAB7T1MIglq8xaQTA93jVkJhfAsDUAfKy1jzdewAAMZRKzSEpPTf1AGDn2LdAjebFgDooVmQOaTNj5fUCoD1Sdf9/s3o38R4SwdjDrhUA57dBKEC013xNpW4Q2tTTaubbGQA/yYanGMvL7fdPulybOu/FYiubTRsAkFR/tQa5OZ/7i053gK+SLZZ1rY/7vb7SFgBEpWbx9zr2rNuP3ikpWXgj7ykHAP8q7XgFlRgBdFWsIMHl+EgMd9YDYbJ5efcG77/2Aksr8avfAp7gcvPjFaw9J1gKjxz0VoT9dgBu0gGgax4XkqbczIeHlYtOhJrv5ftNSU9KCMBHiAGgZu7vgCyvAu2xaV6+KwDJNgwAPKBtBSbTCRkqwWZRL2gO6o0RgPuAAXhiBOHSXnAdefAIxpuQawDA26o2YFdWXy1dDxAnANgGvIza78C0xq9kHQCXTsz1OHUQF1Ww/NBfAbCCo8QAdo1hJwC+IJijEgzQPw2PCQDiPYvMITdH2OdSTiHsn5LAvEHgi09EZO7yL/93NP0BdvGw+908insAAAAASUVORK5CYII="}
-Object.assign(renArt,renAscentArt)
-function normalizeCatalog(db){
- if(db.Ren?.skill?.[1]){
-  const parts=['Falling Flower','Climbing Serpent','Soaring Dragon']
-  db.Ren.skill[1]=Object.keys(renAscentArt).map((icon,i)=>({icon,part:parts[i],name:'Rising Azure Dragon: Heartbound Verse – '+parts[i]}))
- }
- const fourth=db.Ren?.mastery?.[3]
- if(fourth){
-  const names=['HEXA Second Plum Blossom Sword: Raining Blossoms','HEXA Third Plum Blossom Sword: Riotous Heart']
-  Object.keys(renArt).slice(0,2).forEach((icon,i)=>{
-   if(!fourth.some(entry=>entry.icon===icon))fourth.splice(i,0,{icon,name:names[i]})
-  })
- }
- const k=db.Kanna
- if(!k)return db
- const icons=Object.keys(kannaArt)
- for(const [index,name] of ['Oni','Orochi','Tengu'].entries()){
-  const entry=k.mastery.flat().find(s=>s.name==='HEXA Summon '+name)
-  if(entry)entry.icon=icons[index]
- }
- for(const [index,group] of [[3,k.common[1]],[4,k.common[2]]]){
-  if(group?.length&&!group.some(s=>s.icon===icons[index]))group.push({...group[0],icon:icons[index],alternate:true})
- }
- return db
-}
+let localIcons={}
 let catalog={},browse='Hero',loadFailed=false
 function wikiIcon(item,fallback='✦'){
-return item?'<img width="32" height="32" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(renArt[item.icon]||item.icon)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(fallback)+'</span>':esc(fallback)}
+return item?'<img width="32" height="32" title="'+esc(item.name)+'" alt="'+esc(item.name)+'" loading="lazy" referrerpolicy="no-referrer" src="'+esc(localIcons[item.icon]||item.icon)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(fallback)+'</span>':esc(fallback)}
 function library(){
 const keys=Object.keys(catalog),job=catalog[browse]
 if(!job)return '<article>'+(loadFailed?'Skill library unavailable. Reload to retry.':'Loading skills…')+'</article>'
@@ -435,7 +407,7 @@ function assignReviewSkill(tiles,entry,bulk){
 }
 let iconBundle
 function loadGuideIcons(){
- return iconBundle??=fetch('/guide-icons.json').then(r=>r.json()).catch(()=>{iconBundle=null;return {}})
+ return iconBundle??=Promise.all(['/guide-icons.json','/guide-icons-extra.json'].map(url=>fetch(url).then(r=>r.json()).catch(()=>({})))).then(parts=>Object.assign(localIcons,...parts))
 }
 function skillLegend(job,groups){
  const legend=document.createElement('details')
@@ -459,16 +431,16 @@ function skillLegend(job,groups){
   list.append(group)
  }
  loadGuideIcons().then(local=>{
-  for(const {icon,item} of images)icon.src=renArt[item.icon]||kannaArt[item.icon]||local[item.icon]||item.icon
+  for(const {icon,item} of images)icon.src=local[item.icon]||item.icon
  })
  return legend
 }
 async function wikiSamples(groups){
  const local=await loadGuideIcons()
- const samples=[]
+ const samples=[{"id":14,"name":"HEXA Stat I","signature":[179,151,230,133,91,202,172,120,230,178,127,231,179,141,235,166,137,233,107,82,219,94,92,218,182,147,236,167,116,235,245,201,255,252,238,255,247,225,255,220,195,255,111,90,223,98,101,226,187,154,240,134,83,208,129,65,215,215,185,243,188,149,240,127,87,222,104,96,215,113,119,215,156,126,227,183,141,244,135,73,234,211,177,243,191,151,243,130,92,229,153,151,240,188,190,250,107,79,207,173,139,244,155,102,240,217,187,242,189,151,237,161,119,237,180,162,245,154,146,228,114,92,222,128,96,222,152,104,241,222,193,248,195,152,244,181,132,239,167,144,228,128,114,210,110,86,208,125,88,227,137,87,237,216,186,251,200,155,248,184,128,245,206,178,254,196,168,248,157,134,240,138,100,240,130,78,234,217,185,254,196,149,241,154,85,226,138,86,212,140,90,206]},{"id":15,"name":"HEXA Stat II","signature":[204,161,242,172,128,223,171,125,228,175,129,230,179,136,222,179,137,224,177,130,228,155,129,229,247,218,255,251,239,255,250,225,255,245,211,255,248,216,255,251,240,255,244,221,255,216,199,255,155,98,225,215,194,240,190,140,237,131,63,228,146,72,227,226,206,248,146,101,223,128,99,220,146,90,236,218,194,250,188,144,239,136,69,241,152,81,246,227,207,252,168,119,241,177,144,255,122,71,219,219,190,250,190,153,239,142,83,232,153,94,239,228,207,249,172,126,238,157,119,242,137,86,232,219,189,250,199,161,247,153,96,237,160,103,238,229,210,247,175,124,232,137,90,220,126,75,220,217,187,248,193,153,242,157,98,247,154,95,241,231,212,252,190,131,242,183,129,249,153,93,245,213,185,245,191,146,240,153,79,250,157,87,251,230,204,253,160,93,222,146,80,223]},{"id":16,"name":"HEXA Stat III","signature":[198,164,239,177,133,227,175,128,227,174,129,229,175,130,229,180,132,231,174,130,228,165,131,227,247,218,255,255,241,255,249,210,255,249,217,255,253,242,255,245,209,255,253,224,255,248,236,255,171,114,229,244,214,255,137,59,213,160,94,224,227,205,244,144,67,223,187,128,232,206,177,235,166,106,235,246,215,255,144,63,232,158,90,234,231,205,251,142,61,240,188,126,241,214,186,246,159,100,228,248,215,255,158,78,244,166,99,241,231,207,251,155,76,243,194,133,243,209,179,244,165,114,233,244,214,255,151,77,237,171,105,244,230,204,251,156,81,240,200,141,238,205,171,241,170,120,230,243,211,255,143,68,237,167,97,241,229,200,252,160,80,243,206,141,233,215,176,246,179,126,242,243,210,255,139,61,237,162,91,242,229,202,253,146,64,242,192,123,236,206,164,245]}]
  await Promise.allSettled(groups.flatMap((group,id)=>(group||[]).map(async item=>{
   let image
-  const source=renArt[item.icon]||kannaArt[item.icon]||local[item.icon]
+  const source=local[item.icon]
   if(source){
    try{
     const bytes=Uint8Array.from(atob(source.split(',')[1]),c=>c.charCodeAt(0))
@@ -487,10 +459,13 @@ async function wikiSamples(groups){
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=64
   const ctx=canvas.getContext('2d',{willReadFrequently:true})
-  for(const size of [32,36,40,48,56,64,70]){
+  for(const size of [32,36,40,48,56,60,64,68,70]){
+   const offsets=size>=56&&size<=68?[-2,0,2]:[0]
+   for(const dx of offsets)for(const dy of offsets){
    ctx.fillStyle='#151625';ctx.fillRect(0,0,64,64)
-   ctx.drawImage(image,32-size/2,32-size/2,size,size)
+   ctx.drawImage(image,32-size/2+dx,32-size/2+dy,size,size)
    samples.push({id,name:item.name,signature:iconSignature(ctx)})
+   }
   }
   image.close?.()
  })))
@@ -585,7 +560,7 @@ async function imageGuide(file,initial){
  picker.onchange=()=>{review.replaceChildren();draw();if(picker.value)read.onclick()}
  read.onclick=async()=>{
  if(!Object.keys(catalog).length){
-  try{catalog=normalizeCatalog(await (await fetch('/hexa.json')).json())}catch{status.textContent='Could not load the class catalog. Try scanning again.';return}
+  try{catalog=await (await fetch('/hexa.json')).json()}catch{status.textContent='Could not load the class catalog. Try scanning again.';return}
  }
  if(!picker.value){status.textContent='Select a class to confirm the guide destination.';picker.focus();return}
  const id=Number(picker.value),job=settings.jobs[id]
@@ -845,8 +820,8 @@ html+='</article>'+historyPanel(list)
 const showVersion=a.job===2&&!paths[2]&&!a.custom
 html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update Levels',40):'')+(showVersion?'<small style="text-align:right">Guide · GMS v.273</small>':'')+'</div>'
 const editingLevels=!a.matrixReady||editingMatrix===a
-const nodeName=i=>esc(groups[i]?.[0]?.part?'Rising Azure Dragon: Heartbound Verse':groups[i]?.[0]?.name||skills[i])
-const art=i=>(i===1||i===5)&&job===catalog.Ren&&job?groups[i].map(entry=>wikiIcon(entry)).join(''):wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i]||'◇')
+const nodeName=i=>esc(groups[i]?.[0]?.name||skills[i])
+const art=i=>groups[i]?.length?'<span style="display:flex;flex-wrap:wrap;gap:3px;max-width:102px;flex-shrink:0">'+groups[i].map(entry=>wikiIcon(entry)).join('')+'</span>':esc(settings.jobs[a.job].icons[i]||'◇')
 const next=pathForClass.findIndex(([i,target])=>a.l[i]<target)
 const focus=pathForClass[next]?.[0]
 if(editingLevels){
@@ -887,7 +862,7 @@ if(!editingLevels){
 if(!showVersion)html+='<p>'+(a.custom?'Your Custom Order':'Bossing Guide')+'</p>'
 }
 for(const [title,ids] of [['Skill',[0,1,12]],['Mastery',[2,3,4,5]],['Boost',[6,7,8,9]],['Common',[11,13]],['HEXA Stat',[14,15,16]]]){
-html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(groups[i]?.[0]?.part?0:1).filter(x=>!x.alternate).map(x=>esc(x.part||x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
+html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(1).map(x=>esc(x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
 }
 if(editingLevels)html+='<div class="actions"><button class="cta">Save Levels</button>'+(a.matrixReady?btn('Cancel',41):'')+'</div></form>'
 else html+='<details><summary>Customize Upgrade Order</summary><section>'+btn('Add Milestone',20)+btn('Restore Default',21)+'</section>'+pathForClass.map(([i,g],j)=>'<div class="line"><b class="grow">'+nodeName(i)+' · Lv. '+g+'</b>'+(a.l[i]>=g?'Reached':a.calculatorReady?fmt(plan.dates[j]):'')+(j?btn('Move up','22,'+j):'')+btn('Remove','23,'+j)+'</div>').join('')+'</details>'
@@ -1010,6 +985,6 @@ if([0,1,2,5,10].includes(k))render();else save()
 }
 }
 render()
-fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=normalizeCatalog(v);if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
+Promise.all([fetch('/hexa.json').then(r=>r.json()),loadGuideIcons()]).then(([v])=>{catalog=v;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
 fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin===true;if(!admin)playerView=true;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{problem='<p>Shared plans are unavailable. Refresh the page to try again.</p>';render()})
 })()
