@@ -748,6 +748,32 @@ async function imageGuide(file,initial){
  }
 }
 
+function openChanges(){
+ const box=root.querySelector('#changes')
+ const entries=paths.changelog||[]
+ box.innerHTML='<div class="changeHead"><h2>Changelog</h2><button type="button" aria-label="Close changelog">×</button></div>'+
+ (admin&&!playerView?'<form><label>Game version<input name="version" placeholder="e.g. v.260" maxlength="40" required></label><label>Guide changes<textarea name="notes" rows="4" maxlength="1200" required placeholder="Which guides changed, and why?"></textarea></label><button class="cta">Publish update</button><span role="status"></span></form>':'')+
+ (entries.length?entries.map(e=>'<section><strong>'+esc(e.version)+'</strong> · <small>'+fmt(num(e.date)/day)+'</small><p>'+esc(e.notes)+'</p></section>').join(''):'<p>No guide updates have been posted yet.</p>')
+ box.querySelector('button').onclick=()=>box.close()
+ const form=box.querySelector('form')
+ if(form)form.onsubmit=async event=>{
+  event.preventDefault()
+  const send=form.querySelector('button'),status=form.querySelector('span')
+  const path=Object.fromEntries(new FormData(form))
+  if(!path.version.trim()||!path.notes.trim()){status.textContent=' Enter a version and guide changes.';return}
+  send.disabled=true
+  try{
+   const res=await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'changelog',path})})
+   if(!res.ok)throw Error()
+   paths.changelog=await res.json()
+   openChanges()
+   box.querySelector('span').textContent=' Published'
+  }catch{status.textContent=' Could not publish. Refresh to check before retrying.';send.disabled=false}
+ }
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
+
 function render(){
 const draft=root.querySelector('#matrix')
 const prior=draft?.dataset.character===String(c)&&p===0?new FormData(draft):null
@@ -871,7 +897,8 @@ html+='<p>Dates assume you spend your balance and weekly rewards in order. Updat
 }
 if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add Character',15,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start Your Roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
 if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Choose a class, then review an image or upload a CSV to update its default guide.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||(editing===2?shadowerGuide:[])).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Weekly Rewards',26)+btn('Upgrade Costs',27)+'</section><label>Import Guide Image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="leaf(42,this.files[0]);this.value=null"></label><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details>'+guideList()+'</article>'
-root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
+root.innerHTML=html+'<footer class="storyBar"><strong>✦ &nbsp;Dailystory</strong><button type="button" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg>Changelog</button><span>Made by <b>Vermili0n</b></span></footer><dialog></dialog><dialog id="changes" aria-label="Changelog"></dialog>';tick()
+root.querySelector('.storyBar button').onclick=openChanges
 const matrixForm=root.querySelector('#matrix')
 if(matrixForm){matrixForm.dataset.character=String(c);if(prior)for(let [k,v] of prior)matrixForm.elements[k].value=v}
 if(matrixForm)matrixForm.onsubmit=event=>{
