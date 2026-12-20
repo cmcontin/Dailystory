@@ -32,3 +32,14 @@ main{max-width:1480px}article,.banner,dialog{background:#0b1223;border-color:#23
 #changes label{display:block;margin-bottom:12px}
 #changes input,#changes textarea{box-sizing:border-box;display:block;width:100%;margin-top:5px;background:#070e1c;border:1px solid #354461;color:white;padding:10px;border-radius:8px;font:inherit}
 @media(max-width:580px){.storyBar{grid-template-columns:1fr auto;padding:10px 12px}.storyBar span{grid-column:1/-1;border-top:1px solid #20283b;padding-top:10px;margin-top:6px;font-size:12px}}
+.bossGrid{display:grid;grid-template-columns:minmax(270px,1fr) 2fr;gap:18px;align-items:start}
+.bossGrid article{margin:0 0 16px;min-width:0}.bossGrid p,.bossLine span{color:#aabbd4;font-size:14px}
+.bossGrid summary{cursor:pointer;color:#c6bbff;font-weight:600}.bossGrid details{padding:12px 0}.bossGrid a{color:#89cbff}
+#battle label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;font-size:14px}
+#battle input{width:105px;min-width:0;padding:9px;background:#080f20;border:1px solid #344565;border-radius:8px;color:white}
+#battle button{width:100%;margin-top:12px}
+.bossLine{display:grid;grid-template-columns:1fr auto;gap:9px;padding:18px 0;border-top:1px solid #263047;--tone:#60e2bc}
+.bossLine strong{color:var(--tone);font-size:14px;text-align:right}.bossLine span:last-child{text-align:right}
+.bossLine div{grid-column:1/-1;background:#263047;border-radius:8px;height:6px}.bossLine i{display:block;border-radius:8px;height:100%;background:var(--tone)}
+.bossLine.state1{--tone:#ffd176}.bossLine.state2{--tone:#ff97a7}
+@media(max-width:760px){.bossGrid{display:block}.bossLine span{font-size:12px}.bossLine{grid-template-columns:1fr 1fr}#bossResult h1{font-size:24px}}
