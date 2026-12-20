@@ -15,6 +15,13 @@
       "when": 1797677756095,
       "tag": "0001_open_victor_mancha",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797783578322,
+      "tag": "0002_ren_guide",
+      "breakpoints": true
     }
   ]
 }
