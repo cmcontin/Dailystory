@@ -215,12 +215,22 @@ function levelReader(){
   return value
  }
 }
-async function imageGuide(file,id){
- const job=settings.jobs[id],box=document.createElement('dialog')
+function guideList(){
+ const items=settings.jobs.flatMap((job,id)=>{
+  const uploaded=paths[id]?.length>0
+  const guide=uploaded?paths[id]:id===2?shadowerGuide:null
+  if(!guide)return []
+  const count=guide.length
+  return ['<div class="line"><b class="grow">'+esc(job.name)+'</b><small>'+(uploaded?'Uploaded':'Built-in')+' · '+count+' milestone'+(count===1?'':'s')+'</small>'+btn(editing===id?'Selected':'Select','17,'+id,editing===id?'on':'')+'</div>']
+ })
+ return '<h3>Classes with Guides</h3>'+items.join('')
+}
+async function imageGuide(file,initial){
+ const box=document.createElement('dialog')
  box.style.width='min(960px,95vw)'
  document.body.append(box)
  box.onclose=()=>box.remove()
- box.innerHTML='<h2>'+esc(job.name)+' · Import Guide</h2><p>Click the top-left and bottom-right corners of the full grid, including empty spaces in the last row. Leave out the title and legend. Each cell should include half the gap around its tile.</p><canvas style="width:100%;cursor:crosshair"></canvas><section style="display:flex;flex-wrap:wrap;gap:12px"><label>Columns<input type="number" min="1" max="360" value="15"></label><label>Rows<input type="number" min="1" max="360" value="16"></label><label>Last Row Tiles<input type="number" min="1" placeholder="Full row"></label><label>Levels<select><option>Lower-right badges</option><option>One level per icon</option><option>Enter manually</option></select></label></section><section><button class="cta">Read Grid</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
+ box.innerHTML='<h2>Import Guide Image</h2><label>Confirm Class<select required name="guideClass"><option value="">Select the class shown in the image…</option>'+settings.jobs.map((j,n)=>'<option value="'+n+'">'+esc(j.name)+(n===initial?' (currently selected)':'')+'</option>').join('')+'</select></label><p>Click the top-left and bottom-right corners of the full grid, including empty spaces in the last row. Leave out the title and legend. Each cell should include half the gap around its tile.</p><canvas style="width:100%;cursor:crosshair"></canvas><section style="display:flex;flex-wrap:wrap;gap:12px"><label>Columns<input type="number" min="1" max="360" value="15"></label><label>Rows<input type="number" min="1" max="360" value="16"></label><label>Last Row Tiles<input type="number" min="1" placeholder="Full row"></label><label>Levels<select><option>Lower-right badges</option><option>One level per icon</option><option>Enter manually</option></select></label></section><section><button class="cta">Read Grid</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
  box.showModal()
  const [read,cancel]=box.querySelectorAll('button'),preview=box.querySelector('canvas'),status=box.querySelector('[role=status]'),review=box.querySelector('.review')
  cancel.onclick=()=>box.close()
@@ -239,13 +249,16 @@ async function imageGuide(file,id){
   ctx.strokeRect(...start,end?end[0]-start[0]:5,end?end[1]-start[1]:5)
   read.disabled=!end;review.replaceChildren()
  }
+ const picker=box.querySelector('[name=guideClass]')
+ for(const el of box.querySelectorAll('input,select'))el.onchange=()=>{review.replaceChildren();status.textContent=''}
+ read.onclick=()=>{
+ if(!picker.value){status.textContent='Select a class to confirm the guide destination.';picker.focus();return}
+ const id=Number(picker.value),job=settings.jobs[id]
  const data=catalog[job.name.replace(/^BowMaster$/i,'Bow Master')]
  const groups=data?[...data.skill.slice(0,2),...data.mastery,...data.boost,...data.common.slice(0,2),data.skill[2],data.common[2]]:[]
  const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc(groups[i]?.map(g=>g.name).join(' / ')||s)+'</option>').join('')
- for(const el of box.querySelectorAll('input,select'))el.onchange=()=>review.replaceChildren()
- read.onclick=()=>{
   const [cols,rows,last]=Array.from(box.querySelectorAll('input'),el=>+el.value),count=(rows-1)*cols+(last||cols)
-  const mode=box.querySelector('select').selectedIndex
+  const mode=box.querySelector('section select').selectedIndex
   if(![cols,rows,last].every(Number.isInteger)||cols<1||rows<1||last<0||last>cols||count>360){status.textContent='Check the grid dimensions. The maximum is 360 tiles.';return}
   const w=(end[0]-start[0])/cols,h=(end[1]-start[1])/rows
   if(Math.min(w,h)<10){status.textContent='Select a larger grid or reduce the row and column counts.';return}
@@ -316,7 +329,7 @@ async function imageGuide(file,id){
    }
    if(!path.length){msg.textContent='Include at least one milestone.';return}
    if(!admin||playerView||!confirm('Replace the default '+job.name+' guide with '+path.length+' milestones? Character levels and custom orders will stay unchanged.'))return
-   publish.disabled=true;cancel.disabled=true;read.disabled=true;box.oncancel=e=>e.preventDefault()
+   picker.disabled=true;publish.disabled=true;cancel.disabled=true;read.disabled=true;box.oncancel=e=>e.preventDefault()
    try{
     if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error()
     const confirmed=[]
@@ -325,8 +338,8 @@ async function imageGuide(file,id){
      if(ids.size===1&&[...ids][0]>=0)confirmed.push({signature,id:[...ids][0]})
     }
     try{localStorage.setItem(memoryKey,JSON.stringify(confirmed))}catch{}
-    paths[id]=path;box.close();render()
-   }catch{msg.textContent='Unable to save the guide. Try again.';publish.disabled=false;cancel.disabled=false;read.disabled=false;box.oncancel=null}
+    editing=id;paths[id]=path;box.close();render()
+   }catch{msg.textContent='Unable to save the guide. Try again.';picker.disabled=false;publish.disabled=false;cancel.disabled=false;read.disabled=false;box.oncancel=null}
   }
   review.scrollIntoView({block:'start'})
  }
@@ -454,7 +467,7 @@ else html+='<details><summary>Customize Upgrade Order</summary><section>'+btn('A
 html+='<p>Dates assume you spend your balance and weekly rewards in order. Update your balance after spending. Stat costs assume 14 fragments per level plus unlock costs at level 0. Caps and prerequisites are excluded.</p></article></div></div>'
 }
 if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add Manually',15)+btn('Find Character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start Your Roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
-if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Choose a class, then review an image or upload a CSV to update its default guide.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade Costs',27)+'</section><label>Import Guide Image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="leaf(42,this.files[0]);this.value=null"></label><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
+if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Choose a class, then review an image or upload a CSV to update its default guide.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||(editing===2?shadowerGuide:[])).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade Costs',27)+'</section><label>Import Guide Image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="leaf(42,this.files[0]);this.value=null"></label><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details>'+guideList()+'</article>'
 root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
 const matrixForm=root.querySelector('#matrix')
 if(matrixForm){matrixForm.dataset.character=String(c);if(prior)for(let [k,v] of prior)matrixForm.elements[k].value=v}
