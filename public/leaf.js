@@ -271,6 +271,50 @@ function levelReader(){
   return value
  }
 }
+function iconSignature(tile){
+ const pixels=tile.getImageData(16,16,32,24).data,signature=[]
+ for(let y=0;y<24;y+=3)for(let x=0;x<32;x+=4)for(let c=0;c<3;c++){
+  let sum=0
+  for(let v=0;v<3;v++)for(let u=0;u<4;u++)sum+=pixels[4*((y+v)*32+x+u)+c]
+  signature.push(Math.round(sum/12))
+ }
+ return signature
+}
+async function wikiSamples(groups){
+ const samples=[]
+ await Promise.allSettled(groups.flatMap((group,id)=>(group||[]).map(async item=>{
+  let image
+  for(const url of ['/plans?icon='+encodeURIComponent(item.icon),item.icon]){
+   try{
+    const r=await fetch(url,{signal:AbortSignal.timeout(5000),referrerPolicy:'no-referrer'})
+    if(!r.ok)continue
+    image=await createImageBitmap(await r.blob())
+    break
+   }catch{}
+  }
+  if(!image)return
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=64
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
+  for(const size of [32,36,40,48,56,64,70]){
+   ctx.fillStyle='#151625';ctx.fillRect(0,0,64,64)
+   ctx.drawImage(image,32-size/2,32-size/2,size,size)
+   samples.push({id,name:item.name,signature:iconSignature(ctx)})
+  }
+  image.close()
+ })))
+ return samples
+}
+function identifyIcon(group,samples,distance){
+ const best=new Map()
+ for(const item of samples){
+  const score=distance(group,item.signature)
+  if(score<(best.get(item.id)?.score??Infinity))best.set(item.id,{...item,score})
+ }
+ const [first,second]=[...best.values()].sort((a,b)=>a.score-b.score)
+ if(!first||first.score>42||second&&second.score-first.score<Math.max(6,first.score*.23))return null
+ return first
+}
 function guideList(){
  const items=settings.jobs.flatMap((job,id)=>{
   const uploaded=paths[id]?.length>0
@@ -333,29 +377,42 @@ async function imageGuide(file,initial){
    grid.append(row)
    const tile=row.querySelector('canvas').getContext('2d',{willReadFrequently:true}),skill=row.querySelector('select'),level=row.querySelector('input')
    tile.drawImage(img,...positions[n].map(v=>v/scale),0,0,64,64)
-   const pixels=tile.getImageData(16,16,32,24).data
-   const signature=[]
-   for(let y=0;y<24;y+=3)for(let x=0;x<32;x+=4)for(let c=0;c<3;c++){
-    let sum=0
-    for(let v=0;v<3;v++)for(let u=0;u<4;u++)sum+=pixels[4*((y+v)*32+x+u)+c]
-    signature.push(Math.round(sum/12))
-   }
+   const signature=iconSignature(tile)
    let group=clusters.find(g=>distance(g,signature)<18)
    if(!group){clusters.push(signature);group=signature}
    const match=learned.find(g=>distance(g.signature,group)<14)
    if(match)skill.value=String(match.id)
    const note=document.createElement('small')
    row.append(note)
-   const entry={skill,level,group,row,note,badge:readLevel(tile)}
+   const label=document.createElement('div')
+   label.textContent=match?'Saved match':'Checking wiki icons…'
+   row.append(label)
+   const entry={skill,level,group,row,note,label,badge:readLevel(tile)}
    tiles.push(entry)
    level.oninput=()=>{entry.manual=!!level.value;note.textContent='Edited'}
    level.onchange=()=>fillLevels(tiles)
    skill.onchange=()=>{
-    for(const t of tiles)if(t.group===group&&!t.skill.value)t.skill.value=skill.value
+    for(const t of tiles)if(t.group===group&&(t===entry||!t.skill.value||t.suggested)){
+     t.skill.value=skill.value;t.suggested=false;t.label.textContent='Selected manually'
+    }
     fillLevels(tiles)
    }
   }
   fillLevels(tiles)
+  wikiSamples(groups).then(samples=>{
+   if(!grid.isConnected)return
+   const matches=new Map(clusters.map(g=>[g,identifyIcon(g,samples,distance)]))
+   for(const t of tiles){
+    if(t.skill.value)continue
+    const found=matches.get(t.group)
+    if(!found){t.label.textContent=samples.length?'Needs review':'Wiki icons unavailable';continue}
+    t.skill.value=String(found.id===10?-1:found.id)
+    t.suggested=true
+    t.label.textContent='Wiki suggestion · '+found.name
+   }
+   fillLevels(tiles)
+   status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. Verify suggested names and levels.'
+  })
   const publish=document.createElement('button'),msg=document.createElement('p')
   publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
   review.append(msg,publish)
