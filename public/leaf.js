@@ -362,13 +362,13 @@ function analyzeOriginal(ctx,positions,readLevel){
   return {signature,badge:lowerLeftBadge(data,w,h)}
  })
  const below=positions.map(pos=>belowTarget(ctx,pos))
- if(below.filter(Boolean).length>=positions.length*.5){
-  results.forEach((r,n)=>{r.badge=below[n]})
-  return results
- }
- if(results.filter(r=>r.badge).length<positions.length*.55){
-  results.forEach((r,n)=>{r.badge=readLevel(ctx,positions[n])})
- }
+ // Explicit targets apply to every class, including mixed caption layouts.
+ const captionLayout=below.filter(Boolean).length>=positions.length*.5
+ const leftLayout=results.filter(r=>r.badge).length>=positions.length*.55
+ results.forEach((r,n)=>{
+  if(below[n])r.badge=below[n]
+  else if(!leftLayout)r.badge=captionLayout?0:readLevel(ctx,positions[n])
+ })
  return results
 }
 function levelReader(){
@@ -996,5 +996,5 @@ if([0,1,2,5,10].includes(k))render();else save()
 }
 render()
 fetch('/hexa.json').then(r=>r.json()).then(v=>{catalog=normalizeCatalog(v);if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{loadFailed=true;if(p===5)render()})
-fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{problem='<p>Shared plans are unavailable. Refresh the page to try again.</p>';render()})
+fetch('/plans').then(r=>r.json()).then(v=>{admin=v.admin===true;if(!admin)playerView=true;paths=v.paths;settings=paths.settings||settings;if(!root.querySelector('dialog[open],#setup:focus-within'))render()}).catch(()=>{problem='<p>Shared plans are unavailable. Refresh the page to try again.</p>';render()})
 })()
