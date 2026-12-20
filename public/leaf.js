@@ -179,6 +179,159 @@ if(x.state==='Skipped')return '<div class="actions weekly">Excluded this week '+
 return note+'<div class="actions weekly">'+(x.state==='Off'?'':btn('Don’t Count This Week','11,'+i+',2'))+(i?btn('Change Dungeon',8):'')+'</div>'
 }
 
+function badgeMask(ctx,x,y,w,h){
+ const data=ctx.getImageData(x,y,w,h).data,pts=[]
+ let left=w,right=0,top=h,bottom=0
+ for(let i=0;i<w*h;i++){
+  if(Math.min(...data.slice(i*4,i*4+3))<157||data[i*4+3]<120)continue
+  const a=i%w,b=Math.floor(i/w)
+  pts.push([a,b]);left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,b);bottom=Math.max(bottom,b)
+ }
+ if(pts.length<7)return null
+ const mask=new Set()
+ for(const [a,b] of pts)mask.add(Math.floor((a-left)*12/(right-left+1))+12*Math.floor((b-top)*10/(bottom-top+1)))
+ return {mask,ratio:(right-left+1)/(bottom-top+1)}
+}
+function levelReader(){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),templates=[]
+ canvas.width=30;canvas.height=20
+ for(const font of ['bold 12px Arial','bold 12px Verdana','12px Arial','bold 12px Georgia']){
+  ctx.font=font;ctx.fillStyle='white'
+  for(let n=1;n<=30;n++){
+   ctx.clearRect(0,0,30,20);ctx.fillText(n,2,15)
+   templates.push({...badgeMask(ctx,0,0,30,20),n})
+  }
+ }
+ return tile=>{
+  const m=badgeMask(tile,37,42,21,15)
+  if(!m)return ''
+  let best=.55,value=''
+  for(const t of templates){
+   let same=0
+   for(const bit of m.mask)if(t.mask.has(bit))same++
+   const score=2*same/(m.mask.size+t.mask.size)-.24*Math.abs(t.ratio-m.ratio)
+   if(score>best){best=score;value=t.n}
+  }
+  return value
+ }
+}
+async function imageGuide(file,id){
+ const job=settings.jobs[id],box=document.createElement('dialog')
+ box.style.width='min(960px,95vw)'
+ document.body.append(box)
+ box.onclose=()=>box.remove()
+ box.innerHTML='<h2>'+esc(job.name)+' · Import Guide</h2><p>Click the top-left and bottom-right corners of the full grid, including empty spaces in the last row. Leave out the title and legend. Each cell should include half the gap around its tile.</p><canvas style="width:100%;cursor:crosshair"></canvas><section style="display:flex;flex-wrap:wrap;gap:12px"><label>Columns<input type="number" min="1" max="360" value="15"></label><label>Rows<input type="number" min="1" max="360" value="16"></label><label>Last Row Tiles<input type="number" min="1" placeholder="Full row"></label><label>Levels<select><option>Lower-right badges</option><option>One level per icon</option><option>Enter manually</option></select></label></section><section><button class="cta">Read Grid</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
+ box.showModal()
+ const [read,cancel]=box.querySelectorAll('button'),preview=box.querySelector('canvas'),status=box.querySelector('[role=status]'),review=box.querySelector('.review')
+ cancel.onclick=()=>box.close()
+ read.disabled=true
+ let img
+ try{img=await createImageBitmap(file);if(img.width*img.height>32000000)throw Error()}catch{status.textContent='Choose a PNG, JPEG or WebP image under 32 megapixels.';return}
+ preview.width=img.width;preview.height=img.height
+ const ctx=preview.getContext('2d')
+ let start,end
+ ctx.drawImage(img,0,0)
+ preview.onclick=ev=>{
+  const r=preview.getBoundingClientRect(),pt=[(ev.clientX-r.left)*img.width/r.width,(ev.clientY-r.top)*img.height/r.height]
+  ctx.drawImage(img,0,0)
+  if(!start||end||pt[0]<=start[0]||pt[1]<=start[1]){start=pt;end=null}else end=pt
+  ctx.strokeStyle='#42fac9';ctx.lineWidth=Math.max(2,img.width/420)
+  ctx.strokeRect(...start,end?end[0]-start[0]:5,end?end[1]-start[1]:5)
+  read.disabled=!end;review.replaceChildren()
+ }
+ const data=catalog[job.name.replace(/^BowMaster$/i,'Bow Master')]
+ const groups=data?[...data.skill.slice(0,2),...data.mastery,...data.boost,...data.common.slice(0,2),data.skill[2],data.common[2]]:[]
+ const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc(groups[i]?.map(g=>g.name).join(' / ')||s)+'</option>').join('')
+ for(const el of box.querySelectorAll('input,select'))el.onchange=()=>review.replaceChildren()
+ read.onclick=()=>{
+  const [cols,rows,last]=Array.from(box.querySelectorAll('input'),el=>+el.value),count=(rows-1)*cols+(last||cols)
+  const mode=box.querySelector('select').selectedIndex
+  if(![cols,rows,last].every(Number.isInteger)||cols<1||rows<1||last<0||last>cols||count>360){status.textContent='Check the grid dimensions. The maximum is 360 tiles.';return}
+  const w=(end[0]-start[0])/cols,h=(end[1]-start[1])/rows
+  if(Math.min(w,h)<10){status.textContent='Select a larger grid or reduce the row and column counts.';return}
+  const readLevel=levelReader(),tiles=[],clusters=[]
+  const memoryKey='guideIcons:'+id
+  let learned=[]
+  try{learned=JSON.parse(localStorage.getItem(memoryKey)||'[]')}catch{}
+  function distance(a,b){
+   let diff=0
+   for(let k=0;k<a.length;k++)diff+=Math.abs(a[k]-b[k])
+   return diff/a.length
+  }
+  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Select a skill to fill matching unassigned tiles. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
+  status.textContent=count+' tiles · '+job.name
+  const grid=document.createElement('div')
+  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px'
+  review.append(grid)
+  for(let n=0;n<count;n++){
+   const row=document.createElement('div')
+   row.style.cssText='border:1px solid #384662;padding:10px;border-radius:10px;min-width:0'
+   row.innerHTML='<b>#'+(n+1)+'</b> <canvas width="64" height="64" style="vertical-align:middle"></canvas> <input aria-label="Level '+(n+1)+'" type="number" min="1" max="30" placeholder="Lv." style="width:76px"><select aria-label="Skill '+(n+1)+'" style="width:100%">'+options+'</select>'
+   grid.append(row)
+   const tile=row.querySelector('canvas').getContext('2d',{willReadFrequently:true}),skill=row.querySelector('select'),level=row.querySelector('input')
+   tile.drawImage(img,start[0]+n%cols*w,start[1]+Math.floor(n/cols)*h,w,h,0,0,64,64)
+   const pixels=tile.getImageData(16,16,32,24).data
+   const signature=[]
+   for(let y=0;y<24;y+=3)for(let x=0;x<32;x+=4)for(let c=0;c<3;c++){
+    let sum=0
+    for(let v=0;v<3;v++)for(let u=0;u<4;u++)sum+=pixels[4*((y+v)*32+x+u)+c]
+    signature.push(Math.round(sum/12))
+   }
+   let group=clusters.find(g=>distance(g,signature)<18)
+   if(!group){clusters.push(signature);group=signature}
+   const match=learned.find(g=>distance(g.signature,group)<14)
+   if(match)skill.value=String(match.id)
+   level.value=mode===0?readLevel(tile):''
+   tiles.push({skill,level,group,row})
+   skill.onchange=()=>{
+    for(const t of tiles)if(t.group===group&&!t.skill.value)t.skill.value=skill.value
+    const seen={}
+    for(const t of tiles){
+     const key=t.skill.value
+     t.level.disabled=key==='-1'
+     if(!key||key==='-1')continue
+     t.level.max=cap(+key)
+     if(mode===1)t.level.value=(seen[key]||0)+1
+     seen[key]=+t.level.value
+    }
+   }
+  }
+  if(tiles.some(t=>t.skill.value)){
+   tiles.find(t=>t.skill.value).skill.onchange()
+   status.textContent+=' · Check suggested skills from previous imports.'
+  }
+  const publish=document.createElement('button'),msg=document.createElement('p')
+  publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
+  review.append(msg,publish)
+  publish.onclick=async()=>{
+   const path=[],seen={}
+   for(const [n,t] of tiles.entries()){
+    if(t.skill.value==='-1')continue
+    const key=+t.skill.value,g=+t.level.value
+    if(!t.skill.value||!Number.isInteger(g)||g<1||g>cap(key)||g<=(seen[key]||0)){
+     msg.textContent='Check tile '+(n+1)+'. Choose a skill and an increasing target level, or skip the tile.'
+     t.row.style.borderColor='#ff9862';(t.skill.value?t.level:t.skill).focus();return
+    }
+    seen[key]=g;path.push([key,g])
+   }
+   if(!path.length){msg.textContent='Include at least one milestone.';return}
+   if(!admin||playerView||!confirm('Replace the default '+job.name+' guide with '+path.length+' milestones? Character levels and custom orders will stay unchanged.'))return
+   publish.disabled=true;cancel.disabled=true;read.disabled=true;box.oncancel=e=>e.preventDefault()
+   try{
+    if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error()
+    const confirmed=[]
+    for(const signature of clusters){
+     const ids=new Set(tiles.filter(t=>t.group===signature).map(t=>+t.skill.value))
+     if(ids.size===1&&[...ids][0]>=0)confirmed.push({signature,id:[...ids][0]})
+    }
+    try{localStorage.setItem(memoryKey,JSON.stringify(confirmed))}catch{}
+    paths[id]=path;box.close();render()
+   }catch{msg.textContent='Unable to save the guide. Try again.';publish.disabled=false;cancel.disabled=false;read.disabled=false;box.oncancel=null}
+  }
+  review.scrollIntoView({block:'start'})
+ }
+}
+
 function render(){
 const draft=root.querySelector('#matrix')
 const prior=draft?.dataset.character===String(c)&&p===0?new FormData(draft):null
@@ -301,7 +454,7 @@ else html+='<details><summary>Customize Upgrade Order</summary><section>'+btn('A
 html+='<p>Dates assume you spend your balance and weekly rewards in order. Update your balance after spending. Stat costs assume 14 fragments per level plus unlock costs at level 0. Caps and prerequisites are excluded.</p></article></div></div>'
 }
 if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</small><h1>Characters</h1></div>'+btn('Add Manually',15)+btn('Find Character',31,'cta')+'</section><article>'+(roster.map((x,b)=>'<div class="line">'+avatar(x)+'<div class="grow"><b>'+esc(x.name)+'</b><br><small>'+names[x.job]+' '+summary(x.ranking)+'</small></div>'+btn('Rename','16,'+b)+btn('Open','1,'+b,'cta')+'</div>').join('')||'<h2>Start Your Roster</h2><p>Add a character and choose a supported class to begin tracking progress.</p>')+'</article>'
-if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Owner only · Uploading replaces the shared plan for every character of this class.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade Costs',27)+'</section><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
+if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Choose a class, then review an image or upload a CSV to update its default guide.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||[]).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Dungeon defaults',26)+btn('Upgrade Costs',27)+'</section><label>Import Guide Image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="leaf(42,this.files[0]);this.value=null"></label><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details></article>'
 root.innerHTML=html+'<footer>Dailystory · Created by Vermili0n</footer><dialog></dialog>';tick()
 const matrixForm=root.querySelector('#matrix')
 if(matrixForm){matrixForm.dataset.character=String(c);if(prior)for(let [k,v] of prior)matrixForm.elements[k].value=v}
@@ -313,6 +466,7 @@ a.matrixReady=true;editingMatrix=null;save()}
 const setupForm=root.querySelector('#setup')
 if(setupForm)setupForm.onsubmit=event=>{event.preventDefault();finishSetup(Object.fromEntries(new FormData(setupForm)))}
 window.leaf=async(k,i,j)=>{
+if(k===42&&admin&&!playerView&&i)return imageGuide(i,editing)
 if(k===40||k===41){editingMatrix=k===40?a:null;render();return}
 
 if(k===20)return modal('Add Milestone','<label>Skill<select name="skill">'+skills.map((x,b)=>b===10?'':'<option value="'+b+'">'+esc(groups[b]?.[0]?.name||x)+'</option>').join('')+'</select></label>'+field('Target Level','goal',10,'number',30),v=>{if(+v.goal<1||+v.goal>cap(+v.skill))return alert('Check the maximum level for this node.');a.custom=[...pathForClass,[+v.skill,+v.goal]];save()})
