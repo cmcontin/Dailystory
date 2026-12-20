@@ -317,15 +317,17 @@ function iconSignature(tile){
  }
  return signature
 }
-function refreshSkillOptions(tiles){
- const assigned=new Set(tiles.map(t=>t.skill.value))
- for(const {skill} of tiles){
-  for(const option of skill.options){
-   const taken=option.value!==''&&option.value!=='-1'&&option.value!==skill.value&&assigned.has(option.value)
-   option.hidden=taken
-   option.disabled=taken
-  }
+function assignReviewSkill(tiles,entry,bulk){
+ const value=entry.skill.value
+ for(const t of tiles){
+  if(t!==entry&&!(bulk&&value&&t.group===entry.group&&!t.skill.value))continue
+  t.assigned=true
+  t.skill.value=value
+  t.suggested=false
+  t.label.textContent=value?'Selected manually':'Needs review'
+  t.row.style.borderColor=value?'#384662':'#ff9862'
  }
+ fillLevels(tiles)
 }
 let iconBundle
 async function wikiSamples(groups){
@@ -464,12 +466,18 @@ async function imageGuide(file,initial){
    for(let k=0;k<a.length;k++)diff+=Math.abs(a[k]-b[k])
    return diff/a.length
   }
-  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Selecting a skill updates matching tiles and hides it from other dropdowns. Clear the selection to release it. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
+  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Use each dropdown to correct one tile. You can select the same skill more than once. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
   status.textContent=count+' tiles · '+job.name
   const readStats=manualStatPanel(review,count)
   const grid=document.createElement('div')
   grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px'
-  review.append(grid)
+  const bulkLabel=document.createElement('label')
+  bulkLabel.className='quest'
+  bulkLabel.innerHTML='<input type="checkbox"> Also fill unassigned tiles with the same icon'
+  const bulk=bulkLabel.querySelector('input')
+  review.append(bulkLabel,grid)
+  let hint='Checking icons…'
+  const updateStatus=()=>{status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. '+hint}
   for(let n=0;n<count;n++){
    const row=document.createElement('div')
    row.style.cssText='border:1px solid #384662;padding:10px;border-radius:10px;min-width:0'
@@ -492,15 +500,10 @@ async function imageGuide(file,initial){
    level.oninput=()=>{entry.manual=!!level.value;note.textContent='Edited'}
    level.onchange=()=>fillLevels(tiles)
    skill.onchange=()=>{
-    for(const t of tiles)if(t.group===group){
-     t.assigned=true
-     t.skill.value=skill.value;t.suggested=false;t.label.textContent=skill.value?'Selected manually':'Needs review'
-    }
-    refreshSkillOptions(tiles)
-    fillLevels(tiles)
+    assignReviewSkill(tiles,entry,bulk.checked)
+    updateStatus()
    }
   }
-  refreshSkillOptions(tiles)
   fillLevels(tiles)
   wikiSamples(groups).then(samples=>{
    if(!grid.isConnected)return
@@ -508,14 +511,14 @@ async function imageGuide(file,initial){
    for(const t of tiles){
     if(t.skill.value||t.assigned)continue
     const found=matches.get(t.group)
-    if(!found||tiles.some(other=>other.assigned&&other.skill.value===String(found.id))){t.label.textContent='Needs review';continue}
+    if(!found){t.label.textContent='Needs review';t.row.style.borderColor='#ff9862';continue}
     t.skill.value=String(found.id===10?-1:found.id)
     t.suggested=true
     t.label.textContent='Wiki suggestion · '+found.name
    }
-   refreshSkillOptions(tiles)
    fillLevels(tiles)
-   status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. '+(samples.length?'Verify suggested names and levels.':'No reference icons loaded. Select skills manually.')
+   hint=samples.length?'Verify suggested names and levels.':'No reference icons loaded. Select skills manually.'
+   updateStatus()
   })
   const publish=document.createElement('button'),msg=document.createElement('p')
   publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
