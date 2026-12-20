@@ -470,6 +470,14 @@ function mergeStatTargets(tiles,targets){
  }
  return steps
 }
+async function saveAndVerifyGuide(id,path){
+ const response=await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path}),signal:AbortSignal.timeout(15000)})
+ if(response.status===403)throw Error('Check that you are signed in as the owner.')
+ if(response.status===400)throw Error('The server rejected the guide. Check the class, milestone count and levels.')
+ if(!response.ok)throw Error('Save failed (HTTP '+response.status+'). Please try again.')
+ const check=await fetch('/plans',{cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!check.ok||JSON.stringify((await check.json()).paths?.[id])!==JSON.stringify(path))throw Error('The saved guide could not be verified. Your edits are still here.')
+}
 function manualStatPanel(review,count){
  const panel=document.createElement('fieldset')
  panel.innerHTML='<label class="quest"><input type="checkbox"> Enter HEXA Stat Manually</label><div hidden><p>For each missing core, enter the image tile number it should follow. Use 0 to place it first. Leave the position blank to omit that core. Cores at the same position follow numerical order.</p></div>'
@@ -484,21 +492,21 @@ function manualStatPanel(review,count){
   return {skill:{value:String(id)},position,level,row}
  })
  review.append(panel)
- return (tiles,msg)=>{
+ return (tiles,issue)=>{
   if(!toggle.checked)return []
   const targets=[]
   for(const t of controls){
    const p=t.position
    if(!p.checkValidity()){
-    msg.textContent='Enter a whole tile number from 0 to '+count+'.';p.focus();return null
+    issue(t,p,skills[+t.skill.value]+' · Enter a whole tile number from 0 to '+count+'.');continue
    }
    if(!p.value)continue
    if(tiles.some(tile=>tile.skill.value===t.skill.value)){
-    msg.textContent=skills[+t.skill.value]+' is already assigned in the image. Clear its manual position or skip the image tile.';p.focus();return null
+    issue(t,p,skills[+t.skill.value]+' is also assigned at tile #'+(tiles.findIndex(v=>v.skill.value===t.skill.value)+1)+'. Clear the manual position or skip that tile.');continue
    }
    targets.push({...t,after:+p.value})
   }
-  if(!targets.length){msg.textContent='Enter a position for at least one core or uncheck manual entry.';controls[0].position.focus();return null}
+  if(controls.every(t=>!t.position.value&&t.position.validity.valid))issue(controls[0],controls[0].position,'Enter a position for at least one core or uncheck manual entry.')
   return targets
  }
 }
@@ -557,6 +565,9 @@ async function imageGuide(file,initial){
   layout.className='guideLayout'
   const style=document.createElement('style')
   style.textContent=`
+   .review [aria-invalid=true]{outline:2px solid #ff8268;outline-offset:2px}
+   .review .guideIssue{display:block;color:#ffb29b;margin-top:8px;white-space:normal}
+   .review div:has(>.guideIssue){background:#371e2b;flex-wrap:wrap}
    .guideLayout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
    .guideLayout .guideLegend{position:sticky;top:0;z-index:2;margin:0;padding:0;border:1px solid #36496b;border-radius:12px;background:#101c33;color:#edf3ff;overflow:hidden}
    .guideLegend summary{padding:12px;font-weight:700;font-size:14px;cursor:pointer;background:#192b49}
@@ -613,30 +624,84 @@ async function imageGuide(file,initial){
    }
    fillLevels(tiles)
    hint=samples.length?'Verify suggested names and levels.':'No reference icons loaded. Select skills manually.'
-   updateStatus()
+   updateStatus();resetCheck()
   })
-  const publish=document.createElement('button'),msg=document.createElement('p')
-  publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
+  const publish=document.createElement('button'),msg=document.createElement('div')
+  const title='Publish '+job.name+' Guide'
+  publish.className='cta';publish.textContent=title
+  msg.setAttribute('role','status')
   review.append(msg,publish)
-  publish.onclick=async()=>{
-   const path=[],seen={}
-   const targets=readStats(tiles,msg)
-   if(!targets)return
+  let pendingPath='',checked=false,saving=false
+  function validate(){
+   review.querySelectorAll('.guideIssue').forEach(el=>el.remove())
+   review.querySelectorAll('[aria-invalid=true]').forEach(el=>el.removeAttribute('aria-invalid'))
+   msg.replaceChildren()
+   const path=[],seen={},issues=[]
+   function issue(t,field,text){
+    issues.push({field,text})
+    if(!field)return
+    field.setAttribute('aria-invalid','true')
+    const note=document.createElement('small')
+    note.className='guideIssue';note.textContent=text
+    t.row.append(note)
+   }
+   const targets=readStats(tiles,issue)
    for(const t of mergeStatTargets(tiles,targets)){
     if(t.skill.value==='-1')continue
     const key=+t.skill.value,g=+t.level.value
-    if(!t.skill.value||!Number.isInteger(g)||g<1||g>cap(key)||g<=(seen[key]||0)){
-     msg.textContent=t.position?'Enter a level from 1 to 20 for '+t.source+'.':'Check '+t.source+'. Choose a skill and an increasing target level, or skip the tile.'
-     t.row.style.borderColor='#ff9862';(t.skill.value?t.level:t.skill).focus();return
+    const where=t.position?t.source:'Tile #'+t.source.split(' ')[1]
+    if(!t.skill.value){issue(t,t.skill,where+' · Choose a skill or select Skip / Farming.');continue}
+    const name=t.position?'':' · '+(groups[key]?.[0]?.name||skills[key])
+    if(!Number.isInteger(g)||g<1||g>cap(key)){
+     issue(t,t.level,where+name+' · Enter a whole level from 1 to '+cap(key)+'.');continue
     }
-    seen[key]=g;path.push([key,g])
+    if(seen[key]&&g<=seen[key].g){
+     issue(t,t.level,where+name+' · Level '+g+' must exceed level '+seen[key].g+' at '+seen[key].where+'. Check both assignments.');continue
+    }
+    seen[key]={g,where};path.push([key,g])
    }
-   if(path.length>360){msg.textContent='The guide can contain up to 360 milestones including HEXA Stat.';return}
-   if(!path.length){msg.textContent='Include at least one milestone.';return}
-   if(!admin||playerView||!confirm('Replace the default '+job.name+' guide with '+path.length+' milestones? '+targets.map(t=>skills[+t.skill.value]+' to level '+t.level.value+' '+(t.after?'after tile #'+t.after:'at the start')+'. ').join('')+'Character levels and custom orders will stay unchanged.'))return
+   if(path.length>360)issue(null,null,'Remove '+(path.length-360)+' milestones to fit the 360-milestone limit.')
+   if(!path.length&&!issues.length)issue(null,null,'Include at least one milestone.')
+   if(issues.length){
+    msg.innerHTML='<h3>Guide not published · '+issues.length+' '+(issues.length===1?'issue':'issues')+'</h3><p>Select an issue to jump to the highlighted field.</p>'
+    const list=document.createElement('div')
+    list.style.cssText='max-height:24vh;overflow:auto;display:grid;gap:6px'
+    for(const {field,text} of issues){
+     const link=document.createElement(field?'button':'p')
+     link.textContent=text;link.style.cssText='text-align:left;color:#ffb29b;white-space:normal'
+     if(field)link.onclick=()=>{field.focus({preventScroll:true});field.scrollIntoView({block:'center'})}
+     list.append(link)
+    }
+    msg.append(list)
+    return null
+   }
+   return {path,targets}
+  }
+  function resetCheck(){
+   if(!checked||saving)return
+   pendingPath='';publish.textContent=title
+   if(validate())msg.textContent='All checks passed. Select Publish to review the changes.'
+  }
+  review.onchange=resetCheck
+  publish.onclick=async()=>{
+   if(saving)return
+   checked=true
+   const result=validate()
+   if(!result){pendingPath='';publish.textContent=title;msg.scrollIntoView({block:'center'});return}
+   const {path,targets}=result
+   if(!admin||playerView){msg.textContent='Publishing requires Owner View.';return}
+   const body=JSON.stringify({id,path})
+   if(pendingPath!==body){
+    pendingPath=body
+    msg.textContent='Replace the default '+job.name+' guide with '+path.length+' milestones? '+targets.map(t=>skills[+t.skill.value]+' to level '+t.level.value+' '+(t.after?'after tile #'+t.after:'at the start')+'. ').join('')+'Character levels and custom orders will stay unchanged.'
+    publish.textContent='Confirm Publication'
+    publish.scrollIntoView({block:'center'})
+    return
+   }
+   saving=true;review.inert=true;msg.textContent='Saving and verifying the guide…'
    picker.disabled=true;publish.disabled=true;cancel.disabled=true;read.disabled=true;box.oncancel=e=>e.preventDefault()
    try{
-    if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error()
+    await saveAndVerifyGuide(id,path)
     const confirmed=[]
     for(const signature of clusters){
      const ids=new Set(tiles.filter(t=>t.group===signature).map(t=>+t.skill.value))
@@ -644,7 +709,10 @@ async function imageGuide(file,initial){
     }
     try{localStorage.setItem(memoryKey,JSON.stringify(confirmed))}catch{}
     editing=id;paths[id]=path;box.close();render()
-   }catch{msg.textContent='Unable to save the guide. Try again.';picker.disabled=false;publish.disabled=false;cancel.disabled=false;read.disabled=false;box.oncancel=null}
+    const success=document.createElement('p')
+    success.setAttribute('role','status');success.textContent=job.name+' guide published and verified · '+path.length+' milestones.'
+    root.querySelector('nav')?.after(success);success.scrollIntoView({block:'center'})
+   }catch(error){saving=false;review.inert=false;pendingPath='';publish.textContent=title;msg.textContent='Publication not confirmed. '+error.message+' Your edits are still available.';picker.disabled=false;publish.disabled=false;cancel.disabled=false;read.disabled=false;box.oncancel=null}
   }
   review.scrollIntoView({block:'start'})
  }
