@@ -192,6 +192,59 @@ function badgeMask(ctx,x,y,w,h){
  for(const [a,b] of pts)mask.add(Math.floor((a-left)*12/(right-left+1))+12*Math.floor((b-top)*10/(bottom-top+1)))
  return {mask,ratio:(right-left+1)/(bottom-top+1)}
 }
+function detectTiles({width:w,height:h,data:p}){
+ // Find connected patches of contrasting edges, then keep the dominant square size.
+ const mask=new Uint8Array(w*h),queue=new Int32Array(w*h),boxes=[]
+ function contrast(i,j){
+  return Math.max(Math.abs(p[i]-p[j]),Math.abs(p[i+1]-p[j+1]),Math.abs(p[i+2]-p[j+2]),Math.abs(p[i+3]-p[j+3]))>32
+ }
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const k=y*w+x,i=k*4
+  if(contrast(i,i-4)||contrast(i,i-w*4)){
+   mask[k]=mask[k-1]=mask[k+1]=mask[k-w]=mask[k+w]=1
+  }
+ }
+ for(let k=0;k<mask.length;k++){
+  if(!mask[k])continue
+  let l=w,r=0,t=h,b=0,n=1
+  queue[0]=k;mask[k]=0
+  for(let j=0;j<n;j++){
+   const a=queue[j],x=a%w,y=Math.floor(a/w)
+   l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
+   for(const d of [a-1,a+1,a-w,a+w])if(mask[d]&&Math.abs(d%w-x)<=1){mask[d]=0;queue[n++]=d}
+  }
+  const size=(r-l+b-t)/2
+  if(size>=12&&Math.abs(r-l-b+t)<size*.29&&n>size*2)boxes.push({x:(l+r)/2,y:(t+b)/2,size})
+ }
+ if(!boxes.length)return []
+ const sizes=boxes.map(o=>o.size).sort((a,b)=>a-b)
+ let best=0,side=0
+ for(let i=0,j=0;i<sizes.length;i++){
+  while(sizes[j]<sizes[i]*.82)j++
+  const score=(i-j+1)*sizes[i]**1.45
+  if(score>best){best=score;side=sizes[(i+j)>>1]}
+ }
+ const rows=[]
+ for(const o of boxes.filter(o=>Math.abs(o.size-side)<side*.23).sort((a,b)=>a.y-b.y)){
+  let row=rows.at(-1)
+  if(!row||o.y-row[0].y>side*.42){row=[];rows.push(row)}
+  row.push(o)
+ }
+ return rows.flatMap(row=>row.sort((a,b)=>a.x-b.x).map(o=>[o.x-side/2,o.y-side/2,side,side]))
+}
+function fillLevels(tiles){
+ const seen=new Map()
+ for(const t of tiles){
+  const key=t.skill.value||t.group
+  t.level.disabled=key==='-1'
+  if(t.level.disabled)continue
+  if(t.skill.value)t.level.max=cap(+key)
+  const count=(seen.get(key)||0)+1
+  seen.set(key,count)
+  if(!t.manual)t.level.value=t.badge||count
+  t.note.textContent=t.manual?'Edited':t.badge?'Badge':'Estimated from repeats'
+ }
+}
 function levelReader(){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),templates=[]
  canvas.width=30;canvas.height=20
@@ -203,14 +256,17 @@ function levelReader(){
   }
  }
  return tile=>{
-  const m=badgeMask(tile,37,42,21,15)
-  if(!m)return ''
-  let best=.55,value=''
-  for(const t of templates){
-   let same=0
-   for(const bit of m.mask)if(t.mask.has(bit))same++
-   const score=2*same/(m.mask.size+t.mask.size)-.24*Math.abs(t.ratio-m.ratio)
-   if(score>best){best=score;value=t.n}
+  let best=.61,value=''
+  for(const [x,y,w,h] of [[37,42,21,15],[6,42,21,15],[38,44,26,19],[0,44,26,19],[40,48,22,15],[2,48,22,15]]){
+   const m=badgeMask(tile,x,y,w,h)
+   if(!m||m.ratio>2.2||m.ratio<.23)continue
+   for(const t of templates){
+    if(!t.mask)continue
+    let same=0
+    for(const bit of m.mask)if(t.mask.has(bit))same++
+    const score=2*same/(m.mask.size+t.mask.size)-.24*Math.abs(t.ratio-m.ratio)
+    if(score>best){best=score;value=t.n}
+   }
   }
   return value
  }
@@ -230,38 +286,32 @@ async function imageGuide(file,initial){
  box.style.width='min(960px,95vw)'
  document.body.append(box)
  box.onclose=()=>box.remove()
- box.innerHTML='<h2>Import Guide Image</h2><label>Confirm Class<select required name="guideClass"><option value="">Select the class shown in the image…</option>'+settings.jobs.map((j,n)=>'<option value="'+n+'">'+esc(j.name)+(n===initial?' (currently selected)':'')+'</option>').join('')+'</select></label><p>Click the top-left and bottom-right corners of the full grid, including empty spaces in the last row. Leave out the title and legend. Each cell should include half the gap around its tile.</p><canvas style="width:100%;cursor:crosshair"></canvas><section style="display:flex;flex-wrap:wrap;gap:12px"><label>Columns<input type="number" min="1" max="360" value="15"></label><label>Rows<input type="number" min="1" max="360" value="16"></label><label>Last Row Tiles<input type="number" min="1" placeholder="Full row"></label><label>Levels<select><option>Lower-right badges</option><option>One level per icon</option><option>Enter manually</option></select></label></section><section><button class="cta">Read Grid</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
+ box.innerHTML='<h2>Import Guide Image</h2><label>Confirm Class<select required name="guideClass"><option value="">Select the class shown in the image…</option>'+settings.jobs.map((j,n)=>'<option value="'+n+'">'+esc(j.name)+(n===initial?' (currently selected)':'')+'</option>').join('')+'</select></label><p>Confirm the class to scan the image. Check the highlighted tiles before publishing. For best results, use a screenshot of just the guide.</p><canvas style="width:100%;max-height:38vh;object-fit:contain"></canvas><section><button class="cta">Scan Image</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
  box.showModal()
  const [read,cancel]=box.querySelectorAll('button'),preview=box.querySelector('canvas'),status=box.querySelector('[role=status]'),review=box.querySelector('.review')
  cancel.onclick=()=>box.close()
  read.disabled=true
  let img
  try{img=await createImageBitmap(file);if(img.width*img.height>32000000)throw Error()}catch{status.textContent='Choose a PNG, JPEG or WebP image under 32 megapixels.';return}
- preview.width=img.width;preview.height=img.height
- const ctx=preview.getContext('2d')
- let start,end
- ctx.drawImage(img,0,0)
- preview.onclick=ev=>{
-  const r=preview.getBoundingClientRect(),pt=[(ev.clientX-r.left)*img.width/r.width,(ev.clientY-r.top)*img.height/r.height]
-  ctx.drawImage(img,0,0)
-  if(!start||end||pt[0]<=start[0]||pt[1]<=start[1]){start=pt;end=null}else end=pt
-  ctx.strokeStyle='#42fac9';ctx.lineWidth=Math.max(2,img.width/420)
-  ctx.strokeRect(...start,end?end[0]-start[0]:5,end?end[1]-start[1]:5)
-  read.disabled=!end;review.replaceChildren()
- }
+ const scale=Math.min(1,2600/Math.max(img.width,img.height))
+ preview.width=Math.round(img.width*scale);preview.height=Math.round(img.height*scale)
+ const ctx=preview.getContext('2d',{willReadFrequently:true})
+ const draw=()=>ctx.drawImage(img,0,0,preview.width,preview.height)
+ draw()
+ read.disabled=false
  const picker=box.querySelector('[name=guideClass]')
- for(const el of box.querySelectorAll('input,select'))el.onchange=()=>{review.replaceChildren();status.textContent=''}
+ picker.onchange=()=>{review.replaceChildren();draw();if(picker.value)read.onclick()}
  read.onclick=()=>{
  if(!picker.value){status.textContent='Select a class to confirm the guide destination.';picker.focus();return}
  const id=Number(picker.value),job=settings.jobs[id]
  const data=catalog[job.name.replace(/^BowMaster$/i,'Bow Master')]
  const groups=data?[...data.skill.slice(0,2),...data.mastery,...data.boost,...data.common.slice(0,2),data.skill[2],data.common[2]]:[]
  const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc(groups[i]?.map(g=>g.name).join(' / ')||s)+'</option>').join('')
-  const [cols,rows,last]=Array.from(box.querySelectorAll('input'),el=>+el.value),count=(rows-1)*cols+(last||cols)
-  const mode=box.querySelector('section select').selectedIndex
-  if(![cols,rows,last].every(Number.isInteger)||cols<1||rows<1||last<0||last>cols||count>360){status.textContent='Check the grid dimensions. The maximum is 360 tiles.';return}
-  const w=(end[0]-start[0])/cols,h=(end[1]-start[1])/rows
-  if(Math.min(w,h)<10){status.textContent='Select a larger grid or reduce the row and column counts.';return}
+  draw()
+  const positions=detectTiles(ctx.getImageData(0,0,preview.width,preview.height)),count=positions.length
+  if(!count||count>360){status.textContent='Could not isolate a guide of up to 360 tiles. Try a tighter crop with visible gaps between icons.';return}
+  ctx.strokeStyle='#42fac9'
+  for(const pos of positions)ctx.strokeRect(...pos)
   const readLevel=levelReader(),tiles=[],clusters=[]
   const memoryKey='guideIcons:'+id
   let learned=[]
@@ -282,7 +332,7 @@ async function imageGuide(file,initial){
    row.innerHTML='<b>#'+(n+1)+'</b> <canvas width="64" height="64" style="vertical-align:middle"></canvas> <input aria-label="Level '+(n+1)+'" type="number" min="1" max="30" placeholder="Lv." style="width:76px"><select aria-label="Skill '+(n+1)+'" style="width:100%">'+options+'</select>'
    grid.append(row)
    const tile=row.querySelector('canvas').getContext('2d',{willReadFrequently:true}),skill=row.querySelector('select'),level=row.querySelector('input')
-   tile.drawImage(img,start[0]+n%cols*w,start[1]+Math.floor(n/cols)*h,w,h,0,0,64,64)
+   tile.drawImage(img,...positions[n].map(v=>v/scale),0,0,64,64)
    const pixels=tile.getImageData(16,16,32,24).data
    const signature=[]
    for(let y=0;y<24;y+=3)for(let x=0;x<32;x+=4)for(let c=0;c<3;c++){
@@ -294,25 +344,18 @@ async function imageGuide(file,initial){
    if(!group){clusters.push(signature);group=signature}
    const match=learned.find(g=>distance(g.signature,group)<14)
    if(match)skill.value=String(match.id)
-   level.value=mode===0?readLevel(tile):''
-   tiles.push({skill,level,group,row})
+   const note=document.createElement('small')
+   row.append(note)
+   const entry={skill,level,group,row,note,badge:readLevel(tile)}
+   tiles.push(entry)
+   level.oninput=()=>{entry.manual=!!level.value;note.textContent='Edited'}
+   level.onchange=()=>fillLevels(tiles)
    skill.onchange=()=>{
     for(const t of tiles)if(t.group===group&&!t.skill.value)t.skill.value=skill.value
-    const seen={}
-    for(const t of tiles){
-     const key=t.skill.value
-     t.level.disabled=key==='-1'
-     if(!key||key==='-1')continue
-     t.level.max=cap(+key)
-     if(mode===1)t.level.value=(seen[key]||0)+1
-     seen[key]=+t.level.value
-    }
+    fillLevels(tiles)
    }
   }
-  if(tiles.some(t=>t.skill.value)){
-   tiles.find(t=>t.skill.value).skill.onchange()
-   status.textContent+=' · Check suggested skills from previous imports.'
-  }
+  fillLevels(tiles)
   const publish=document.createElement('button'),msg=document.createElement('p')
   publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
   review.append(msg,publish)
