@@ -9,7 +9,7 @@ const epic={name:'Epic Adventure',lasts:60,every:120,dmg:10}
 const goddess={name:'Maple World Goddess\'s Blessing',lasts:60,every:120,dmg:20,note:'Its extra main stat is not counted.'}
 const aura={name:'Weapon Aura',lasts:120,every:120,ied:16,fd:6}
 const classes={
- 'Bow Master':{main:'DEX',second:'STR',attack:'Attack',bonuses:[
+ Bowmaster:{main:'DEX',second:'STR',attack:'Attack',bonuses:[
   {name:'Vicious Shot',lasts:30,every:120,critRateToDamage:50},
   {name:'Quiver Barrage',lasts:40,every:120,attackPct:20,fd:15},
   {name:'Concentration',lasts:40,every:120,attackFlat:50,boss:20,note:'Hyper skill.'},
@@ -20,7 +20,7 @@ const classes={
   aura,
   {name:'Instinctual Combo',lasts:20,every:120,attackPct:13,boss:13,fd:13},
   {name:'Cry Valhalla',lasts:30,every:120,attackFlat:50},
-  {name:'Advanced Combo: Boss Rush',average:1,boss:20,off:true,note:'Hyper skill, at 10 combo orbs. Turn on if you use it.'},
+  {name:'Advanced Combo: Boss Rush',average:1,boss:20,off:true,note:'Hyper skill, at 10 combo orbs. Turn it on if you use it.'},
   goddess,epic]},
  Paladin:{main:'STR',second:'DEX',attack:'Attack',bonuses:[
   aura,
@@ -30,7 +30,7 @@ const classes={
   {name:'Smokescreen',lasts:30,every:120,critDamage:22,fd:12,note:'Includes Advanced Dark Sight.'},
   {name:'Last Resort, stage 2',lasts:15,every:60,fd:24},
   {name:'Silent Void',lasts:30,every:120,dmg:10},
-  {name:'Steal',average:1,attackFlat:30,note:'From potions stolen from the boss, which last 3 min. Assumed active all fight. Turn off if you leave them on the ground.'},
+  {name:'Steal',average:1,attackFlat:30,note:'Attack buff from potions stolen from the boss. It lasts 3 min, so it is assumed active all fight. Turn it off if you leave the potions on the ground.'},
   goddess,epic]},
  Kanna:{main:'INT',second:'LUK',attack:'Magic ATT',bonuses:[
   {name:'Tengu on the field',lasts:25,every:60,ied:30,boss:30},
@@ -53,7 +53,7 @@ const upTo=(n,f)=>Array.from({length:n},(_,i)=>f(i+1))
 const links=[
  {key:'empirical',name:'Empirical Knowledge',owner:'Explorer Magician',b:{dmg:upTo(9,l=>3*Math.ceil(l/2)),ied:upTo(9,l=>3*Math.ceil(l/2))},average:1,note:'Counted at 3 stacks, against the boss.'},
  {key:'curiosity',name:'Adventurer\'s Curiosity',owner:'Explorer Bowman',p:{critRate:[3,4,6,7,9,10,12,13,15]},note:'Crit rate only counts through Vicious Shot, because we assume 100% crit rate.'},
- {key:'cunning',name:'Thief\'s Cunning',owner:'Explorer Thief',b:{dmg:upTo(9,l=>3*l)},lasts:10,every:20,note:'After debuffing the boss. 10 sec, then 20 sec cooldown.'},
+ {key:'cunning',name:'Thief\'s Cunning',owner:'Explorer Thief',b:{dmg:upTo(9,l=>3*l)},lasts:10,every:20,note:'Lasts 10 sec after you debuff the boss, with a 20 sec cooldown.'},
  {key:'pirate',name:'Pirate\'s Blessing',owner:'Explorer Pirate',p:{allFlat:upTo(9,l=>10+10*l)},note:'Counted as stats not affected by %.'},
  {key:'cygnus',name:'Cygnus Blessing',owner:'Cygnus Knights',p:{attackFlat:upTo(15,l=>5+2*l)}},
  {key:'lightwash',name:'Light Wash',owner:'Luminous',p:{ied:[10,15,20]}},
@@ -62,7 +62,7 @@ const links=[
  {key:'fury',name:'Fury Unleashed',owner:'Demon Slayer',p:{boss:[10,15,20]}},
  {key:'wildrage',name:'Wild Rage',owner:'Demon Avenger',p:{dmg:[5,10,15]}},
  {key:'rhinne',name:'Rhinne\'s Blessing',owner:'Zero',p:{ied:[2,4,6,8,10,15]}},
- {key:'prepare',name:'Time to Prepare',owner:'Kain',b:{dmg:[9,17,25]},lasts:20,every:40,note:'After 5 stacks. 20 sec, then 40 sec cooldown.'},
+ {key:'prepare',name:'Time to Prepare',owner:'Kain',b:{dmg:[9,17,25]},lasts:20,every:40,note:'Lasts 20 sec after 5 stacks, with a 40 sec cooldown.'},
  {key:'unfair',name:'Unfair Advantage',owner:'Cadena',b:{dmg:[3,6,9]},average:1,note:'Only the bonus against debuffed enemies is counted. Bosses are usually higher level than you.'},
  {key:'terms',name:'Terms and Conditions',owner:'Angelic Buster',b:{dmg:[30,45,60]},lasts:10,every:[90,60,60],note:'Assumed to be used at the start of each burst.'},
  {key:'judgment',name:'Judgment',owner:'Kinesis',p:{critDamage:[2,4,6]}},
@@ -73,7 +73,7 @@ const links=[
  {key:'nature',name:'Nature\'s Friend',owner:'Lara',p:{dmg:[3,5,7]}},
  {key:'bravado',name:'Bravado',owner:'Hoyoung',p:{ied:[5,10,15]},note:'Its damage bonus against full-HP enemies is not counted.'},
  {key:'moonlit',name:'Moonlit Blade Learnings',owner:'Hayato',p:{critDamage:[3,5,7]},note:'Needs 100% crit rate and 50% crit damage.'},
- {key:'elementalism',name:'Elementalism',owner:'Kanna',b:{dmg:[10,15,20]},average:.5,note:'12 sec after 40 attack skill uses. Half the time is our estimate.'},
+ {key:'elementalism',name:'Elementalism',owner:'Kanna',b:{dmg:[10,15,20]},average:.5,note:'Lasts 12 sec after 40 attack skill uses. We estimate it is active half the time.'},
  {key:'focus',name:'Focus Spirit',owner:'Lynn',p:{boss:[4,7,11],critRate:[4,7,10]}},
  {key:'qi',name:'Qi Cultivation',owner:'Mo Xuan',p:{boss:[2,4,6]},b:{boss:[6,12,18]},average:1,note:'Stacks counted at 6, which needs nonstop attacks on the boss.'},
  {key:'guiding',name:'Guiding Stars',owner:'Sia Astelle + Erel Light',p:{critDamage:[1,2,3,4,5,6]}}
@@ -158,6 +158,7 @@ function damage(s,defense){
 // A line can also hold timed changes, which count only while active (link skill buffs).
 function compute(stats,bonuses,defense,burst,boosted=50,list=lines){
  const base={...stats,fd:1},states=[],node=bonuses.find(b=>b.boostedOnly),part=node?boosted/100:0
+ if(!(damage(base,defense)>0))return null
  const timed=bonuses.filter(b=>!b.boostedOnly)
  for(let t=0;t<CYCLE;t++)states.push(applyAll(base,timed,t))
  const before=states.map(s=>damage(s,defense)),sum=list=>list.reduce((x,y)=>x+y,0)
@@ -171,6 +172,7 @@ function compute(stats,bonuses,defense,burst,boosted=50,list=lines){
  return list.map(l=>({...l,gain:gain(l),best:l.best?gain(l.best):null}))
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+// Matches class names whatever their spacing, so saves from before the Bowmaster rename still load.
 const classFor=name=>Object.keys(classes).find(x=>x.toLowerCase().replace(/ /g,'')===String(name||'').toLowerCase().replace(/ /g,''))
 const effects=b=>[
  b.dmg&&'+'+b.dmg+'% damage',b.boss&&'+'+b.boss+'% boss damage',b.attackPct&&'+'+b.attackPct+'% attack',b.attackFlat&&'+'+b.attackFlat+' attack',
@@ -180,14 +182,15 @@ const effects=b=>[
 ].filter(Boolean).join(', ')
 const uptime=b=>b.boostedOnly?'boosted skills only':b.average===1||b.lasts>=b.every?'always on':b.average?'about '+Math.round(b.average*100)+'% of the time':b.lasts+' of every '+b.every+' sec'
 function bonusList(cls,v){
- const c=classes[cls],off=v.cls===cls&&Array.isArray(v.off)?v.off:c.bonuses.filter(b=>b.off).map(b=>b.name)
+ const c=classes[cls],off=classFor(v.cls)===cls&&Array.isArray(v.off)?v.off:c.bonuses.filter(b=>b.off).map(b=>b.name)
  return c.bonuses.map((b,i)=>'<label class="statBonus"><input type="checkbox" name="bonus'+i+'" '+(off.includes(b.name)?'':'checked')+'><span><b>'+esc(b.name)+'</b>'+esc(effects(b)+' · '+uptime(b))+(b.note?'<small>'+esc(b.note)+'</small>':'')+'</span></label>').join('')+(c.missing?'<p>'+esc(c.missing)+'</p>':'')
 }
 function linkInputs(v){
  const levels=v.links||{}
  return links.map(l=>{
-  const top={...levelOf(l.p,l.max),...levelOf(l.b,l.max)}
-  const when=l.b?' · '+(l.average===1?'always on':l.average?'about '+Math.round(l.average*100)+'% of the time':l.lasts+' of every '+at([].concat(l.every),[].concat(l.every).length)+' sec'):''
+  const top=levelOf(l.p,l.max)
+  for(const [k,x] of Object.entries(levelOf(l.b,l.max)))top[k]=(top[k]||0)+x
+  const when=l.b?' · '+uptime(timing(l,l.max)):''
   return '<label class="statLink"><span><b>'+esc(l.name)+'</b><small>'+esc(l.owner+' · Lv '+l.max+': '+effects(top)+when)+'</small>'+(l.note?'<small>'+esc(l.note)+'</small>':'')+'</span><select name="link_'+l.key+'">'+
    Array.from({length:l.max+1},(_,i)=>'<option value="'+i+'" '+((levels[l.key]|0)===i?'selected':'')+'>'+(i?'Lv '+i:'None')+'</option>').join('')+'</select></label>'
  }).join('')
@@ -198,22 +201,23 @@ function statInputs(cls,v){
  return fields.map(input).join('')
 }
 function page(a,jobName){
- const v=a.statTest||{},cls=classes[v.cls]?v.cls:classFor(jobName)||'Bow Master'
+ const v=a.statTest||{},cls=classFor(v.cls)||classFor(jobName)||'Bowmaster'
  return '<div class="bossGrid" id="statValues"><article><h2>Your stats</h2><p>Copy these from your detailed stat window. Hover a stat to see its base, % and unaffected parts. Keep permanent buffs on and leave the timed buffs listed below off.</p><form id="statForm">'+
  '<label>Class<select name="cls">'+Object.keys(classes).map(x=>'<option '+(x===cls?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label><div data-stats>'+statInputs(cls,v)+'</div>'+
  '<label>Boss defense<select name="defense">'+[300,380].map(d=>'<option value="'+d+'" '+(+v.defense===d?'selected':'')+'>'+d+'%</option>').join('')+'</select></label>'+
  '<h3>Class bonuses</h3><div data-bonuses>'+bonusList(cls,v)+'</div>'+
- '<label>Damage from boosted skills (%)<input type="number" step="any" min="0" max="100" name="boosted" value="'+esc(v.boosted??50)+'" required></label><p>Add up the Battle Analysis shares of skills with a V Matrix boost. These are usually your 4th job attacks. 50% is only a starting guess.</p>'+
- '<details '+(Object.values(v.links||{}).some(Number)?'open':'')+'><summary>Link skills (optional)</summary><p>Your current link levels, from the Link Skill window. Links you leave at None are shown as new links.</p><div data-links>'+linkInputs(v)+'</div></details>'+
- '<details '+(v.burst?'open':'')+'><summary>Burst damage (optional)</summary><p>Share of your damage dealt in the first 30 seconds of a two-minute rotation, from Battle Analysis. Left blank, skills are assumed to hit equally hard all the time, which undervalues burst.</p><label>First 30 seconds (%)<input type="number" step="any" min="1" max="99" name="burst" value="'+esc(v.burst)+'"></label></details>'+
- '<button class="cta">'+(a.name?'Calculate & save':'Calculate')+'</button><p role="status"></p></form></article><div><article id="statResult" aria-live="polite"></article><article><details><summary>How stat values work</summary><p>Each line shows how much your total damage would rise if you added it. Bonuses your stat window leaves out are applied only while they are active, then averaged over two minutes.</p><p>Apart from V Matrix boosts, only bonuses that affect all your skills are counted. Other bonuses on single skills, Legion, potions and party buffs are not. Link skills are counted at the levels you enter. Skills are assumed to be max level. Not tested against in-game damage yet, so treat results as estimates.</p><p>Skill and <a href="https://maplestorywiki.net/w/Link_Skill">link skill</a> values from the <a href="https://maplestorywiki.net/w/MapleStory_Wiki">MapleStory Wiki</a>, checked December 20, 2026.</p></details></article></div></div>'
+ '<label>Damage from boosted skills (%)<input type="number" step="any" min="0" max="100" name="boosted" value="'+esc(v.boosted??50)+'" required></label><p>Add up the Battle Analysis shares of skills with a V Matrix boost. These are usually your 4th-job attacks. The default of 50% is only a starting guess.</p>'+
+ '<details '+(Object.values(v.links||{}).some(Number)?'open':'')+'><summary>Link skills (optional)</summary><p>Enter your current link levels from the Link Skill window. Links left at None are shown as new links.</p><div data-links>'+linkInputs(v)+'</div></details>'+
+ '<details '+(v.burst?'open':'')+'><summary>Burst damage (optional)</summary><p>The share of your damage dealt in the first 30 seconds of a two-minute rotation, from Battle Analysis. If you leave this blank, skills are assumed to hit equally hard all the time, which undervalues burst.</p><label>First 30 seconds (%)<input type="number" step="any" min="1" max="99" name="burst" value="'+esc(v.burst)+'"></label></details>'+
+ '<button class="cta">'+(a.name?'Calculate & save':'Calculate')+'</button><p role="status"></p></form></article><div><article id="statResult" aria-live="polite"></article><article><details><summary>How stat values work</summary><p>Each line shows how much your total damage would rise if you added it. Bonuses your stat window leaves out are applied only while they are active, then averaged over two minutes.</p><p>Apart from V Matrix boosts, only bonuses that affect all your skills are counted. Other bonuses on single skills, Legion, potions and party buffs are not. Link skills are counted at the levels you enter. Skills are assumed to be max level. Results have not been tested against in-game damage yet, so treat them as estimates.</p><p>Skill and <a href="https://maplestorywiki.net/w/Link_Skill">link skill</a> values come from the <a href="https://maplestorywiki.net/w/MapleStory_Wiki">MapleStory Wiki</a>, checked December 20, 2026.</p></details></article></div></div>'
 }
 function show(out,v){
- if(!v||!classes[v.cls]){out.innerHTML='<small>STAT VALUES</small><h2>Which stats are worth the most?</h2><p>Enter your stats to see how much damage each line adds, including your class bonuses.</p>';return}
+ v=v&&{...v,cls:classFor(v.cls)}
+ if(!v?.cls){out.innerHTML='<small>STAT VALUES</small><h2>Which stats are worth the most?</h2><p>Enter your stats to see how much damage each line adds, including your class bonuses.</p>';return}
  const s=Object.fromEntries(fields.map(([k])=>[k,+v[k]||0])),pairs=classes[v.cls].pairs||1,levels=v.links||{},buffs=linkBuffs(levels,pairs)
  const on=[...classes[v.cls].bonuses.filter(b=>!(v.off||[]).includes(b.name)),...buffs],args=[+v.defense,+v.burst||0,+(v.boosted??50)]
  const rows=compute(s,on,...args),plain=compute(s,buffs,+v.defense,0),linkRows=compute(s,on,...args,linkLines(levels,pairs))
- if(!rows||!plain){out.innerHTML='<small>STAT VALUES</small><h2>No damage with these stats</h2><p>Check your attack, main stat and ignore defense.</p>';return}
+ if(!rows||!plain){out.innerHTML='<small>STAT VALUES</small><h2>No damage with these stats</h2><p>Check your attack and main stat. At 300% boss defense, you need more than 66.7% ignore defense to deal damage, and at 380% more than 73.7%.</p>';return}
  const list=rows.map((r,i)=>({...r,plain:plain[i].gain})).sort((x,y)=>y.gain-x.gain),top=list[0].gain
  out.innerHTML='<small>STAT VALUES · '+esc(v.cls.toUpperCase())+' · '+(+v.defense)+'% DEFENSE</small><h2>Damage gained per line</h2>'+list.map(r=>'<div class="bossLine"><b>'+esc(r.name)+'</b><strong>+'+r.gain.toFixed(2)+'%</strong><div><i style="width:'+Math.max(0,100*r.gain/top)+'%"></i></div><span>Without class bonuses: +'+r.plain.toFixed(2)+'%</span></div>').join('')+linkResults(linkRows)
 }

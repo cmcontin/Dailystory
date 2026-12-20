@@ -792,7 +792,7 @@ function scoreBind(){
 
 // Site updates ship with the code. Guide updates come from the published changelog.
 const siteUpdates=[
- {version:'Site update: stat values',date:'2026-12-20',notes:'New stat value calculator on the HEXA Score page. Enter your stats to see how much damage each stat line adds, including class bonuses for all six classes and V Matrix boosts. Optional: enter your link skill levels to see which link to level next, and your burst share from Battle Analysis. Values come from the MapleStory Wiki and have not been tested against in-game damage yet, so treat them as estimates.'}
+ {version:'Site update: stat values',date:'2026-12-20',notes:'New stat value calculator on the HEXA Score page. Enter your stats to see how much damage each stat line adds, including class bonuses for all six classes and V Matrix boosts. You can also enter your link skill levels to see which link to level next, and your burst share from Battle Analysis for more accurate results. Values come from the MapleStory Wiki and have not been tested against in-game damage yet, so treat them as estimates.'}
 ]
 function openChanges(){
  const box=root.querySelector('#changes')
