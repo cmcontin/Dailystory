@@ -380,8 +380,37 @@ function assignReviewSkill(tiles,entry,bulk){
  fillLevels(tiles)
 }
 let iconBundle
+function loadGuideIcons(){
+ return iconBundle??=fetch('/guide-icons.json').then(r=>r.json()).catch(()=>{iconBundle=null;return {}})
+}
+function skillLegend(job,groups){
+ const legend=document.createElement('details')
+ legend.className='guideLegend'
+ legend.open=window.matchMedia('(min-width: 760px)').matches
+ legend.innerHTML='<summary>'+esc(job.name)+' · Skill Legend</summary><div class="legendList" tabindex="0" aria-label="Class skill icons"></div>'
+ const list=legend.querySelector('.legendList'),images=[]
+ for(const [id,title] of skills.entries()){
+  const entries=groups[id]||[]
+  const group=document.createElement('div')
+  const label=document.createElement('strong')
+  label.textContent=title+(id===10?' · Skip / Farming':'')
+  group.append(label)
+  for(const item of entries){
+   const line=document.createElement('div'),icon=document.createElement('img'),name=document.createElement('span')
+   icon.width=icon.height=28;icon.alt='';icon.referrerPolicy='no-referrer'
+   icon.onerror=()=>{icon.hidden=true}
+   name.textContent=item.name+(item.alternate?' (alternate)':'')
+   line.append(icon,name);group.append(line);images.push({icon,item})
+  }
+  list.append(group)
+ }
+ loadGuideIcons().then(local=>{
+  for(const {icon,item} of images)icon.src=kannaArt[item.icon]||local[item.icon]||item.icon
+ })
+ return legend
+}
 async function wikiSamples(groups){
- const local=await (iconBundle??=fetch('/guide-icons.json').then(r=>r.json()).catch(()=>{iconBundle=null;return {}}))
+ const local=await loadGuideIcons()
  const samples=[]
  await Promise.allSettled(groups.flatMap((group,id)=>(group||[]).map(async item=>{
   let image
@@ -475,7 +504,7 @@ function manualStatPanel(review,count){
 }
 async function imageGuide(file,initial){
  const box=document.createElement('dialog')
- box.style.width='min(960px,95vw)'
+ box.style.width='min(1190px,96vw)'
  document.body.append(box)
  box.onclose=()=>box.remove()
  box.innerHTML='<h2>Import Guide Image</h2><label>Confirm Class<select required name="guideClass"><option value="">Select the class shown in the image…</option>'+settings.jobs.map((j,n)=>'<option value="'+n+'">'+esc(j.name)+(n===initial?' (currently selected)':'')+'</option>').join('')+'</select></label><p>Confirm the class to scan the image. Check the highlighted tiles before publishing. For best results, use a screenshot of just the guide.</p><canvas style="width:100%;max-height:38vh;object-fit:contain"></canvas><section><button class="cta">Scan Image</button> <button>Cancel</button></section><div role="status"></div><div class="review"></div>'
@@ -524,7 +553,22 @@ async function imageGuide(file,initial){
   bulkLabel.className='quest'
   bulkLabel.innerHTML='<input type="checkbox"> Also fill unassigned tiles with the same icon'
   const bulk=bulkLabel.querySelector('input')
-  review.append(bulkLabel,grid)
+  const layout=document.createElement('div')
+  layout.className='guideLayout'
+  const style=document.createElement('style')
+  style.textContent=`
+   .guideLayout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+   .guideLayout .guideLegend{position:sticky;top:0;z-index:2;margin:0;padding:0;border:1px solid #36496b;border-radius:12px;background:#101c33;color:#edf3ff;overflow:hidden}
+   .guideLegend summary{padding:12px;font-weight:700;font-size:14px;cursor:pointer;background:#192b49}
+   .guideLegend .legendList{max-height:calc(85vh - 128px);overflow:auto;padding:0 11px 10px}
+   .legendList>div{padding:8px 0;border-bottom:1px solid #2c3d59}
+   .legendList strong{font-size:12px;color:#9fc6ff}
+   .legendList>div>div{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+   .legendList img{flex:none;width:28px;height:28px}
+   @media(max-width:759px){.guideLayout{grid-template-columns:minmax(0,1fr)}.guideLegend .legendList{max-height:30vh}}
+  `
+  layout.append(skillLegend(job,groups),grid)
+  review.append(bulkLabel,style,layout)
   let hint='Checking icons…'
   const updateStatus=()=>{status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. '+hint}
   for(let n=0;n<count;n++){
