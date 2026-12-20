@@ -249,7 +249,8 @@ html+='<hr><b>'+esc(!i?'5K Monster Quest':i&&x.name==='None'?'No Dungeon':x.name
 html+='<hr><b>This Week’s Rewards</b>'+amount(weeklyE,weeklyF)
 html+='</article>'+historyPanel(list)
 }
-html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update Levels',40):'')+'</div>'
+const showVersion=a.job===2&&!paths[2]&&!a.custom
+html+='</div><div class="board"><article><div class="nodehead"><h2 class="grow">HEXA Matrix</h2>'+ (a.matrixReady?btn('Update Levels',40):'')+(showVersion?'<small style="text-align:right">Guide · GMS v.273</small>':'')+'</div>'
 const editingLevels=!a.matrixReady||editingMatrix===a
 const nodeName=i=>esc(groups[i]?.[0]?.name||skills[i])
 const art=i=>wikiIcon(groups[i]?.[0],settings.jobs[a.job].icons[i]||'◇')
@@ -290,7 +291,7 @@ available=left;count++
 }
 }else html+='<p>'+(pathForClass.length?'All milestones reached.':'No bossing guide has been added for this class yet.')+'</p>'
 if(!editingLevels){
-html+='<p>'+(a.custom?'Your Custom Order':a.job===2&&!paths[2]?'PLUMBOT · GMS v.273 · Heroic 270+ · ~12s Silent Void lead-in':'Bossing Guide')+'</p>'
+if(!showVersion)html+='<p>'+(a.custom?'Your Custom Order':'Bossing Guide')+'</p>'
 }
 for(const [title,ids] of [['Skill',[0,1,12]],['Mastery',[2,3,4,5]],['Boost',[6,7,8,9]],['Common',[11,13]],['HEXA Stat',[14,15,16]]]){
 html+='<h3>'+title+'</h3><div class="nodes">'+ids.map(i=>'<div class="node '+(!editingLevels&&i===focus?'priority':'')+'"><div class="nodehead">'+art(i)+'<div class="grow"><b>'+nodeName(i)+'</b><small>'+ (groups[i]?.slice(1).map(x=>esc(x.name)).join(' / ')||skills[i])+'</small></div>'+(editingLevels?'<input aria-label="'+nodeName(i)+' level" required type="number" min="0" max="'+cap(i)+'" name="level'+i+'" value="'+a.l[i]+'">':'<b>'+a.l[i]+' / '+cap(i)+'</b>')+'</div>'+(editingLevels?'':'<progress value="'+a.l[i]+'" max="'+cap(i)+'"></progress>')+'</div>').join('')+'</div>'
