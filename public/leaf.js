@@ -381,6 +381,46 @@ function guideList(){
  })
  return '<h3>Classes with Guides</h3>'+items.join('')
 }
+function mergeStatTargets(tiles,targets){
+ const steps=[]
+ for(let pos=0;pos<=tiles.length;pos++){
+  if(pos)steps.push({...tiles[pos-1],source:'tile '+pos})
+  for(const t of targets)if(t.after===pos)steps.push({...t,source:skills[+t.skill.value]})
+ }
+ return steps
+}
+function manualStatPanel(review,count){
+ const panel=document.createElement('fieldset')
+ panel.innerHTML='<label class="quest"><input type="checkbox"> Enter HEXA Stat Manually</label><div hidden><p>For each missing core, enter the image tile number it should follow. Use 0 to place it first. Leave the position blank to omit that core. Cores at the same position follow numerical order.</p></div>'
+ const toggle=panel.querySelector('input'),fields=panel.querySelector('div')
+ toggle.onchange=()=>{fields.hidden=!toggle.checked}
+ const controls=[14,15,16].map(id=>{
+  const row=document.createElement('div')
+  row.className='line'
+  row.innerHTML='<b class="grow">'+skills[id]+'</b><label>After Tile #<input type="number" min="0" max="'+count+'" placeholder="Omit" style="width:90px"></label><label>Target Level<input type="number" min="1" max="20" value="20" style="width:90px"></label>'
+  fields.append(row)
+  const [position,level]=row.querySelectorAll('input')
+  return {skill:{value:String(id)},position,level,row}
+ })
+ review.append(panel)
+ return (tiles,msg)=>{
+  if(!toggle.checked)return []
+  const targets=[]
+  for(const t of controls){
+   const p=t.position
+   if(!p.checkValidity()){
+    msg.textContent='Enter a whole tile number from 0 to '+count+'.';p.focus();return null
+   }
+   if(!p.value)continue
+   if(tiles.some(tile=>tile.skill.value===t.skill.value)){
+    msg.textContent=skills[+t.skill.value]+' is already assigned in the image. Clear its manual position or skip the image tile.';p.focus();return null
+   }
+   targets.push({...t,after:+p.value})
+  }
+  if(!targets.length){msg.textContent='Enter a position for at least one core or uncheck manual entry.';controls[0].position.focus();return null}
+  return targets
+ }
+}
 async function imageGuide(file,initial){
  const box=document.createElement('dialog')
  box.style.width='min(960px,95vw)'
@@ -426,6 +466,7 @@ async function imageGuide(file,initial){
   }
   review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Selecting a skill updates matching tiles and hides it from other dropdowns. Clear the selection to release it. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
   status.textContent=count+' tiles · '+job.name
+  const readStats=manualStatPanel(review,count)
   const grid=document.createElement('div')
   grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px'
   review.append(grid)
@@ -481,17 +522,20 @@ async function imageGuide(file,initial){
   review.append(msg,publish)
   publish.onclick=async()=>{
    const path=[],seen={}
-   for(const [n,t] of tiles.entries()){
+   const targets=readStats(tiles,msg)
+   if(!targets)return
+   for(const t of mergeStatTargets(tiles,targets)){
     if(t.skill.value==='-1')continue
     const key=+t.skill.value,g=+t.level.value
     if(!t.skill.value||!Number.isInteger(g)||g<1||g>cap(key)||g<=(seen[key]||0)){
-     msg.textContent='Check tile '+(n+1)+'. Choose a skill and an increasing target level, or skip the tile.'
+     msg.textContent=t.position?'Enter a level from 1 to 20 for '+t.source+'.':'Check '+t.source+'. Choose a skill and an increasing target level, or skip the tile.'
      t.row.style.borderColor='#ff9862';(t.skill.value?t.level:t.skill).focus();return
     }
     seen[key]=g;path.push([key,g])
    }
+   if(path.length>360){msg.textContent='The guide can contain up to 360 milestones including HEXA Stat.';return}
    if(!path.length){msg.textContent='Include at least one milestone.';return}
-   if(!admin||playerView||!confirm('Replace the default '+job.name+' guide with '+path.length+' milestones? Character levels and custom orders will stay unchanged.'))return
+   if(!admin||playerView||!confirm('Replace the default '+job.name+' guide with '+path.length+' milestones? '+targets.map(t=>skills[+t.skill.value]+' to level '+t.level.value+' '+(t.after?'after tile #'+t.after:'at the start')+'. ').join('')+'Character levels and custom orders will stay unchanged.'))return
    picker.disabled=true;publish.disabled=true;cancel.disabled=true;read.disabled=true;box.oncancel=e=>e.preventDefault()
    try{
     if(!(await fetch('/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,path})})).ok)throw Error()
