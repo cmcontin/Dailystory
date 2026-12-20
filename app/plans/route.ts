@@ -8,7 +8,16 @@ async function owner(){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.email.toLowerCase()))
  return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')==='7d528f0224a0192d4b6faadcd77dfeb63796ddd9176c41cf0c2f8f79ad8668c1'
 }
-export async function GET(){
+export async function GET(req:Request){
+ const icon=new URL(req.url).searchParams.get('icon')
+ if(icon!==null){
+  if(!/^https:\/\/media\.maplestorywiki\.net\/yetidb\/Skill_[a-zA-Z0-9_%.()'!-]{1,220}\.png$/.test(icon)||/%2f|%5c/i.test(icon))return new Response(null,{status:400})
+  try{
+   const image=await fetch(icon,{redirect:'error',signal:AbortSignal.timeout(4200)})
+   if(image.ok&&image.headers.get('content-type')?.startsWith('image/png'))return new Response(image.body,{headers:{'Content-Type':'image/png','Cache-Control':'private, max-age=604800'}})
+  }catch{}
+  return new Response(null,{status:502})
+ }
  const rows=await getDb().select().from(plans)
  return Response.json({admin:await owner(),paths:Object.fromEntries(rows.map(r=>[r.id,JSON.parse(r.data)]))},{headers:{'Cache-Control':'private, no-store'}})
 }
