@@ -313,6 +313,40 @@ function lowerLeftBadge(data,width,height){
  return b<6&&one*10+two<=30?one*10+two:one
 }
 
+// Centered numeric captions under icons. Keys are binary glyph masks.
+const belowExamples=Object.entries({"003f807ff83fff8ffff8ffff8ffff8c1ff801ff801ff801ff801ff801ff801ff801fff01ff8":1,"fffe0ffff0ffffcffffc001fc001fc007fc01ff001ff007fe00ff803fffffffffffffffffff":2,"3ffe0ffffcffffcfffff001ff001ff001fc007fc01ff007fe00ffe03ffff3ffff3ffff3ffff":2,"07ff83fffc3fffcff0ffff07fff07f3ffff3ffff1ffff0007f000ff383fc3fffc3fff83ff80":9,"001ff03fff1fffffffffffffffffffe07ff007ff007ff007ff007ff007ff007ff007ff007ff":1,"3fffc3fffc3ffff3fff03f8003f8003fff03fffc3ffff001ff0007f001fffffffffffcffff0":5,"003f807fff3fffffffffffffffffffc1ff801ff801ff801ff801ff801ff801ff801ff801ff8":1,"3fffc3ffff3ffff3fffc3f8003f8003fff03fffc3ffff001ff0007f001fffffffffffcffff0":5,"1ffe03fff8ffffcfe0fffe0fffe0fffffff3ffff1ffff000ff000fc38ffc3fff83fff83ff80":9,"003ff01fff3ffffffffffffffffffff9fff01fff01fff01fff01fff01fff01fff01fff01fff":1,"3fff03fffc3ffff381ff001ff001ff0fffc0fff00fffc001ff0007f001ff3ffffffffc3fff0":3,"0c1f83e7fe7e7fefcf9ffcf8efc7de9c7fc1c3fc1c3fe1c79f1cf1f1cf9f1cfff1c7fe1c3fc":18,"07ff83fffc3ffffff0ffff07fff07f3ffff3ffff1ffff0007f000ff383fc3fffc3fff83ff80":9,"01ffc07fff1fffc3ff043f0003f000ffff8ffffffffffff07fff07f3f07f3ffff1fffc07ff8":6,"3fff03fffc3ffff301ff001ff001ff0fffc0fff00fffc001ff0007f001ff3ffffffffc3fff0":3,"7e0f8ff1fcff3feffb8e07b8f07b8f073ff0f1ff1e0ff3e00f3e00e7f93e7f9fc7f9f87f9f8":29,"1ffe03fff8ffffcfe0fcfe0fffe0fffffff3ffff1ffff000ff000fc20ffc3fff83ffe03ff80":9,"0e0fc1e3fe7e7fffe78ffe78ffe7ffde3fe1e3fe1e3ff1e79f1e78f1e78f1e7ff1e7fe1e1fc":18,"003f807ff83fff8fffffffff8ffff8c1ff801ff801ff801ff801ff801ff801ff801ff801ff8":1,"00fc003fc003f0007f0007e001fef81f9f83f9f83f1f8fffffffffffffff001f8001f8001f8":4,"fffc0ffffcffffff03ff003ff003ff3fffc3fff03fffc003ff000ff000fffffffffffcffff0":3,"fffe0ffff0ffffcf07fc001fc007fc3fff03fff03fffc001ff001ff001fffffffffffcffff0":3,"01fc001f8003f8003e000fe000fdf81fdf81f9f87f9f87fffefffffffffe001f8001f8001f8":4,"fffe0ffff0ffffcf07fc001fc007fc3fff03fff03fffc001ff0007f001fffffffffffcffff0":3,"0c1f83e3fe7c7fefef9ffcf8efe7de9c7fc1c3fc1c3fe1c79f1ef1f1cf9f1cffe1c7fe1c3fc":18,"01ffc1fffc3fffc3ff04ff000fe000ffff8ffffcffffffe0fffe07fff0ff3fffc1fffc07ff8":6,"7f3fffffffffffffffff03c1f03c1e03c3e07c3e0f83c1f07c3e07c7fc787fcf87fcf87fdf0":27,"0c0f03e3fc7e7fefe7fefef9ffcf9f9cf9f1cf9f1cf9f1cf9f1cf9f1c7fe1c7fe1e3fc1c1f8":10,"3fffc3fffc3fffc3fff0ff800ff800fffe0ffffcffffc001fc001ffc01ffffffcffff0fffe0":5,"01ffc1fffc3fffc3ff04ff000fe000ffff8ffffcffffffe0fffe07fff0ff3fffc3fffc07ff8":6,"ffffffffffffffffffff003fc00ffc00ff000ff003ff003fc00ffc00ffc00ff003ff003ff00":7,"7e03eff0feff0ffff9f2079c007bc0073fc0f3ff1e3ff3e3c73c3c77f9c77f9ff7f8fe7f8fc":26,"0f7ff1f7ff7f7ffff7ffff01fff01edf03e1f03e1f03c1f07c1f07c1f0781f0f81f0f81f0f0":17,"fe0fcff3feffbffffbcf07bc70fbc70fbff1f3ff1f1ff1e0073c00f7ff1effffeffffcffff8":29,"0e0f81e1fc7e3fefe7fffe7dffe78fde78f1e78f1e78f1e78f1e7df1e7ff1e3fe1e3fe1e0f8":10,"fc0f8fe1fcff3fccf3fe073ce0f3ce7e3cf7e38f7f38f07bcf07bce07bfeffbfeff1fcfe0fc":30,"0e3fe3e3fe7e3fefe3fcfe7c0fe7c09e7f81e7fe1e7fe1e03f1e01f1e01e1e7fe1e7fe1e7f8":15,"1ffe03fff8ffffcfe0fffe0fffe0fffffff3ffff1ffff000ff000fc20ffc3fff83ffe03ff80":9,"7e0f8ff1fcff3feffb8e07b8f07b8f073ff0f1ff1e0ff3e00f3e00e7f93e7f9fcff9f8ff9f8":29,"0e1f81e7fc7e7fefef9efef9efef9ede7fe1e7ff1e3fe1e01e1e01e1e63c1e7fc1e7f81e7e0":19,"fe0f8fe0fcff1feff3ff073cf073870f3870f3871e3873e3873c3cf7fbffff9feff9feff8f8":20,"0f1fc1f3fe7f3ffff79fff78fff78fdf3ff1f3ff1f3ff1f00f1f01f1f23e1f3fe1f3fc1f3f0":19,"fe0fcff1feffbfeffbcf07bc707bc70fbff1f3ff1f1ff1e0073c00f7ff1fffffeffffcffff8":29,"073fe1f3fe3f3fe7f3fc7f3c0ff3c04f3f80f3fe0f3fe0f03f0f01f0f01e0f3fe0f3fc0f3f8":15,"0e0701e0f07e0e0fe1e0fe1e0fe3fcde3dc1e7dc1e79c1efff1efff1efff1e01c1e01c1e01c":14,"fc0f8fe1fcff3fecf3fe073ce0f3cf7e3cf7e3cf7f38f07bcf07bce07bfeffbfeff1fcfe0fc":30,"0f7ff1f7ff7f7ffff7ffff01fff01edf03e1f03e1f03c1f07c1f07c1f0781f0f81f0f81f1f0":17,"fe1feff1feff9feff9fc079e0079e00f9f80f9fe1f3fe1e00f3c00f7fc0fffffeffffeffff8":25,"7e07c7f1fc7f9fe47bff07bcf07bcf3f3c73e3c73fbc707bcf03bcf07bffff9feff1fc7e0fc":30,"0f1fc1f3fe7f3ffff79fff78fff78fdf3ff1f3ff1f3ff1f00f1f01f1f27f1f3fe1f3fc1f3f0":19,"0e3f83f3fc7f7fefe71efe71ffe71f9e7ff1e3ff1e3ff1e01f1e01e1e07e1e3fc1e3f81e3f0":19,"0f1fc1f3fe7f3ffff79fff78fff78fdf3ff1f3ff1f3ff1f00f1f01f1f23f1f3fe1f3fc1f3f0":19,"7e07c7f1fc7f9fe47bff07bcf07bcf3f3c73e3c73f3c707bc703bcf07bff7fbfeff1fc7e0fc":30,"7e0f8ff1fcff3feffb8e07b8f07b8f073ff0f1ff1e0ff3e00f3e00e7f93e7f9fc7f9f8ff9f8":29,"fe0f8fe1fcff1fe8f3ff0f38f0f3877e7877e3877e7870f3870738f0f3ffff3fefe1fcfe0f8":30,"7e0f8ff1fcff3feffb8f07b8f07b8f073ff0f1ff1e0ff3e00f3e00e7f93e7f9fcff9f8ff9f8":29,"fe0fcff1feffbffffbcf07bc707bc70fbff1f3ff1f1ff1e0073c00f7ff1effffeffffcffff8":30,"fc0f8fe1fcff3fecf3fe073ce0f3cf7e3cf7e38f7f38f07bcf03bce07bfeffbfeff1fcfe0fc":30,"fe0fcff1feffbfeffbcf07bc707bc70fbff1f3ff1f1ff1e0073c00f7ff1effffeffffcffff8":29,"0e3f83e3fc7e7feff71ffe71ffe71f9e7ff1e3ff1e3ff1e01f1e01e1e07e1e3fc1e3f81e3f0":19,"7e07c7f1fc7f9fe47bff07bcf07bcf3f3c73e3c73f3c707bcf03bcf07bff7fbfeff1fc7e0fc":30,"fe0f8fe1fcff1fe8f3ff0f3cf0f38f7e7877e3877f7870f3870738f0f3ffff3fefe1fcfe0f8":30,"fc0f8fe1fcff1fe8f3ff0f38f0f3877e3877e7877f3870f38f0738f0f3ffff1fefe1fcfe0f8":30,"fc0f8fe1fcff3fccf3fe073ce0f3cf7e3cf7e38f7f38f07bcf03bce07bfeffbfeff1fcfe0fc":30,"7c07c7f1fc7f9fe47bff07bcf07bcf3f3c73e3c73fbc707bcf03bcf07bffffbfeff1fc7e0fc":30,"fc0f8fe1fcff3fccf3fe073ce0f3cf7e3cf7e3cf7f38f07bcf07bce07bfeffbfeff1fcfe0fc":30,"7c07c7f1fc7f9fe47bff07bcf07bcf3f3c73e3c73fbc707bcf03bcf07bff7fbfeff1fc7e0fc":30})
+function belowMask(ctx,[x,y,w,h]){
+ const width=Math.round(w*.52),height=Math.round(h*.39)
+ const data=ctx.getImageData(Math.round(x+(w-width)/2),y+h,width,height).data
+ let l=width,r=-1,t=height,b=-1
+ for(let i=0;i<width*height;i++){
+  if(Math.min(data[4*i],data[4*i+1],data[4*i+2])<160)continue
+  const u=i%width,v=Math.floor(i/width)
+  l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)
+ }
+ if(b-t<h*.12||r-l<3||l<1||r>=width-1||t<1||b>=height-1)return ''
+ let bits=''
+ for(let j=0;j<15;j++){
+  let row=0
+  for(let i=0;i<20;i++){
+   const k=4*((t+Math.floor((j+.5)*(b-t+1)/15))*width+l+Math.floor((i+.5)*(r-l+1)/20))
+   row=row*2+Number(Math.min(data[k],data[k+1],data[k+2])>=160)
+  }
+  bits+=row.toString(16).padStart(5,'0')
+ }
+ return bits
+}
+function belowTarget(ctx,pos){
+ const mask=belowMask(ctx,pos)
+ if(!mask)return 0
+ let best=53,value=0
+ for(const [ref,n] of belowExamples){
+  let diff=0
+  for(let i=0;i<mask.length&&diff<best;i++)diff+=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4][parseInt(mask[i],16)^parseInt(ref[i],16)]
+  if(diff<best){best=diff;value=n}
+ }
+ return value
+}
 function analyzeOriginal(ctx,positions,readLevel){
  const results=positions.map(([x,y,w,h])=>{
   const {data}=ctx.getImageData(x,y,w,h)
@@ -327,6 +361,11 @@ function analyzeOriginal(ctx,positions,readLevel){
   const signature=Array.from(bins,(sum,k)=>Math.round(sum/(counts[Math.floor(k/3)]||1)))
   return {signature,badge:lowerLeftBadge(data,w,h)}
  })
+ const below=positions.map(pos=>belowTarget(ctx,pos))
+ if(below.filter(Boolean).length>=positions.length*.5){
+  results.forEach((r,n)=>{r.badge=below[n]})
+  return results
+ }
  if(results.filter(r=>r.badge).length<positions.length*.55){
   results.forEach((r,n)=>{r.badge=readLevel(ctx,positions[n])})
  }
