@@ -22,6 +22,13 @@
       "when": 1797783578322,
       "tag": "0002_ren_guide",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797784518847,
+      "tag": "0003_hero_guide",
+      "breakpoints": true
     }
   ]
 }
