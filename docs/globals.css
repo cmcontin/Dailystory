@@ -46,19 +46,21 @@ main{max-width:1480px}article,.banner,dialog{background:#0b1223;border-color:#23
 #statForm label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;font-size:14px}
 #statForm input[type=number],#statForm select{width:120px;min-width:0;padding:9px;background:#080f20;border:1px solid #344565;border-radius:8px;color:white}
 #statForm h3{margin:22px 0 4px;font-size:16px}#statForm button{width:100%;margin-top:12px}
-#statForm .statBonus{justify-content:flex-start;align-items:flex-start;gap:10px;color:#aabbd4}.statBonus input{flex:none;width:auto;margin:3px 0 0}.statBonus b,.statBonus small{display:block}.statBonus b{color:#e7edfa}.statBonus small{margin-top:3px}
 #statResult .bossLine span{grid-column:1/-1;text-align:left}
-#statForm .statLink{align-items:flex-start;color:#aabbd4}#statForm .statLink select{flex:none;width:96px}.statLink b{display:block;color:white}.statLink small{display:block;margin-top:2px}
-#statForm .skillTile{display:grid;grid-template-columns:36px minmax(0,1fr) 19px;gap:10px;background:#0b1426;border:1px solid #2c3951;border-radius:11px;padding:12px;margin:8px 0;cursor:pointer;transition:background .15s,border-color .15s}
-#statForm .skillTile:hover{border-color:#98a8c6}
-#statForm .skillTile:has(:checked){border-color:#ee873e;background:linear-gradient(110deg,#402316,#211c24)}
-#statForm .skillTile:focus-within{outline:2px solid #ffd6a1;outline-offset:2px}
-.skillTile b,.skillTile small{display:block;line-height:1.45;color:#f4f6ff}
-.skillTile small{font-size:12px;color:#bac7dd;margin-top:3px}
-.skillTile:has(:checked) small{color:#e6d3c2}
-#statForm .skillTile input{accent-color:#ff812c;width:18px;height:18px;margin:0;cursor:pointer}
-.skillArt{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#4f438b,#142451);font-weight:800;color:white;box-shadow:0 0 0 1px #ffffff26}
-.skillArt img{position:absolute;width:32px;height:32px;image-rendering:pixelated;background:#10182a;border-radius:5px}
-#statForm .skillRank{display:none}
-#statForm .linkTile:has(:checked) .skillRank{display:flex;justify-content:flex-end;margin:0 0 12px;color:#ffbc83;font-size:12px}
-#statForm .skillRank input[type=number]{width:64px;padding:5px 7px}
+#statValues{grid-template-columns:minmax(442px,1fr) 1.8fr}
+#statForm h3{display:table;padding:3px 9px;color:#fff;font-size:12px;border-radius:10px;background:#303034;margin:17px 0 10px}
+#statForm .powerGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:394px}
+#statForm .powerCell{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:0;padding:5px 0;height:68px;background:#181819;border:1px solid #505055;border-radius:5px;cursor:pointer}
+#statForm .powerCell:has(:checked),#statForm .powerCell:has([aria-pressed=true]){background:#632304;border-color:#ff791c}
+#statForm .powerCell:hover,#statForm .powerCell:focus-within{outline:2px solid #ffc07e;outline-offset:1px}
+#statForm .powerCell button{display:grid;place-items:center;min-width:0;min-height:0;margin:0;padding:0;background:none;box-shadow:none;border:none;cursor:pointer}
+.powerCell img{display:block;object-fit:contain;image-rendering:pixelated}
+#statForm .powerCell input[type=checkbox]{appearance:none;cursor:pointer;width:18px;height:18px;border-radius:4px;background:#171717;border:1px solid #595959;margin:2px 0;padding:0}
+#statForm .powerCell input:checked{background:#ff7000;border-color:#ff7000}
+#statForm .powerCell input:checked:after{content:"";display:block;width:5px;height:10px;transform:rotate(45deg);border:solid white;border-width:0 2px 2px 0;margin:1px auto}
+#statForm .powerCell input[type=number]{appearance:textfield;background:#1b1b1d;box-sizing:border-box;width:80%;min-width:0;height:23px;margin:0;padding:0;border:1px solid #3f4043;border-radius:4px;text-align:center;color:#fff;font:600 12px system-ui}
+.powerCell input::-webkit-inner-spin-button,.powerCell input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#statForm .powerHint{font-size:12px;min-height:36px;margin:8px 0 14px;color:#c6cede}
+.powerGrid p{grid-column:1/-1}
+@media(max-width:850px){#statValues{display:block}}
+@media(max-width:440px){#statForm .powerGrid{grid-template-columns:repeat(auto-fit,minmax(37px,1fr));gap:5px}}
