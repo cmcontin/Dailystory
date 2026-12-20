@@ -280,11 +280,29 @@ function iconSignature(tile){
  }
  return signature
 }
+function refreshSkillOptions(tiles){
+ const assigned=new Set(tiles.map(t=>t.skill.value))
+ for(const {skill} of tiles){
+  for(const option of skill.options){
+   const taken=option.value!==''&&option.value!=='-1'&&option.value!==skill.value&&assigned.has(option.value)
+   option.hidden=taken
+   option.disabled=taken
+  }
+ }
+}
+let iconBundle
 async function wikiSamples(groups){
+ const local=await (iconBundle??=fetch('/guide-icons.json').then(r=>r.json()).catch(()=>{iconBundle=null;return {}}))
  const samples=[]
  await Promise.allSettled(groups.flatMap((group,id)=>(group||[]).map(async item=>{
   let image
-  for(const url of ['/plans?icon='+encodeURIComponent(item.icon),item.icon]){
+  if(local[item.icon]){
+   try{
+    const bytes=Uint8Array.from(atob(local[item.icon].split(',')[1]),c=>c.charCodeAt(0))
+    image=await createImageBitmap(new Blob([bytes],{type:'image/png'}))
+   }catch{}
+  }
+  for(const url of image?[]:['/plans?icon='+encodeURIComponent(item.icon),item.icon]){
    try{
     const r=await fetch(url,{signal:AbortSignal.timeout(5000),referrerPolicy:'no-referrer'})
     if(!r.ok)continue
@@ -301,7 +319,7 @@ async function wikiSamples(groups){
    ctx.drawImage(image,32-size/2,32-size/2,size,size)
    samples.push({id,name:item.name,signature:iconSignature(ctx)})
   }
-  image.close()
+  image.close?.()
  })))
  return samples
 }
@@ -345,7 +363,10 @@ async function imageGuide(file,initial){
  read.disabled=false
  const picker=box.querySelector('[name=guideClass]')
  picker.onchange=()=>{review.replaceChildren();draw();if(picker.value)read.onclick()}
- read.onclick=()=>{
+ read.onclick=async()=>{
+ if(!Object.keys(catalog).length){
+  try{catalog=await (await fetch('/hexa.json')).json()}catch{status.textContent='Could not load the class catalog. Try scanning again.';return}
+ }
  if(!picker.value){status.textContent='Select a class to confirm the guide destination.';picker.focus();return}
  const id=Number(picker.value),job=settings.jobs[id]
  const data=catalog[job.name.replace(/^BowMaster$/i,'Bow Master')]
@@ -365,7 +386,7 @@ async function imageGuide(file,initial){
    for(let k=0;k<a.length;k++)diff+=Math.abs(a[k]-b[k])
    return diff/a.length
   }
-  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Select a skill to fill matching unassigned tiles. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
+  review.innerHTML='<h3>Review Milestones</h3><p>Read left to right, then down. Selecting a skill updates matching tiles and hides it from other dropdowns. Clear the selection to release it. Check every match and level before publishing. This browser remembers confirmed icons for the next import. Skip farming tiles and empty cells.</p>'
   status.textContent=count+' tiles · '+job.name
   const grid=document.createElement('div')
   grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px'
@@ -392,26 +413,30 @@ async function imageGuide(file,initial){
    level.oninput=()=>{entry.manual=!!level.value;note.textContent='Edited'}
    level.onchange=()=>fillLevels(tiles)
    skill.onchange=()=>{
-    for(const t of tiles)if(t.group===group&&(t===entry||!t.skill.value||t.suggested)){
-     t.skill.value=skill.value;t.suggested=false;t.label.textContent='Selected manually'
+    for(const t of tiles)if(t.group===group){
+     t.assigned=true
+     t.skill.value=skill.value;t.suggested=false;t.label.textContent=skill.value?'Selected manually':'Needs review'
     }
+    refreshSkillOptions(tiles)
     fillLevels(tiles)
    }
   }
+  refreshSkillOptions(tiles)
   fillLevels(tiles)
   wikiSamples(groups).then(samples=>{
    if(!grid.isConnected)return
    const matches=new Map(clusters.map(g=>[g,identifyIcon(g,samples,distance)]))
    for(const t of tiles){
-    if(t.skill.value)continue
+    if(t.skill.value||t.assigned)continue
     const found=matches.get(t.group)
-    if(!found){t.label.textContent=samples.length?'Needs review':'Wiki icons unavailable';continue}
+    if(!found||tiles.some(other=>other.assigned&&other.skill.value===String(found.id))){t.label.textContent='Needs review';continue}
     t.skill.value=String(found.id===10?-1:found.id)
     t.suggested=true
     t.label.textContent='Wiki suggestion · '+found.name
    }
+   refreshSkillOptions(tiles)
    fillLevels(tiles)
-   status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. Verify suggested names and levels.'
+   status.textContent=job.name+' · '+count+' tiles · '+tiles.filter(t=>!t.skill.value).length+' unassigned. '+(samples.length?'Verify suggested names and levels.':'No reference icons loaded. Select skills manually.')
   })
   const publish=document.createElement('button'),msg=document.createElement('p')
   publish.className='cta';publish.textContent='Publish '+job.name+' Guide'
