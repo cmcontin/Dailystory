@@ -11,7 +11,7 @@ async function publishedPlans(){
 
 const costs=[[0,0],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[5,100],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500],[7,140],[1,21],[1,26],[1,30],[1,34],[2,38],[2,43],[2,47],[2,51],[8,142],[2,62],[2,69],[3,77],[3,83],[3,91],[3,98],[3,105],[3,112],[3,120],[12,252],[4,128],[4,136],[4,145],[4,152],[4,161],[4,168],[5,177],[5,184],[5,193],[14,357],[3,50],[1,15],[1,18],[1,20],[1,23],[1,25],[1,28],[2,30],[2,33],[5,100],[2,40],[2,45],[2,50],[2,55],[2,60],[2,65],[2,70],[2,75],[3,80],[8,175],[3,85],[3,90],[3,95],[3,100],[3,105],[3,110],[3,115],[3,120],[4,125],[10,250],[4,75],[1,23],[1,27],[1,30],[2,34],[2,38],[2,42],[3,45],[3,49],[8,150],[3,60],[3,68],[3,75],[3,83],[3,90],[3,98],[3,105],[3,113],[4,120],[12,263],[4,128],[4,135],[4,143],[4,150],[4,158],[5,165],[5,173],[5,180],[6,188],[15,375],[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750],[4,90],[1,25],[1,30],[1,35],[2,40],[2,45],[2,50],[3,55],[3,60],[9,180],[3,73],[3,81],[3,90],[3,98],[4,107],[4,115],[4,124],[4,132],[4,141],[14,315],[4,151],[5,160],[5,170],[5,179],[5,189],[5,198],[5,208],[5,217],[6,227],[18,450]]
 ;(()=>{
-let day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate','Skill III','Common III','HEXA Stat I','HEXA Stat II','HEXA Stat III'],types=[0,1,3,3,3,3,4,4,4,4,5,5,2,6],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','','','','Characters','Skill library'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let day=86400000,iso=n=>new Date(n*day).toISOString().slice(0,10),num=s=>Date.parse(s)/day,t=Math.floor(Date.now()/day),week=t-(t+4)%7,fmt=n=>n==null?'—':new Date(n*day).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),root=document.querySelector('#root'),classes=['Night Lord','Hero','Shadower','Kanna','Ren','BowMaster','Paladin'],skills=['Origin','Ascent','Mastery I','Mastery II','Mastery III','Mastery IV','Boost I','Boost II','Boost III','Boost IV','Sol Janus','Sol Hecate','Skill III','Common III','HEXA Stat I','HEXA Stat II','HEXA Stat III'],types=[0,1,3,3,3,3,4,4,4,4,5,5,2,6],dungeons=['None','High Mountain','Angler Company','Nightmare Paradise'],tabs=['Overview','','','','Characters','Skill library','HEXA Score'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let data=JSON.parse(localStorage.hexaleaf||'{}'),c=0,p=4,w=week,h=t+90,a,cloud=false,pending=Promise.resolve()
 function save(){
 if(!cloud)localStorage.hexaleaf=JSON.stringify(data)
@@ -748,6 +748,47 @@ async function imageGuide(file,initial){
  }
 }
 
+const targets=[
+ ['Normal Lucid',24*.685],['Normal Gloom',25.5*.677],['Hard Damien',36*.685],
+ ['Chaos Gloom',127.5*.677],['Hard Verus Hilla',176*.686]
+]
+function cuts(v){
+ const rate=+v.damage/+v.seconds*(+v.uptime/100),limit=+v.timer*60
+ const score=+v.base&&+v.before?Math.round(+v.base*Math.sqrt((+v.damage/+v.seconds)/+v.before)):null
+ return {score,rate,rows:targets.map(([name],i)=>{
+ const hp=+v['hp'+i],seconds=Math.ceil(hp*1000/rate),left=limit-seconds
+ return {name,hp,seconds,left,cut:hp*1000/limit,status:left<0?2:left<=30?1:0}
+ })}
+}
+function scorePage(){
+ const v=a.bossTest||{}
+ const input=(name,label,value,min=0.001,max=1e9,optional=false)=>'<label>'+label+'<input type="number" step="any" min="'+min+'" max="'+max+'" name="'+name+'" value="'+esc(v[name]??value)+'" '+(optional?'':'required')+'></label>'
+ return '<section class="banner"><div><small>SOLO · GMS HEROIC</small><h1>HEXA Score <small>Beta</small></h1>'+esc(a.name||'Guest calculator')+'</div></section><div class="bossGrid"><article><h2>Battle Analysis</h2><p>Record a full rotation against a boss dummy with your usual buffs and HEXA setup. Include cooldowns.</p><form id="battle">'+
+ input('damage','Total damage (billions)','')+input('seconds','Test length (seconds)',120,1,3600)+input('uptime','Time spent dealing damage (%)',80,1,100)+input('timer','Fight limit (minutes)',20,1,60)+
+ '<details '+(v.base?'open':'')+'><summary>Calibrate HEXA score</summary><p>Optional. Enter a previous score and its measured DPS under identical test conditions. Without both, results use damage only.</p>'+input('base','Previous HEXA score','',1,1e7,true)+input('before','Previous dummy DPS (B/s)','',.001,1e9,true)+'</details>'+
+ '<details><summary>Adjust boss HP (trillions)</summary>'+targets.map(([n,h],i)=>input('hp'+i,n,+h.toFixed(3))).join('')+'</details><button class="cta">'+(a.name?'Calculate & save':'Calculate')+'</button><p role="status"></p></form></article><div><article id="bossResult" aria-live="polite"></article><article><details><summary>How estimates work</summary><p>Damage per second × uptime gives effective DPS. Each fight uses the same rate. Min cut means 0–30 seconds left. A full clear has more than 30 seconds left. Level, force, phase checks, healing and survival can change the outcome.</p><p>The optional score scales your previous score by the square root of the DPS ratio. This is a Dailystory approximation, independent of MapleScouter and Plumbot. Update your test after changing skills or gear.</p><p>Approximate HP from <a href="https://www.maplerhouse.com/guide/boss/boss-overview">Mapler House</a> adjusted by <a href="https://www.nexon.com/maplestory/public-test-server/news/update/47293/v-272-public-test-server-patch-notes">v.272 test server reductions</a>. Verify the timer and HP for your patch.</p></details></article></div></div>'
+}
+function scoreBind(){
+ const form=root.querySelector('#battle'),out=root.querySelector('#bossResult')
+ const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+ const labels=['Full clear','Min cut','Cannot clear']
+ function show(v){
+ if(!v){out.innerHTML='<small>SOLO FORECAST</small><h2>Which bosses are in reach?</h2><p>Enter your damage to see your estimated clear times and damage gaps.</p>'+targets.map(([n,h])=>'<div class="bossLine"><b>'+n+'</b><span>≈ '+h.toFixed(2)+' T HP</span></div>').join('');return}
+ const {rate,score,rows}=cuts(v)
+ out.innerHTML='<small>ESTIMATED HEXA SCORE</small><h1>'+(score?score.toLocaleString():'Uncalibrated')+'</h1><p>'+rate.toFixed(2)+' B/s effective · '+rows.filter(r=>r.left>=0).length+' of '+rows.length+' within '+Number(v.timer)+' min</p><h2>Solo boss cuts</h2>'+rows.map(r=>'<div class="bossLine state'+r.status+'"><b>'+r.name+'</b><strong>'+labels[r.status]+'</strong><div><i style="width:'+Math.min(100,100*rate/r.cut)+'%"></i></div><span>Est. '+clock(r.seconds)+' · '+(r.left>=0?clock(r.left)+' left':clock(-r.left)+' over')+'</span><span>Cut '+r.cut.toFixed(2)+' B/s'+(r.left<0?' · +'+Math.ceil((r.cut/rate-1)*100)+'% needed':'')+'</span></div>').join('')
+ }
+ show(a.bossTest)
+ form.oninput=()=>form.querySelector('[role=status]').textContent='Recalculate to update results.'
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(form))
+ if(Boolean(v.base)!==Boolean(v.before)){form.querySelector('[role=status]').textContent='Fill both calibration fields or clear both.';return}
+ a.bossTest=v
+ if(a.name)save()
+ else{show(v);form.querySelector('[role=status]').textContent='Guest results are temporary.'}
+ }
+}
+
 function openChanges(){
  const box=root.querySelector('#changes')
  const entries=paths.changelog||[]
@@ -788,7 +829,7 @@ let roster=data.roster
 const owner=roster.find(x=>x.q)
 for(const x of roster)if(x!==owner&&x.q)x.q=false
 if((p===5&&(!admin||playerView))||(p>0&&p<4))p=0
-if(!roster[c]){c=0;if(p!==5)p=4}
+if(!roster[c]){c=0;if(p!==5&&p!==6)p=4}
 a=roster[c]||fresh('',0)
 schedule(a)
 
@@ -798,7 +839,8 @@ let names=settings.jobs.map(x=>esc(x.name))
 while(a.l.length<skills.length)a.l.push(0)
 let pathForClass=(a.custom??paths[a.job]??(a.job===2?shadowerGuide:[])).filter(([id])=>id!==10)
 let list=ledger(),actual=list.filter(x=>x.date<=t&&x.state!=='Planned'),sum=k=>k==="e"?balance(actual):actual.reduce((s,x)=>s+x[k],0),plan=forecast(list,pathForClass)
-let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="views" role="group" aria-label="Site view">'+btn('Owner View','18,0',playerView?'':'on')+btn('Player View','18,1',playerView?'on':'')+'</div>':'')+(roster.length?sel(roster.map(x=>esc(x.name)),c,'leaf(1,+this.value)'):'')+'<small>Saved in this browser</small>'+'</header><div id="resets"></div><nav>'+tabs.map((x,i)=>!(i===4||(i===0&&roster.length)||(i===5&&admin&&!playerView))?'':btn(x,'0,'+i,p===i?'on':'')).join('')+'</nav>'+problem
+let html='<header><strong><i>✦</i> Dailystory</strong>'+(admin?'<div class="views" role="group" aria-label="Site view">'+btn('Owner View','18,0',playerView?'':'on')+btn('Player View','18,1',playerView?'on':'')+'</div>':'')+(roster.length?sel(roster.map(x=>esc(x.name)),c,'leaf(1,+this.value)'):'')+'<small>Saved in this browser</small>'+'</header><div id="resets"></div><nav>'+tabs.map((x,i)=>!(i===6||i===4||(i===0&&roster.length)||(i===5&&admin&&!playerView))?'':btn(x,'0,'+i,p===i?'on':'')).join('')+'</nav>'+problem
+if(p===6)html+=scorePage()
 if(p===5)html+=library()
 let job=catalog[settings.jobs[a.job].name.replace(/^BowMaster$/i,'Bow Master')]
 let groups=job?[...job.skill.slice(0,2),...job.mastery,...job.boost,...job.common.slice(0,2),job.skill[2],job.common[2]]:[]
@@ -899,6 +941,7 @@ if(p===4)html+='<section class="banner"><div class="grow"><small>GMS · HEROIC</
 if(p===4&&admin&&!playerView)html+='<article><h2>Manage class plans</h2><p>Choose a class, then review an image or upload a CSV to update its default guide.</p>'+sel(names,editing,'leaf(17,+this.value)')+' <small>'+((paths[editing]||(editing===2?shadowerGuide:[])).length)+' milestones</small><section>'+btn('Class & skill icons',24)+btn('Add class',25)+btn('Weekly Rewards',26)+btn('Upgrade Costs',27)+'</section><label>Import Guide Image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="leaf(42,this.files[0]);this.value=null"></label><section><a download="template.csv" href="data:text/csv;charset=utf-8,skill%2Clevel%0AOrigin%2C10%0AMastery%20I%2C15">CSV template</a><input aria-label="Upload priorities" type="file" accept=".csv" onchange="leaf(14,this.files[0])"></section><details><summary>Accepted skill names</summary>'+skills.join(', ')+'</details>'+guideList()+'</article>'
 root.innerHTML=html+'<footer class="storyBar"><strong>✦ &nbsp;Dailystory</strong><button type="button" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg>Changelog</button><span>Made by <b>Vermili0n</b></span></footer><dialog></dialog><dialog id="changes" aria-label="Changelog"></dialog>';tick()
 root.querySelector('.storyBar button').onclick=openChanges
+if(p===6)scoreBind()
 const matrixForm=root.querySelector('#matrix')
 if(matrixForm){matrixForm.dataset.character=String(c);if(prior)for(let [k,v] of prior)matrixForm.elements[k].value=v}
 if(matrixForm)matrixForm.onsubmit=event=>{
@@ -959,7 +1002,7 @@ if(k===32)return document.querySelector('dialog').close()
 
 if(k===30){browse=Object.keys(catalog)[i];render();return}
 if(k===0){p=i;if(p===5&&roster.length&&job)browse=Object.keys(catalog).find(x=>catalog[x]===job)}
-if(k===1){c=i;p=0;w=week}
+if(k===1){c=i;if(p!==6)p=0;w=week}
 if(k===17){editing=i;render();return}
 if(k===15||k===16)return modal(k===15?'Add Character':'Rename Character',field('Character Name','nickname',roster[i]?.name||'','text')+(k===15?'<label>Class<select name="job" required><option value="">Choose a class</option>'+names.map((x,n)=>!settings.jobs[n].enabled?'':'<option value="'+n+'">'+x+'</option>').join('')+'</select></label>':''),v=>{
 let name=v.nickname.trim()
