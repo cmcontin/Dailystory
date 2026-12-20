@@ -284,19 +284,24 @@ function fillLevels(tiles){
 }
 // Match the white digits on dark lower-left labels independently of the icon.
 const guideDigits=["000025664100000004789986300000489888897300017984225996100489610038973016973000389850279720037999602896214799997138964589989971399879986589713899998423797138999741148972379984212599622599731137984103898422599620005897778984000015899997400000003576520000", "000246530000000036899720000003799999400000269999995000003897679950000025533599500000001124995000000000149950000000002499500000000024995000000000259950000000002599600000000025996100000000259961000000123699721100146678999765203899999999983015788888887610", "004678764100000379999986300005888778996100025421137993000011000049940000000000399400000000004994000000000279830000000026996100000013689730000001369984100000036998520000002699852100000169985210000005999631111100389998766665203899999999983004677777777510", "002567764100000058999986300001688778997200002332136994000001000049940000000000599400000122247983000004788898510000169999995100000467778974100001211258973000001000259961000011002599610001100126996100222112589840026666678995100268999997510000246776520000", "000000014530000000001489720000000137999400000013799994000000369999940000015898999400000379866994000016985349940000489721499400017985104995000499842259960017999877899840179999999999620478888999985100011223699610000000004994000000000028830000000000055000", "002677777664100069999999961001899877776410018984000000000189720000000001897200000000018985210000000179987765200000588999996200002455567996200001110137984000000000148961000000001489720001111125996100243222589840016776678995100168999998510000146777530000", "000001465100000001357751000000036985100000001698410000000048851000000001797312100000039975677520000599888899730016997434699610389841003798404996200014895049952000048960499521001599613897410136995116996212599730048987778984000047999997400000024676420000", "157888887774002799999999983015788777899950001110004998300000000039951000000000599300000000037971000000000598400000000027982000000001589600000000137973000000002499610000000037995100000001599730000000016995100000000379720000000004884000000000025500000000", "000246764200000026899986300001699888997300028973115995000399610039950002896100299500017973125984000048987888510000389999984000015997778873000488621137863027973100158951399631001489723897310025997117985211479850038987678996100047999998610000025777530000", "000356765300000047899987520002899877899510059963113797302797300004895028962000038960389630000489702798510027996005998655699950027999987998400036887559973000024333599610000111247984100000113799620000000269973000000026997300000000488620000000003641000000"].map(s=>Array.from(s,Number))
-function lowerLeftBadge(data){
+function lowerLeftBadge(data,width,height){
  function digit(start){
   let best=Infinity,value=-1
   for(let y=77;y<=81;y++)for(let x=start-2;x<=start+2;x++){
-   const pixels=[]
-   for(let j=0;j<18;j++)for(let i=0;i<14;i++){
-    const k=((y+j)*103+x+i)*4
-    pixels.push(Math.max(0,Math.min(9,(Math.min(data[k],data[k+1],data[k+2])-85)*9/145)))
+   const pixels=[],indices=[]
+   // Project the reference glyph onto the native crop, preserving every source pixel.
+   for(let v=Math.floor(y*height/103);v<Math.floor((y+18)*height/103);v++){
+    for(let u=Math.floor(x*width/103);u<Math.floor((x+14)*width/103);u++){
+     const k=(v*width+u)*4
+     pixels.push(Math.max(0,Math.min(9,(Math.min(data[k],data[k+1],data[k+2])-85)*9/145)))
+     indices.push(Math.max(0,Math.floor((v+.5)*103/height-y))*14+Math.max(0,Math.floor((u+.5)*103/width-x)))
+    }
    }
    for(let d=0;d<=9;d++){
     const ref=guideDigits[d]
     let err=0
-    for(let k=0;k<252&&err<best;k++)err+=(pixels[k]-ref[k])**2
+    for(let k=0;k<pixels.length;k++)err+=(pixels[k]-ref[indices[k]])**2
+    err*=252/pixels.length
     if(err<best){value=d;best=err}
    }
   }
@@ -308,18 +313,24 @@ function lowerLeftBadge(data){
  return b<6&&one*10+two<=30?one*10+two:one
 }
 
-function scanLeftLabels(img,positions,scale){
- const canvas=document.createElement('canvas')
- canvas.width=canvas.height=103
- const ctx=canvas.getContext('2d',{willReadFrequently:true})
- const labels=positions.map(pos=>{
-  const [x,y,w,h]=pos.map(v=>Math.round(v/scale))
-  ctx.clearRect(0,0,103,103)
-  ctx.drawImage(img,x,y,w,h,0,0,103,103)
-  return lowerLeftBadge(ctx.getImageData(0,0,103,103).data)
+function analyzeOriginal(ctx,positions,readLevel){
+ const results=positions.map(([x,y,w,h])=>{
+  const {data}=ctx.getImageData(x,y,w,h)
+  const bins=new Float64Array(192),counts=new Uint32Array(64)
+  for(let v=0;v<h;v++)for(let u=0;u<w;u++){
+   const col=Math.floor(((u+.5)/w-.25)*16),row=Math.floor(((v+.5)/h-.25)*64/3)
+   if(col<0||col>=8||row<0||row>=8)continue
+   const bin=row*8+col
+   counts[bin]++
+   for(let c=0;c<3;c++)bins[bin*3+c]+=data[4*(v*w+u)+c]
+  }
+  const signature=Array.from(bins,(sum,k)=>Math.round(sum/(counts[Math.floor(k/3)]||1)))
+  return {signature,badge:lowerLeftBadge(data,w,h)}
  })
- // A few incidental white shapes do not establish a lower-left label layout.
- return labels.filter(Boolean).length>=positions.length*.55?labels:[]
+ if(results.filter(r=>r.badge).length<positions.length*.55){
+  results.forEach((r,n)=>{r.badge=readLevel(ctx,positions[n])})
+ }
+ return results
 }
 function levelReader(){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),templates=[]
@@ -331,10 +342,10 @@ function levelReader(){
    templates.push({...badgeMask(ctx,0,0,30,20),n})
   }
  }
- return tile=>{
+ return (tile,[ox,oy,tw,th]=[0,0,64,64])=>{
   let best=.61,value=''
   for(const [x,y,w,h] of [[37,42,21,15],[6,42,21,15],[38,44,26,19],[0,44,26,19],[40,48,22,15],[2,48,22,15]]){
-   const m=badgeMask(tile,x,y,w,h)
+   const m=badgeMask(tile,ox+Math.round(x*tw/64),oy+Math.round(y*th/64),Math.max(1,Math.round(w*tw/64)),Math.max(1,Math.round(h*th/64)))
    if(!m||m.ratio>2.2||m.ratio<.23)continue
    for(const t of templates){
     if(!t.mask)continue
@@ -474,10 +485,9 @@ async function imageGuide(file,initial){
  read.disabled=true
  let img
  try{img=await createImageBitmap(file);if(img.width*img.height>32000000)throw Error()}catch{status.textContent='Choose a PNG, JPEG or WebP image under 32 megapixels.';return}
- const scale=Math.min(1,2600/Math.max(img.width,img.height))
- preview.width=Math.round(img.width*scale);preview.height=Math.round(img.height*scale)
+ preview.width=img.width;preview.height=img.height
  const ctx=preview.getContext('2d',{willReadFrequently:true})
- const draw=()=>ctx.drawImage(img,0,0,preview.width,preview.height)
+ const draw=()=>ctx.drawImage(img,0,0)
  draw()
  read.disabled=false
  const picker=box.querySelector('[name=guideClass]')
@@ -492,11 +502,11 @@ async function imageGuide(file,initial){
  const groups=data?[...data.skill.slice(0,2),...data.mastery,...data.boost,...data.common.slice(0,2),data.skill[2],data.common[2]]:[]
  const options='<option value="">Choose skill…</option><option value="-1">Skip / Farming</option>'+skills.map((s,i)=>i===10?'':'<option value="'+i+'">'+esc([...new Set(groups[i]?.map(g=>g.name))].join(' / ')||s)+'</option>').join('')
   draw()
-  const positions=detectTiles(ctx.getImageData(0,0,preview.width,preview.height)),count=positions.length
+  const positions=detectTiles(ctx.getImageData(0,0,preview.width,preview.height)).map(pos=>pos.map(Math.round)),count=positions.length
   if(!count||count>360){status.textContent='Could not isolate a guide of up to 360 tiles. Try a tighter crop with visible gaps between icons.';return}
+  const readings=analyzeOriginal(ctx,positions,levelReader()),tiles=[],clusters=[]
   ctx.strokeStyle='#42fac9'
   for(const pos of positions)ctx.strokeRect(...pos)
-  const leftLabels=scanLeftLabels(img,positions,scale),readLevel=levelReader(),tiles=[],clusters=[]
   const memoryKey='guideIcons:'+id
   let learned=[]
   try{learned=JSON.parse(localStorage.getItem(memoryKey)||'[]')}catch{}
@@ -523,8 +533,10 @@ async function imageGuide(file,initial){
    row.innerHTML='<b>#'+(n+1)+'</b> <canvas width="64" height="64" style="vertical-align:middle"></canvas> <input aria-label="Level '+(n+1)+'" type="number" min="1" max="30" placeholder="Lv." style="width:76px"><select aria-label="Skill '+(n+1)+'" style="width:100%">'+options+'</select>'
    grid.append(row)
    const tile=row.querySelector('canvas').getContext('2d',{willReadFrequently:true}),skill=row.querySelector('select'),level=row.querySelector('input')
-   tile.drawImage(img,...positions[n].map(v=>v/scale),0,0,64,64)
-   const signature=iconSignature(tile)
+   const {signature,badge}=readings[n]
+   tile.canvas.width=positions[n][2];tile.canvas.height=positions[n][3]
+   tile.canvas.style.width="64px";tile.canvas.style.height="64px"
+   tile.drawImage(img,-positions[n][0],-positions[n][1])
    let group=clusters.find(g=>distance(g,signature)<18)
    if(!group){clusters.push(signature);group=signature}
    const match=learned.find(g=>distance(g.signature,group)<14)
@@ -534,7 +546,7 @@ async function imageGuide(file,initial){
    const label=document.createElement('div')
    label.textContent=match?'Saved match':'Checking wiki icons…'
    row.append(label)
-   const entry={skill,level,group,row,note,label,badge:leftLabels.length?leftLabels[n]:readLevel(tile)}
+   const entry={skill,level,group,row,note,label,badge}
    tiles.push(entry)
    level.oninput=()=>{entry.manual=!!level.value;note.textContent='Edited'}
    level.onchange=()=>fillLevels(tiles)
