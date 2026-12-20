@@ -790,12 +790,16 @@ function scoreBind(){
  }
 }
 
+// Site updates ship with the code. Guide updates come from the published changelog.
+const siteUpdates=[
+ {version:'Site update: stat values',date:'2026-12-20',notes:'New stat value calculator on the HEXA Score page. Enter your stats to see how much damage each stat line adds, including class bonuses for all six classes and V Matrix boosts. Optional: enter your link skill levels to see which link to level next, and your burst share from Battle Analysis. Values come from the MapleStory Wiki and have not been tested against in-game damage yet, so treat them as estimates.'}
+]
 function openChanges(){
  const box=root.querySelector('#changes')
- const entries=paths.changelog||[]
+ const entries=[...(paths.changelog||[]),...siteUpdates].sort((x,y)=>num(y.date)-num(x.date))
  box.innerHTML='<div class="changeHead"><h2>Changelog</h2><button type="button" aria-label="Close changelog">×</button></div>'+
  (admin&&!playerView?'<form><label>Game version<input name="version" placeholder="e.g. v.260" maxlength="40" required></label><label>Guide changes<textarea name="notes" rows="4" maxlength="1200" required placeholder="Which guides changed, and why?"></textarea></label><button class="cta">Publish update</button><span role="status"></span></form>':'')+
- (entries.length?entries.map(e=>'<section><strong>'+esc(e.version)+'</strong> · <small>'+fmt(num(e.date)/day)+'</small><p>'+esc(e.notes)+'</p></section>').join(''):'<p>No guide updates have been posted yet.</p>')
+ (entries.length?entries.map(e=>'<section><strong>'+esc(e.version)+'</strong> · <small>'+fmt(num(e.date))+'</small><p>'+esc(e.notes)+'</p></section>').join(''):'<p>No updates have been posted yet.</p>')
  box.querySelector('button').onclick=()=>box.close()
  const form=box.querySelector('form')
  if(form)form.onsubmit=async event=>{
